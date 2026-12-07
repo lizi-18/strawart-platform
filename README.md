@@ -1,5 +1,10 @@
 ﻿# 麦秆画 · 跨境定制平台（单文件演示站）
 
+在线预览：**https://lizi-18.github.io/strawart-platform/**
+
+仓库：https://github.com/lizi-18/strawart-platform
+
+
 非遗麦秆画的品牌背景、工艺价值、实拍精选、定制设计流程、实时报价、订单物流追踪与双语客服。
 零依赖单文件，双击 `index.html` 即可运行（无需服务器、无需联网）。
 

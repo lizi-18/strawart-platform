@@ -1,0 +1,3052 @@
+﻿<!doctype html>
+<html lang="zh-CN" data-theme="gold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>麦秆画 · 跨境定制平台 | STRAW ART ATELIER</title>
+<meta name="description" content="中国非遗麦秆画跨境定制平台：一件起订、7 天出样、全球 28 国直发。在线定制报价、订单物流追踪与中英客服。">
+<style>
+/* ============ 设计变量 ============ */
+:root{
+  --ink:#1b1408;
+  --ink-soft:#4c3f28;
+  --ink-mute:#7c6a4d;
+  --paper:#faf4e6;
+  --paper-2:#f4e8cf;
+  --paper-3:#efe0c2;
+  --gold:#c08a2c;
+  --gold-2:#ddb05c;
+  --gold-3:#f0d49b;
+  --gold-deep:#8a5a12;
+  --line:rgba(138,90,18,.16);
+  --line-2:rgba(138,90,18,.28);
+  --ok:#4d7a45;
+  --shadow-s:0 1px 2px rgba(90,60,15,.06),0 6px 18px -8px rgba(90,60,15,.22);
+  --shadow-m:0 2px 4px rgba(90,60,15,.05),0 18px 40px -18px rgba(90,60,15,.35);
+  --shadow-l:0 8px 20px -8px rgba(90,60,15,.18),0 40px 80px -40px rgba(90,60,15,.45);
+  --r:18px;
+  --r-s:12px;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --nav-h:66px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  line-height:1.7;
+  background:
+    radial-gradient(1200px 560px at 88% -8%, rgba(246,214,142,.5), transparent 62%),
+    radial-gradient(900px 520px at 0% 6%, rgba(196,146,56,.22), transparent 66%),
+    radial-gradient(780px 520px at 62% 104%, rgba(214,170,92,.22), transparent 70%),
+    repeating-linear-gradient(99deg, rgba(150,100,24,.13) 0 1px, transparent 1px 4.5px),
+    repeating-linear-gradient(94deg, rgba(255,244,214,.55) 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(7deg, rgba(120,80,20,.06) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(52deg, rgba(226,180,96,.10) 0 1px, transparent 1px 7px),
+    linear-gradient(178deg,#fbf0d7 0%, #f2e0bf 38%, #edd9b6 68%, #f8eeda 100%);
+  overflow-x:hidden;
+}
+/* 全站麦秆纹理 + 纸张颗粒 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    repeating-linear-gradient(101deg, rgba(150,100,22,.07) 0 1.2px, transparent 1.2px 13px),
+    repeating-linear-gradient(11deg, rgba(120,78,16,.05) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(74deg, rgba(255,248,226,.5) 0 1px, transparent 1px 17px);
+  opacity:.9;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.bg-straw{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url('assets/web/g6.jpg') center/cover no-repeat;
+  opacity:.1;filter:saturate(.9) contrast(1.1) blur(1px);
+  mix-blend-mode:multiply;
+}
+main,header,footer{position:relative;z-index:1}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.22;margin:0;letter-spacing:.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ============ 导航 ============ */
+.nav{
+  position:sticky;top:0;z-index:60;height:var(--nav-h);
+  background:rgba(250,244,230,.78);
+  backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{height:100%;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand-mark{width:38px;height:38px;flex:0 0 auto;filter:drop-shadow(0 2px 4px rgba(138,90,18,.25))}
+.brand-tx{display:flex;flex-direction:column;line-height:1.15}
+.brand-tx b{font-family:var(--serif);font-size:17px;letter-spacing:.14em}
+.brand-tx span{font-size:9.5px;letter-spacing:.24em;color:var(--gold-deep);font-weight:600;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:8px;flex:1 1 auto}
+.nav-links a{
+  font-size:13.5px;color:var(--ink-soft);padding:8px 11px;border-radius:9px;
+  position:relative;transition:color .2s,background .2s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--gold-deep);background:rgba(192,138,44,.1)}
+.nav-acts{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.lang-btn{
+  display:inline-flex;align-items:center;gap:1px;padding:3px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.5);color:var(--ink-mute);
+  font-size:11.5px;font-weight:600;letter-spacing:.02em;transition:.2s;
+}
+.lang-btn b{display:grid;place-items:center;min-width:26px;height:22px;padding:0 5px;border-radius:999px;font-weight:600;transition:.2s}
+.lang-btn[data-lang="zh"] b[data-k="zh"],.lang-btn[data-lang="en"] b[data-k="en"]{background:var(--ink);color:var(--paper)}
+.lang-btn:hover{border-color:var(--gold);background:#fff}
+html[data-lang="en"] .nav-links a{padding:8px 9px;font-size:13px}
+html[data-lang="en"] .brand-tx b{font-size:16px;letter-spacing:.02em}
+html[data-lang="en"] .nav-in{gap:18px}
+html[data-lang="en"] .hero h1{font-size:clamp(32px,4.4vw,54px);line-height:1.16}
+html[data-lang="en"] .hero-sub{font-size:15px;max-width:40em}
+html[data-lang="en"] .sec-head h2,html[data-lang="en"] .sec-head p{max-width:44em}
+html[data-lang="en"] .pcard-body h3{font-size:14.5px}
+html[data-lang="en"] .pcard-body h3 span{display:none}
+html[data-lang="en"] .story-text p{font-size:14.5px;line-height:1.75}
+html[data-lang="en"] .faq summary{font-size:13.5px}
+html[data-lang="en"] .vcard p{font-size:12.5px}
+@media(max-width:680px){
+  .nav-acts .icon-btn{display:none}
+  html[data-lang="en"] .brand-tx b{font-size:15px}
+}
+.cur{
+  appearance:none;border:1px solid var(--line-2);background:rgba(255,255,255,.5);
+  border-radius:999px;padding:7px 10px 7px 13px;font-size:12.5px;color:var(--ink-soft);
+  cursor:pointer;transition:border-color .2s,background .2s;
+}
+.cur:hover{border-color:var(--gold);background:#fff}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.55);display:grid;place-items:center;
+  transition:transform .2s,background .2s,border-color .2s;
+}
+.icon-btn:hover{background:#fff;border-color:var(--gold);transform:translateY(-1px)}
+.icon-btn svg{width:17px;height:17px;stroke:var(--gold-deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:600;
+  border:1px solid transparent;transition:transform .2s,box-shadow .25s,background .25s,border-color .2s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn-gold{
+  background:linear-gradient(140deg,#e2b25c,#c08a2c 55%,#a8761f);
+  color:#fff8e8;box-shadow:0 8px 20px -10px rgba(138,90,18,.9),inset 0 1px 0 rgba(255,255,255,.42);
+}
+.btn-gold:hover{box-shadow:0 12px 26px -10px rgba(138,90,18,.95),inset 0 1px 0 rgba(255,255,255,.5);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-2);background:rgba(255,255,255,.5);color:var(--ink)}
+.btn-ghost:hover{background:#fff;border-color:var(--gold);color:var(--gold-deep)}
+.btn-dark{background:var(--ink);color:var(--paper);box-shadow:var(--shadow-s)}
+.btn-dark:hover{background:#2a2012;transform:translateY(-1px)}
+.btn-sm{padding:8px 15px;font-size:12.5px}
+.nav-burger{display:none}
+
+/* ============ 通用区块 ============ */
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+/* 移动端二级导航 */
+.mnav{display:none;position:sticky;top:var(--nav-h);z-index:55;
+  background:rgba(250,244,230,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
+.mnav::-webkit-scrollbar{display:none}
+.mnav-in{display:flex;gap:6px;padding:9px 4vw;width:max-content}
+.mnav a{
+  font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);
+  color:var(--ink-soft);white-space:nowrap;background:rgba(255,255,255,.5);transition:.2s;
+}
+.mnav a[aria-current="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.nav-links a[aria-current="true"]{color:var(--gold-deep);background:rgba(192,138,44,.14)}
+@media(max-width:980px){.mnav{display:block}section{scroll-margin-top:calc(var(--nav-h) + 64px)}}
+
+.sec{padding:86px 0}
+.sec-tight{padding:64px 0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;
+  letter-spacing:.22em;color:var(--gold-deep);text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sec-head{max-width:720px}
+.sec-head h2{font-size:clamp(26px,3.4vw,40px);margin:14px 0 16px}
+.sec-head p{color:var(--ink-soft);font-size:15px}
+.sec-head.center{margin:0 auto;text-align:center}
+.sec-head.center .eyebrow::before{display:none}
+.sec-head.center .eyebrow::after{content:"";width:26px;height:1px;background:linear-gradient(270deg,transparent,var(--gold))}
+.hr-gold{height:1px;background:linear-gradient(90deg,transparent,var(--line-2) 15%,var(--line-2) 85%,transparent);border:0;margin:0}
+
+/* ============ Hero ============ */
+.hero{padding:58px 0 74px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;right:-160px;top:-120px;width:760px;height:760px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, rgba(240,212,155,.55), rgba(240,212,155,0) 68%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;position:relative;z-index:1}
+/* 麦田背景 */
+.hero-wheat{
+  position:absolute;left:0;right:0;bottom:-6px;height:300px;z-index:0;pointer-events:none;
+  opacity:.55;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);
+}
+.hero-wheat svg{display:block;width:100%;height:100%}
+.hero h1{
+  font-size:clamp(34px,4.9vw,60px);line-height:1.14;margin:20px 0 0;letter-spacing:.005em;
+}
+.hero h1 em{
+  font-style:normal;position:relative;white-space:nowrap;
+  background:linear-gradient(100deg,#a8761f,#d9a441 40%,#8a5a12 78%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.34em;z-index:-1;
+  background:linear-gradient(90deg,rgba(240,212,155,.85),rgba(240,212,155,.15));
+  border-radius:2px;
+}
+.hero-sub{margin-top:22px;font-size:15.5px;color:var(--ink-soft);max-width:38em}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:40px;
+  border-top:1px solid var(--line);padding-top:22px;
+}
+.hero-stats div{padding-right:10px}
+.hero-stats b{
+  display:block;font-family:var(--serif);font-size:clamp(20px,2.3vw,27px);
+  color:var(--gold-deep);letter-spacing:.01em;
+}
+.hero-stats span{font-size:11.5px;color:var(--ink-mute);letter-spacing:.04em}
+
+/* Hero 作品卡 */
+.hero-art{position:relative}
+.hero-card{
+  position:relative;border-radius:22px;overflow:hidden;background:#fffdf6;
+  box-shadow:var(--shadow-l);border:1px solid rgba(255,255,255,.7);
+  transform:rotate(-1.1deg);transition:transform .6s cubic-bezier(.2,.7,.3,1);
+}
+.hero-card:hover{transform:rotate(0deg) translateY(-4px)}
+.hero-card .art{display:block;width:100%;height:auto}
+.hero-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.hero-card .plate{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 17px;background:linear-gradient(180deg,#fffdf7,#f8efdc);
+  border-top:1px solid var(--line);
+}
+.plate b{font-size:13.5px;font-family:var(--serif);letter-spacing:.03em}
+.plate small{display:block;color:var(--ink-mute);font-size:11px;letter-spacing:.05em}
+.plate .price{font-family:var(--serif);font-size:16px;color:var(--gold-deep);font-weight:600}
+.float-chip{
+  position:absolute;background:rgba(255,253,246,.94);border:1px solid var(--line);
+  border-radius:14px;padding:10px 14px;box-shadow:var(--shadow-m);backdrop-filter:blur(6px);
+  font-size:11.5px;line-height:1.35;animation:floaty 7s ease-in-out infinite;
+}
+.float-chip b{display:block;font-size:12.5px;color:var(--gold-deep);font-family:var(--serif);letter-spacing:.02em}
+.float-chip span{color:var(--ink-mute);font-size:10.5px}
+.chip-1{left:-16px;top:16%;animation-delay:-1s}
+.chip-2{right:-10px;bottom:22%;animation-delay:-3.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* ============ 品牌背景 ============ */
+.story-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:60px;align-items:center}
+.story-visual{position:relative}
+.story-frame{
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow-m);
+  border:1px solid rgba(255,255,255,.65);background:#fffdf6;
+}
+.story-frame svg{display:block;width:100%;height:auto}
+.story-frame img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.story-note{
+  position:absolute;right:-14px;bottom:-18px;background:#fffdf6;border:1px solid var(--line);
+  border-radius:14px;padding:12px 16px;box-shadow:var(--shadow-m);max-width:210px;
+}
+.story-note b{display:block;font-family:var(--serif);color:var(--gold-deep);font-size:13px}
+.story-note span{font-size:11px;color:var(--ink-mute);line-height:1.5;display:block;margin-top:3px}
+.story-text p{color:var(--ink-soft);font-size:15px;margin-top:16px}
+.story-text p b{color:var(--ink)}
+.story-quote{
+  margin-top:26px;padding:16px 20px;border-left:2px solid var(--gold-2);
+  background:linear-gradient(90deg,rgba(240,212,155,.28),transparent);
+  font-family:var(--serif);font-size:15px;color:var(--ink);border-radius:0 10px 10px 0;
+}
+.story-quote small{display:block;font-family:var(--sans);font-size:11px;color:var(--ink-mute);margin-top:6px;letter-spacing:.08em}
+.mini-facts{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.mini-facts div{font-size:12px;color:var(--ink-mute)}
+.mini-facts b{display:block;font-family:var(--serif);font-size:19px;color:var(--ink);letter-spacing:.02em}
+
+/* ============ 价值 ============ */
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.vcard{
+  position:relative;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px 22px;
+  background:linear-gradient(160deg,rgba(255,253,247,.92),rgba(250,242,226,.72));
+  box-shadow:var(--shadow-s);transition:transform .3s,border-color .3s,box-shadow .3s;
+  overflow:hidden;
+}
+.vcard::after{
+  content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,177,88,.22),transparent 70%);opacity:0;transition:opacity .35s;
+}
+.vcard:hover{transform:translateY(-4px);border-color:rgba(192,138,44,.42);box-shadow:var(--shadow-m)}
+.vcard:hover::after{opacity:1}
+.vicon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:15px;
+  background:linear-gradient(150deg,rgba(240,212,155,.85),rgba(217,164,65,.5));
+  border:1px solid rgba(192,138,44,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+}
+.vicon svg{width:21px;height:21px;stroke:#7a4a12;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.vcard h3{font-size:16.5px;margin-bottom:8px}
+.vcard p{font-size:13px;color:var(--ink-mute);line-height:1.68}
+.vcard .tag{
+  display:inline-block;margin-top:13px;font-size:10.5px;letter-spacing:.09em;
+  color:var(--gold-deep);background:rgba(240,212,155,.42);border-radius:999px;padding:3px 10px;
+  font-weight:600;
+}
+
+/* ============ 精选系列（实拍产品卡） ============ */
+.works-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.more-link{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--gold-deep);
+  white-space:nowrap;padding-bottom:3px;border-bottom:1px solid rgba(192,138,44,.35);transition:.2s;
+}
+.more-link svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.more-link:hover{border-color:var(--gold);color:var(--ink)}
+.more-link:hover svg{transform:translateX(3px)}
+.works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pcard{
+  display:flex;flex-direction:column;height:100%;background:#fffdf7;border:1px solid rgba(255,255,255,.85);
+  border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-s);
+  transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s;
+}
+.pcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-m)}
+.pcard-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#241b10}
+.pcard-media img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform 1s cubic-bezier(.2,.7,.3,1);
+}
+.pcard:hover .pcard-media img{transform:scale(1.055)}
+.pcard-media.is-dark img{filter:brightness(1.16) contrast(1.05) saturate(1.06)}
+.pcard-media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,12,4,.34),rgba(18,12,4,0) 30%,rgba(18,12,4,0) 62%,rgba(18,12,4,.5));
+}
+.pcard-tag{
+  position:absolute;left:12px;top:12px;z-index:2;font-size:10px;letter-spacing:.12em;font-weight:700;
+  padding:4px 10px;border-radius:999px;color:#f7e6c2;background:rgba(24,17,8,.5);
+  border:1px solid rgba(240,212,155,.35);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+}
+.pcard-add{
+  position:absolute;left:50%;bottom:14px;z-index:2;opacity:0;transform:translate(-50%,12px);
+  border:1px solid rgba(255,248,232,.45);border-radius:999px;padding:9px 18px;
+  font-size:12px;font-weight:600;color:#fff8e8;white-space:nowrap;
+  background:linear-gradient(140deg,rgba(226,178,92,.94),rgba(163,113,26,.96));
+  box-shadow:0 12px 26px -14px rgba(0,0,0,.9);transition:opacity .28s,transform .28s,box-shadow .28s;
+}
+.pcard:hover .pcard-add,.pcard-add:focus-visible{opacity:1;transform:translate(-50%,0)}
+.pcard-add:hover{box-shadow:0 16px 30px -14px rgba(0,0,0,1)}
+.pcard-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px}
+.pcard-body h3{font-size:15.5px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pcard-body h3 span{font-family:var(--sans);font-size:9.5px;font-weight:400;letter-spacing:.13em;color:var(--ink-mute);white-space:nowrap}
+.pcard-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcard-price{font-family:var(--serif);font-size:16px;color:var(--gold-deep);white-space:nowrap}
+.pcard-size{font-size:11px;color:var(--ink-mute);letter-spacing:.02em}
+@media(hover:none){.pcard-add{opacity:1;transform:translate(-50%,0)}}
+
+/* 更多题材 */
+.themes{
+  margin-top:30px;padding-top:22px;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.themes-label{font-size:11px;letter-spacing:.16em;color:var(--ink-mute);font-weight:700;white-space:nowrap}
+.theme-chips{display:flex;gap:9px;flex-wrap:wrap}
+.tchip{
+  display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.6);font-size:12.5px;color:var(--ink-soft);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.tchip:hover{border-color:var(--gold);background:#fff;transform:translateY(-1px);color:var(--ink)}
+.tchip i{width:32px;height:32px;border-radius:50%;overflow:hidden;display:block;flex:0 0 auto;background:#f3e6c9}
+.tchip i svg{width:100%;height:100%;display:block}
+.works-foot{margin-top:16px;font-size:12px;color:var(--ink-mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* ============ 场景动态背景（真实麦秆画运镜） ============ */
+.scene{position:relative;overflow:hidden;isolation:isolate}
+.scene > .scene-bg{
+  position:absolute;inset:-9%;z-index:0;pointer-events:none;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  filter:blur(2.5px) saturate(1.06) contrast(1.02);
+  transform:scale(1.04);
+}
+.scene > .scene-veil{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scene > .scene-veil[data-tone="light"]{
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(255,248,232,.72), transparent 60%),
+    linear-gradient(180deg, rgba(250,243,228,.8), rgba(246,234,212,.86));
+}
+.scene > .scene-veil[data-tone="dark"]{
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(214,160,64,.18), transparent 60%),
+    linear-gradient(180deg, rgba(26,18,8,.64), rgba(16,11,5,.84));
+}
+.scene.is-live > .scene-bg{animation-play-state:running}
+.scene > :not(.scene-bg):not(.scene-veil){position:relative;z-index:1}
+@keyframes sceneKB{
+  0%{transform:scale(1.04) translate3d(-2%,-1.5%,0)}
+  100%{transform:scale(1.2) translate3d(2%,1.5%,0)}
+}
+.scene.wall,.scene.proc{background:transparent}
+.scene#track{background:transparent}
+.scene .float-chip{backdrop-filter:blur(8px)}
+@media(prefers-reduced-motion:reduce){
+  .scene > .scene-bg{animation:none;transform:scale(1.05)}
+}
+@media(max-width:700px){
+  .scene > .scene-bg{filter:blur(2px) saturate(1.05)}
+}
+
+/* ============ 作品墙（网络实拍） ============ */
+.wall{
+  background:
+    repeating-linear-gradient(99deg, rgba(255,225,170,.045) 0 1.5px, transparent 1.5px 7px),
+    repeating-linear-gradient(9deg, rgba(0,0,0,.14) 0 1px, transparent 1px 12px),
+    radial-gradient(900px 420px at 80% 0%, rgba(214,160,64,.22), transparent 65%),
+    linear-gradient(170deg,#241a0c 0%, #2c2010 45%, #1c1408 100%);
+  color:#f5e8cd;
+  border-top:1px solid rgba(0,0,0,.5);
+  border-bottom:1px solid rgba(0,0,0,.5);
+}
+.wall .eyebrow{color:#e6bd72}
+.wall .eyebrow::before,.wall .eyebrow::after{background:linear-gradient(90deg,transparent,rgba(230,189,114,.7))}
+.wall h2{color:#fdf3dd}
+.wall .sec-head p{color:rgba(245,232,205,.72)}
+.wall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.wtile{
+  position:relative;margin:0;border-radius:14px;overflow:hidden;background:#150f06;
+  border:1px solid rgba(240,212,155,.16);box-shadow:0 18px 40px -26px rgba(0,0,0,.9);
+  transition:transform .4s cubic-bezier(.2,.7,.3,1),border-color .4s,box-shadow .4s;
+}
+.wtile:hover{transform:translateY(-4px);border-color:rgba(240,212,155,.5);box-shadow:0 24px 50px -26px rgba(0,0,0,1)}
+.wtile img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.3,1)}
+.wtile:hover img{transform:scale(1.06)}
+.wtile::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(12,8,2,.34),transparent 34%,transparent 62%,rgba(12,8,2,.72));
+}
+.wtile figcaption{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  font-size:12px;color:#f0ddb8;letter-spacing:.02em;
+}
+.wtile figcaption span{
+  font-family:var(--serif);font-size:13px;color:#f3cd8b;letter-spacing:.08em;
+}
+.wall-foot{
+  margin-top:22px;font-size:11.5px;color:rgba(245,232,205,.55);
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+}
+.wall-foot svg{width:13px;height:13px;stroke:rgba(230,189,114,.7);fill:none;stroke-width:1.6;stroke-linecap:round}
+
+/* ============ 设计流程 ============ */
+.proc{background:linear-gradient(180deg,rgba(255,253,246,.6),rgba(243,232,208,.5));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proc-grid{display:grid;grid-template-columns:340px 1fr;gap:40px;margin-top:44px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:2px;position:relative}
+.steps::before{content:"";position:absolute;left:19px;top:18px;bottom:18px;width:1px;background:linear-gradient(180deg,var(--line-2),rgba(192,138,44,.45),var(--line-2))}
+.step{
+  display:flex;gap:14px;align-items:flex-start;text-align:left;padding:12px 14px 12px 0;
+  border:0;background:none;border-radius:12px;transition:background .25s;position:relative;
+}
+.step:hover{background:rgba(255,255,255,.55)}
+.step-num{
+  width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:14px;color:var(--gold-deep);background:#fffdf6;
+  border:1px solid var(--line-2);position:relative;z-index:1;transition:.25s;
+}
+.step[aria-selected="true"] .step-num{
+  background:linear-gradient(145deg,#e3b45f,#b07d22);color:#fff8e6;border-color:transparent;
+  box-shadow:0 6px 16px -8px rgba(138,90,18,.9);
+}
+.step-tx{padding-top:2px}
+.step-tx b{display:block;font-size:14.5px;font-weight:600;transition:color .2s}
+.step-tx small{display:block;font-size:11.5px;color:var(--ink-mute);margin-top:2px}
+.step[aria-selected="true"] .step-tx b{color:var(--gold-deep)}
+.step-body{
+  border:1px solid var(--line);border-radius:var(--r);background:#fffdf7;box-shadow:var(--shadow-s);
+  overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;min-height:392px;
+}
+.step-vis{background:#f7edda;display:grid;place-items:center;padding:18px;border-right:1px solid var(--line)}
+.step-vis svg{width:100%;height:auto;max-width:340px}
+.step-info{padding:28px 28px 26px;display:flex;flex-direction:column}
+.step-kicker{font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.step-info h3{font-size:22px;margin:9px 0 12px}
+.step-info p{font-size:13.5px;color:var(--ink-soft);line-height:1.75}
+.step-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.step-list li{font-size:12.5px;color:var(--ink-soft);display:flex;gap:9px;align-items:flex-start}
+.step-list li::before{
+  content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-2);
+  margin-top:8px;flex:0 0 auto;box-shadow:0 0 0 3px rgba(240,212,155,.28);
+}
+.step-foot{margin-top:auto;padding-top:20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{
+  font-size:11px;color:var(--ink-soft);background:rgba(240,212,155,.35);border:1px solid rgba(192,138,44,.22);
+  border-radius:999px;padding:4px 11px;
+}
+.pill.time{background:rgba(27,20,8,.06);border-color:var(--line-2);color:var(--gold-deep);font-weight:600}
+
+/* ============ 在线定制 ============ */
+.cfg-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:44px;align-items:start}
+.panel{
+  border:1px solid var(--line);border-radius:var(--r);background:rgba(255,253,247,.9);
+  box-shadow:var(--shadow-s);padding:26px;
+}
+.panel h3{font-size:16px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.panel h3 .n{
+  width:20px;height:20px;border-radius:6px;background:rgba(192,138,44,.16);color:var(--gold-deep);
+  font-size:11px;display:grid;place-items:center;font-family:var(--sans);font-weight:700;
+}
+.panel .hint{font-size:11.5px;color:var(--ink-mute);margin-bottom:16px}
+.field{margin-top:18px}
+.field > label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:9px;letter-spacing:.02em}
+.opt-row{display:flex;gap:8px;flex-wrap:wrap}
+.opt{
+  border:1px solid var(--line-2);background:rgba(255,255,255,.6);border-radius:11px;
+  padding:9px 14px;font-size:12.5px;color:var(--ink-soft);text-align:left;transition:.2s;line-height:1.3;
+}
+.opt small{display:block;font-size:10.5px;color:var(--ink-mute);margin-top:1px}
+.opt:hover{border-color:var(--gold);background:#fff}
+.opt[aria-pressed="true"]{
+  background:linear-gradient(150deg,rgba(240,212,155,.6),rgba(233,199,133,.35));
+  border-color:var(--gold);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 4px 12px -8px rgba(138,90,18,.8);
+}
+.opt[aria-pressed="true"] small{color:var(--gold-deep)}
+.slider{display:flex;align-items:center;gap:14px}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;flex:1;height:4px;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold) var(--p,20%),rgba(138,90,18,.16) var(--p,20%));
+  outline:none;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(145deg,#f1d199,#b07d22);border:2px solid #fffdf6;
+  box-shadow:0 3px 8px rgba(138,90,18,.45);cursor:pointer;
+}
+input[type="range"]::-moz-range-thumb{
+  width:18px;height:18px;border-radius:50%;background:#c08a2c;border:2px solid #fffdf6;cursor:pointer;
+}
+.qty-val{font-family:var(--serif);font-size:17px;color:var(--gold-deep);min-width:62px;text-align:right}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line-2)}
+.toggle-row span{font-size:12.5px;color:var(--ink-soft)}
+.switch{position:relative;width:44px;height:24px;border-radius:99px;border:1px solid var(--line-2);background:rgba(138,90,18,.12);transition:.25s;flex:0 0 auto}
+.switch::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(90,60,15,.3);transition:.25s}
+.switch[aria-pressed="true"]{background:linear-gradient(90deg,#d9a441,#b07d22);border-color:transparent}
+.switch[aria-pressed="true"]::after{transform:translateX(20px)}
+
+.quote{position:sticky;top:calc(var(--nav-h) + 18px)}
+.quote-card{
+  border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-m);
+  border:1px solid rgba(192,138,44,.3);
+  background:linear-gradient(165deg,#fffdf7,#f8eedb 60%,#f3e4c6);
+}
+.quote-head{padding:20px 24px 16px;border-bottom:1px dashed var(--line-2);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.quote-head h3{font-size:14px;letter-spacing:.04em}
+.quote-head small{font-size:10.5px;color:var(--ink-mute);display:block;margin-top:3px}
+.badge-live{font-size:10px;font-weight:700;letter-spacing:.1em;color:#4d7a45;background:rgba(77,122,69,.12);border:1px solid rgba(77,122,69,.25);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.quote-amount{padding:20px 24px 6px;display:flex;align-items:baseline;gap:8px}
+.quote-amount .num{font-family:var(--serif);font-size:clamp(30px,3.6vw,40px);color:var(--ink);letter-spacing:.01em}
+.quote-amount .unit{font-size:12px;color:var(--ink-mute)}
+.quote-amount .alt{font-size:11.5px;color:var(--ink-mute);margin-left:auto;text-align:right;line-height:1.4}
+.quote-lines{padding:12px 24px 18px;display:flex;flex-direction:column;gap:7px}
+.qline{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft)}
+.qline b{font-weight:600;font-variant-numeric:tabular-nums}
+.qline.disc b{color:var(--ok)}
+.qline.total{border-top:1px dashed var(--line-2);padding-top:9px;margin-top:3px;color:var(--ink)}
+.quote-foot{padding:0 24px 22px;display:flex;flex-direction:column;gap:9px}
+.quote-foot .btn{width:100%}
+.quote-note{font-size:10.5px;color:var(--ink-mute);text-align:center;line-height:1.5}
+.trust{display:flex;gap:14px;justify-content:center;margin-top:2px;font-size:10.5px;color:var(--ink-mute);flex-wrap:wrap}
+.trust span{display:inline-flex;align-items:center;gap:4px}
+.trust svg{width:12px;height:12px;stroke:var(--ok);fill:none;stroke-width:2}
+
+/* ============ 物流追踪 ============ */
+#track{background:linear-gradient(180deg,rgba(243,232,208,.6),rgba(255,253,246,.4));border-top:1px solid var(--line)}
+.track-wrap{display:grid;grid-template-columns:.86fr 1.14fr;gap:26px;margin-top:42px;align-items:start}
+.track-form{padding:24px}
+.track-search{display:flex;gap:8px;margin-top:6px}
+.track-search input{
+  flex:1;min-width:0;border:1px solid var(--line-2);background:#fff;border-radius:11px;
+  padding:12px 14px;font-size:13.5px;font-family:var(--mono);letter-spacing:.06em;color:var(--ink);
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.track-search input::placeholder{font-family:var(--sans);letter-spacing:0;color:#a8997c}
+.track-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,44,.16)}
+.demo-orders{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;align-items:center}
+.demo-orders span{font-size:11px;color:var(--ink-mute)}
+.demo-orders button{
+  font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:7px;
+  border:1px dashed var(--line-2);background:transparent;color:var(--gold-deep);transition:.2s;
+}
+.demo-orders button:hover{background:rgba(240,212,155,.35);border-style:solid}
+.track-side{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line-2);display:flex;flex-direction:column;gap:12px}
+.track-side .line{display:flex;gap:11px;align-items:flex-start;font-size:12px;color:var(--ink-soft)}
+.track-side .line svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;stroke:var(--gold-deep);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.track-side .line b{display:block;font-size:12.5px;color:var(--ink)}
+
+.result{border:1px solid var(--line);border-radius:var(--r);background:#fffdf7;box-shadow:var(--shadow-s);overflow:hidden;min-height:360px}
+.result-empty{padding:52px 28px;text-align:center;color:var(--ink-mute);font-size:13px}
+.result-empty svg{width:56px;height:56px;stroke:rgba(138,90,18,.35);fill:none;stroke-width:1.2;margin-bottom:14px}
+.order-top{padding:20px 24px 16px;border-bottom:1px dashed var(--line-2);display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.order-top .oid{font-family:var(--mono);font-size:15px;letter-spacing:.08em}
+.order-top .meta{font-size:11.5px;color:var(--ink-mute);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap}
+.status{
+  font-size:11.5px;font-weight:700;letter-spacing:.06em;border-radius:999px;padding:5px 12px;white-space:nowrap;
+  background:rgba(192,138,44,.14);color:#8a5a12;border:1px solid rgba(192,138,44,.3);
+}
+.status.ok{background:rgba(77,122,69,.13);color:#3f6b38;border-color:rgba(77,122,69,.3)}
+.status.transit{background:rgba(53,103,140,.12);color:#2f5f85;border-color:rgba(53,103,140,.28)}
+.order-kv{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--line);background:rgba(240,212,155,.14)}
+.order-kv div{padding:12px 16px;border-right:1px solid rgba(138,90,18,.12)}
+.order-kv div:last-child{border-right:0}
+.order-kv small{display:block;font-size:10px;color:var(--ink-mute);letter-spacing:.05em}
+.order-kv b{font-size:12.5px;font-weight:600;display:block;margin-top:2px;word-break:break-all}
+.timeline{padding:22px 24px 12px;position:relative}
+.tl-item{display:grid;grid-template-columns:22px 1fr;gap:14px;position:relative;padding-bottom:20px}
+.tl-item:last-child{padding-bottom:4px}
+.tl-item::before{content:"";position:absolute;left:10px;top:20px;bottom:-2px;width:1px;background:rgba(138,90,18,.2)}
+.tl-item:last-child::before{display:none}
+.tl-item.done::before{background:linear-gradient(180deg,var(--gold-2),rgba(192,138,44,.35))}
+.tl-dot{width:21px;height:21px;border-radius:50%;border:1px solid var(--line-2);background:#fff;display:grid;place-items:center;position:relative;z-index:1}
+.tl-dot svg{width:11px;height:11px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.tl-item.done .tl-dot{background:linear-gradient(145deg,#e0b25d,#b07d22);border-color:transparent;box-shadow:0 3px 8px -4px rgba(138,90,18,.8)}
+.tl-item.done .tl-dot svg{opacity:1}
+.tl-item.now .tl-dot{background:#fff;border-color:var(--gold);box-shadow:0 0 0 4px rgba(240,212,155,.4)}
+.tl-item.now .tl-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.55}}
+.tl-item.future .tl-dot{background:rgba(138,90,18,.06)}
+.tl-tx b{font-size:13px;font-weight:600;display:block;color:var(--ink-mute)}
+.tl-item.done .tl-tx b,.tl-item.now .tl-tx b{color:var(--ink)}
+.tl-item.now .tl-tx b{color:var(--gold-deep)}
+.tl-tx small{font-size:11px;color:var(--ink-mute);display:block;margin-top:2px;line-height:1.55}
+.tl-tx time{font-family:var(--mono);font-size:10.5px;color:#a8997c;display:block;margin-top:3px;letter-spacing:.03em}
+.result-foot{padding:14px 24px 20px;border-top:1px dashed var(--line-2);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.result-foot small{font-size:11px;color:var(--ink-mute)}
+
+/* ============ 客服 ============ */
+.svc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;margin-top:44px;align-items:start}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:17px 34px 17px 0;position:relative;
+  font-size:14px;font-weight:600;transition:color .2s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";position:absolute;right:6px;top:24px;width:9px;height:9px;
+  border-right:1.5px solid var(--gold-deep);border-bottom:1.5px solid var(--gold-deep);
+  transform:rotate(45deg);transition:transform .3s;
+}
+.faq details[open] summary::after{transform:rotate(-135deg);top:26px}
+.faq summary:hover{color:var(--gold-deep)}
+.faq .ans{font-size:13px;color:var(--ink-soft);padding:0 30px 18px 0;line-height:1.78;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.channels{display:flex;flex-direction:column;gap:10px}
+.chan{
+  display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,253,247,.85);box-shadow:var(--shadow-s);transition:transform .25s,border-color .25s;
+}
+.chan:hover{transform:translateX(3px);border-color:rgba(192,138,44,.45)}
+.chan-ico{
+  width:40px;height:40px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(240,212,155,.7),rgba(217,164,65,.35));border:1px solid rgba(192,138,44,.3);
+}
+.chan-ico svg{width:19px;height:19px;stroke:#7a4a12;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chan b{display:block;font-size:13.5px}
+.chan small{font-size:11.5px;color:var(--ink-mute)}
+.chan .go{margin-left:auto;font-size:11px;color:var(--gold-deep);font-weight:600;white-space:nowrap}
+.svc-card{
+  margin-top:16px;padding:18px 20px;border-radius:14px;border:1px dashed rgba(192,138,44,.4);
+  background:linear-gradient(140deg,rgba(240,212,155,.3),rgba(255,253,247,.6));
+}
+.svc-card b{font-size:13px;display:flex;align-items:center;gap:7px}
+.svc-card b .dot{width:7px;height:7px;border-radius:50%;background:#4d7a45;box-shadow:0 0 0 3px rgba(77,122,69,.18)}
+.svc-card p{font-size:12px;color:var(--ink-soft);margin-top:6px;line-height:1.7}
+
+/* ============ 页脚 ============ */
+footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(250,244,230,.4),rgba(240,228,205,.75));padding:48px 0 26px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.foot-brand p{font-size:12px;color:var(--ink-mute);margin-top:12px;max-width:26em;line-height:1.8}
+.foot-col h4{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--gold-deep);margin-bottom:12px;text-transform:uppercase}
+.foot-col a,.foot-col span{display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;transition:color .2s}
+.foot-col a:hover{color:var(--gold-deep)}
+.foot-bottom{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ink-mute)}
+.foot-bottom span{letter-spacing:.02em}
+
+/* ============ 浮动客服 ============ */
+.chat-launcher{
+  position:fixed;right:24px;bottom:24px;z-index:90;width:58px;height:58px;border-radius:50%;
+  border:0;background:linear-gradient(145deg,#e3b45f,#a9761c);color:#fff8e6;
+  display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(138,90,18,.85);
+  transition:transform .25s;
+}
+.chat-launcher:hover{transform:translateY(-3px) scale(1.03)}
+.chat-launcher svg{width:25px;height:25px;stroke:#fff8e6;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chat-launcher .dot{
+  position:absolute;right:3px;top:3px;width:13px;height:13px;border-radius:50%;
+  background:#4d7a45;border:2.5px solid #faf4e6;
+}
+.chat-launcher .badge{
+  position:absolute;right:-4px;top:-6px;min-width:19px;height:19px;border-radius:99px;background:#b5442f;
+  color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;border:2px solid #faf4e6;padding:0 4px;
+}
+.chat-panel{
+  position:fixed;right:24px;bottom:94px;z-index:91;width:min(368px,calc(100vw - 32px));
+  border-radius:18px;overflow:hidden;background:#fffdf7;border:1px solid var(--line-2);
+  box-shadow:0 30px 70px -24px rgba(60,40,10,.6),0 8px 20px -12px rgba(60,40,10,.3);
+  display:none;flex-direction:column;max-height:min(560px,calc(100vh - 130px));
+}
+.chat-panel.open{display:flex;animation:chatIn .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes chatIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.chat-head{
+  padding:14px 16px;background:linear-gradient(135deg,#241a0c,#3a2a14);color:#f6e6c4;
+  display:flex;align-items:center;gap:11px;flex:0 0 auto;
+}
+.chat-ava{
+  width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#e3b45f,#a9761c);
+  display:grid;place-items:center;font-family:var(--serif);font-size:13px;color:#2a1e0c;flex:0 0 auto;
+}
+.chat-head b{font-size:13px;display:block;letter-spacing:.02em}
+.chat-head small{font-size:10.5px;color:#c9b48c;display:flex;align-items:center;gap:5px}
+.chat-head small::before{content:"";width:6px;height:6px;border-radius:50%;background:#7bb36a}
+.chat-close{margin-left:auto;background:none;border:0;color:#c9b48c;font-size:19px;line-height:1;padding:4px 2px;transition:color .2s}
+.chat-close:hover{color:#fff}
+.chat-body{padding:16px;overflow-y:auto;flex:1 1 auto;display:flex;flex-direction:column;gap:10px;background:
+  linear-gradient(180deg,#fffdf7,#fbf4e4)}
+.msg{max-width:82%;font-size:12.5px;line-height:1.65;padding:10px 13px;border-radius:13px;animation:msgIn .3s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink-soft)}
+.msg.user{align-self:flex-end;background:linear-gradient(145deg,#dcaa52,#b07d22);color:#fffaf0;border-bottom-right-radius:4px}
+.msg .t{display:block;font-size:9.5px;color:#a8997c;margin-top:5px;letter-spacing:.05em}
+.msg.user .t{color:rgba(255,255,255,.65);text-align:right}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:13px;border-bottom-left-radius:4px}
+.typing i{width:5px;height:5px;border-radius:50%;background:#c3ab7f;animation:blink 1.3s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px;background:#fbf4e4}
+.quick button{
+  font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid rgba(192,138,44,.35);
+  background:rgba(255,255,255,.75);color:var(--gold-deep);transition:.2s;
+}
+.quick button:hover{background:#fff;border-color:var(--gold);transform:translateY(-1px)}
+.chat-input{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line);background:#fffdf7;flex:0 0 auto}
+.chat-input input{
+  flex:1;min-width:0;border:1px solid var(--line-2);border-radius:10px;padding:9px 12px;
+  font-size:12.5px;outline:none;background:#fff;transition:border-color .2s,box-shadow .2s;
+}
+.chat-input input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,44,.14)}
+.chat-input button{
+  width:38px;height:38px;flex:0 0 auto;border-radius:10px;border:0;display:grid;place-items:center;
+  background:linear-gradient(145deg,#dcaa52,#a9761c);
+}
+.chat-input button svg{width:16px;height:16px;stroke:#fffaf0;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ============ 动效 ============ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:120;
+  background:#241a0c;color:#f6e6c4;font-size:12.5px;padding:11px 20px;border-radius:999px;
+  box-shadow:0 16px 40px -18px rgba(0,0,0,.8);opacity:0;pointer-events:none;transition:.35s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 响应式 ============ */
+@media(max-width:1080px){
+  .nav-links a{padding:8px 8px;font-size:12.8px}
+  .proc-grid{grid-template-columns:1fr;gap:20px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .steps::before{display:none}
+  .step{border:1px solid transparent}
+  .step[aria-selected="true"]{border-color:rgba(192,138,44,.35);background:rgba(255,253,246,.8)}
+}
+@media(max-width:980px){
+  .nav-links{display:none}
+  .hero-grid,.story-grid,.svc-grid{grid-template-columns:1fr;gap:36px}
+  .hero-art{order:-1;max-width:460px;margin:0 auto}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:14px 0}
+  .hero-stats div:nth-child(3),.hero-stats div:nth-child(4){border-top:1px solid var(--line);padding-top:14px}
+  .value-grid{grid-template-columns:repeat(2,1fr)}
+  .works-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .wall-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .wtile figcaption{font-size:11px;padding:11px 12px}
+  .pcard-body{padding:12px 13px 14px;gap:5px}
+  .pcard-body h3{font-size:13.5px;flex-direction:column;gap:1px}
+  .pcard-body h3 span{white-space:normal}
+  .pcard-price{font-size:14.5px}
+  .themes{gap:10px}
+  .cfg-grid,.track-wrap{grid-template-columns:1fr}
+  .quote{position:static}
+  .step-body{grid-template-columns:1fr}
+  .step-vis{border-right:0;border-bottom:1px solid var(--line)}
+  .story-note{right:8px;bottom:-14px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:26px}
+  .sec{padding:64px 0}
+}
+@media(max-width:680px){
+  :root{--nav-h:60px}
+  .nav-in{gap:12px}
+  .brand-tx span{display:none}
+  .nav-acts .btn{display:none}
+  .hero{padding:34px 0 54px}
+  .hero h1{font-size:33px}
+  .hero-sub{font-size:14px}
+  .value-grid{grid-template-columns:1fr}
+  .works-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{padding:9px 6px}
+  .step-num{width:30px;height:30px;font-size:12px}
+  .step-tx b{font-size:12.5px}
+  .step-tx small{display:none}
+  .panel,.track-form{padding:18px}
+  .step-info{padding:20px}
+  .order-kv{grid-template-columns:1fr 1fr}
+  .order-kv div:nth-child(2){border-right:0}
+  .order-kv div:nth-child(-n+2){border-bottom:1px solid rgba(138,90,18,.12)}
+  .chat-panel{right:12px;left:12px;width:auto;bottom:86px}
+  .chat-launcher{right:16px;bottom:16px;width:52px;height:52px}
+  .foot-grid{grid-template-columns:1fr}
+  .sec{padding:52px 0}
+  .float-chip{display:none}
+  .hero-cta .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+/* ============ 金黑主题 ============ */
+html[data-theme="gold"]{
+  --ink:#f8eeda;
+  --ink-soft:#e3d2b0;
+  --ink-mute:#a99madd;
+  --ink-mute:#ab9a7c;
+  --paper:#0d0904;
+  --paper-2:#151009;
+  --paper-3:#1c150b;
+  --line:rgba(228,181,95,.18);
+  --line-2:rgba(228,181,95,.32);
+  --gold:#d9a94f;
+  --gold-deep:#f0c778;
+  --gold-2:#e6bd72;
+  --gold-3:#f7dfae;
+  --shadow-s:0 1px 2px rgba(0,0,0,.5),0 6px 18px -8px rgba(0,0,0,.8);
+  --shadow-m:0 2px 6px rgba(0,0,0,.45),0 20px 40px -18px rgba(0,0,0,.9);
+  --shadow-l:0 10px 24px -10px rgba(0,0,0,.7),0 40px 80px -40px rgba(0,0,0,1);
+}
+html[data-theme="gold"] body{
+  background:#0b0804;
+  color:var(--ink);
+}
+html[data-theme="gold"] body::before{opacity:.22}
+html[data-theme="gold"] body::after{opacity:.18}
+
+/* 背景动图 */
+.bg-gold{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:url('assets/anim/gold-bg.gif') center/cover no-repeat;
+  filter:saturate(1.05) contrast(1.05);
+}
+.bg-gold::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(125% 90% at 50% 0%, rgba(8,6,2,.26), rgba(8,6,2,.46) 62%, rgba(8,6,2,.58)),
+    linear-gradient(180deg, rgba(8,6,2,.22), rgba(8,6,2,.38));
+}
+html[data-theme="gold"] .bg-straw{display:none}
+
+/* 导航 */
+html[data-theme="gold"] .nav{background:rgba(12,9,4,.82);border-bottom-color:rgba(228,181,95,.18)}
+html[data-theme="gold"] .nav-links a{color:rgba(248,238,218,.74)}
+html[data-theme="gold"] .nav-links a:hover,html[data-theme="gold"] .nav-links a[aria-current="true"]{color:#f7d99a;background:rgba(228,181,95,.14)}
+html[data-theme="gold"] .brand-tx b{color:#f8eeda}
+html[data-theme="gold"] .brand-tx span{color:var(--gold-deep)}
+html[data-theme="gold"] .cur{background:rgba(255,255,255,.06);border-color:rgba(228,181,95,.3);color:#e8d6b3}
+html[data-theme="gold"] .cur:hover{background:rgba(255,255,255,.1);border-color:var(--gold)}
+html[data-theme="gold"] .icon-btn{background:rgba(255,255,255,.06);border-color:rgba(228,181,95,.3)}
+html[data-theme="gold"] .icon-btn svg{stroke:#f0c778}
+html[data-theme="gold"] .lang-btn{background:rgba(255,255,255,.05);border-color:rgba(228,181,95,.3);color:#c9b48c}
+html[data-theme="gold"] .lang-btn[data-lang="zh"] b[data-k="zh"],
+html[data-theme="gold"] .lang-btn[data-lang="en"] b[data-k="en"]{background:#e6bd72;color:#17110a}
+html[data-theme="gold"] .mnav{background:rgba(12,9,4,.9);border-bottom-color:rgba(228,181,95,.18)}
+html[data-theme="gold"] .mnav a{background:rgba(255,255,255,.05);border-color:rgba(228,181,95,.25);color:#e3d2b0}
+html[data-theme="gold"] .mnav a[aria-current="true"]{background:#e6bd72;border-color:#e6bd72;color:#17110a}
+
+/* 文本与标题 */
+html[data-theme="gold"] .eyebrow{color:#e9c07a}
+html[data-theme="gold"] .eyebrow::before,html[data-theme="gold"] .eyebrow::after{background:linear-gradient(90deg,transparent,rgba(233,192,122,.75))}
+html[data-theme="gold"] .sec-head p{color:rgba(240,226,199,.72)}
+html[data-theme="gold"] .hero-sub{color:rgba(240,226,199,.8)}
+html[data-theme="gold"] .hero-sub b{color:#fbeccd}
+html[data-theme="gold"] .hero h1 em{background:linear-gradient(100deg,#f3d79a,#e6bd72 40%,#f8e6bd 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-theme="gold"] .hero-stats{border-top-color:rgba(228,181,95,.2)}
+html[data-theme="gold"] .hero-stats b{color:#f2ce8b}
+html[data-theme="gold"] .hero-stats span{color:rgba(240,226,199,.62)}
+html[data-theme="gold"] .hr-gold{background:linear-gradient(90deg,transparent,rgba(228,181,95,.35) 15%,rgba(228,181,95,.35) 85%,transparent)}
+
+/* 首屏卡片 */
+html[data-theme="gold"] .hero-card{background:rgba(18,13,6,.86);border-color:rgba(228,181,95,.28)}
+html[data-theme="gold"] .hero-card .plate{background:linear-gradient(180deg,rgba(26,19,9,.94),rgba(16,11,5,.96));border-top-color:rgba(228,181,95,.2)}
+html[data-theme="gold"] .plate b{color:#f8eeda}
+html[data-theme="gold"] .plate small{color:rgba(240,226,199,.6)}
+html[data-theme="gold"] .float-chip{background:rgba(20,14,7,.9);border-color:rgba(228,181,95,.28);color:#efdcb8}
+html[data-theme="gold"] .float-chip b{color:#f2ce8b}
+html[data-theme="gold"] .float-chip span{color:rgba(240,226,199,.6)}
+
+/* 通用卡片 / 面板 */
+html[data-theme="gold"] .vcard,
+html[data-theme="gold"] .panel,
+html[data-theme="gold"] .result,
+html[data-theme="gold"] .chan,
+html[data-theme="gold"] .step-body,
+html[data-theme="gold"] .pcard{
+  background:linear-gradient(160deg,rgba(26,19,9,.78),rgba(14,10,5,.84));
+  border-color:rgba(228,181,95,.24);
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.95);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+}
+html[data-theme="gold"] .vcard h3,html[data-theme="gold"] .pcard-body h3{color:#f8eeda}
+html[data-theme="gold"] .vcard p{color:rgba(240,226,199,.66)}
+html[data-theme="gold"] .vcard .tag{background:rgba(228,181,95,.16);color:#f0c778;border-color:rgba(228,181,95,.3)}
+html[data-theme="gold"] .vicon{background:linear-gradient(150deg,rgba(228,181,95,.28),rgba(228,181,95,.12));border-color:rgba(228,181,95,.35)}
+html[data-theme="gold"] .vicon svg{stroke:#f0c778}
+html[data-theme="gold"] .pcard-size{color:rgba(240,226,199,.55)}
+html[data-theme="gold"] .pcard-price{color:#f2ce8b}
+
+/* 流程 */
+html[data-theme="gold"] .proc{background:transparent;border-color:rgba(228,181,95,.14)}
+html[data-theme="gold"] .steps::before{background:linear-gradient(180deg,rgba(228,181,95,.2),rgba(228,181,95,.45),rgba(228,181,95,.2))}
+html[data-theme="gold"] .step-num{background:rgba(20,14,7,.9);border-color:rgba(228,181,95,.3);color:#f0c778}
+html[data-theme="gold"] .step-tx b{color:#f3e3c6}
+html[data-theme="gold"] .step-tx small{color:rgba(240,226,199,.55)}
+html[data-theme="gold"] .step:hover{background:rgba(228,181,95,.07)}
+html[data-theme="gold"] .step-info h3{color:#f8eeda}
+html[data-theme="gold"] .step-info p,html[data-theme="gold"] .step-list li{color:rgba(240,226,199,.72)}
+html[data-theme="gold"] .step-vis{background:rgba(255,245,220,.05);border-color:rgba(228,181,95,.16)}
+html[data-theme="gold"] .pill{background:rgba(228,181,95,.14);border-color:rgba(228,181,95,.26);color:#e8d6b3}
+html[data-theme="gold"] .pill.time{background:rgba(255,255,255,.06);border-color:rgba(228,181,95,.22);color:#f0c778}
+
+/* 定制器 */
+html[data-theme="gold"] .panel h3{color:#f8eeda}
+html[data-theme="gold"] .panel .hint,html[data-theme="gold"] .field > label{color:rgba(240,226,199,.6)}
+html[data-theme="gold"] .opt{background:rgba(255,255,255,.05);border-color:rgba(228,181,95,.24);color:#ecdcbc}
+html[data-theme="gold"] .opt small{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .opt:hover{background:rgba(255,255,255,.09);border-color:var(--gold)}
+html[data-theme="gold"] .opt[aria-pressed="true"]{background:linear-gradient(150deg,rgba(228,181,95,.9),rgba(214,164,72,.85));border-color:#f0c778;color:#1b1308}
+html[data-theme="gold"] .opt[aria-pressed="true"] small{color:rgba(27,19,8,.72)}
+html[data-theme="gold"] .toggle-row{border-color:rgba(228,181,95,.18)}
+html[data-theme="gold"] .toggle-row span{color:rgba(240,226,199,.72)}
+html[data-theme="gold"] .qty-val{color:#f2ce8b}
+
+/* 报价单 */
+html[data-theme="gold"] .quote-card{background:linear-gradient(165deg,rgba(32,23,11,.94),rgba(15,10,5,.96));border-color:rgba(228,181,95,.34)}
+html[data-theme="gold"] .quote-head{border-color:rgba(228,181,95,.22)}
+html[data-theme="gold"] .quote-head h3{color:#f8eeda}
+html[data-theme="gold"] .quote-head small{color:rgba(240,226,199,.55)}
+html[data-theme="gold"] .quote-amount .num{color:#fbeac9}
+html[data-theme="gold"] .quote-amount .unit,html[data-theme="gold"] .quote-amount .alt{color:rgba(240,226,199,.6)}
+html[data-theme="gold"] .qline{color:rgba(240,226,199,.78)}
+html[data-theme="gold"] .qline.total{color:#fbeac9;border-color:rgba(228,181,95,.22)}
+html[data-theme="gold"] .qline.disc b{color:#8fce7e}
+html[data-theme="gold"] .quote-note{color:rgba(240,226,199,.45)}
+html[data-theme="gold"] .trust{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .badge-live{background:rgba(143,206,126,.14);border-color:rgba(143,206,126,.3);color:#a8dc98}
+
+/* 物流 */
+html[data-theme="gold"] #track{background:transparent}
+html[data-theme="gold"] .track-search input{background:rgba(0,0,0,.45);border-color:rgba(228,181,95,.26);color:#f8eeda}
+html[data-theme="gold"] .track-search input::placeholder{color:rgba(240,226,199,.4)}
+html[data-theme="gold"] .demo-orders button{color:#f0c778;border-color:rgba(228,181,95,.3)}
+html[data-theme="gold"] .demo-orders span,html[data-theme="gold"] .track-side .line{color:rgba(240,226,199,.6)}
+html[data-theme="gold"] .track-side .line b{color:#f3e3c6}
+html[data-theme="gold"] .track-side .line svg{stroke:#e9c07a}
+html[data-theme="gold"] .order-kv{background:rgba(228,181,95,.08);border-color:rgba(228,181,95,.16)}
+html[data-theme="gold"] .order-kv div{border-color:rgba(228,181,95,.14)}
+html[data-theme="gold"] .order-kv small{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .order-kv b{color:#f3e3c6}
+html[data-theme="gold"] .order-top{border-color:rgba(228,181,95,.16)}
+html[data-theme="gold"] .order-top .oid{color:#fbeac9}
+html[data-theme="gold"] .order-top .meta{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .timeline .tl-tx b{color:rgba(240,226,199,.55)}
+html[data-theme="gold"] .tl-item.done .tl-tx b,html[data-theme="gold"] .tl-item.now .tl-tx b{color:#f3e3c6}
+html[data-theme="gold"] .tl-item.now .tl-tx b{color:#f2ce8b}
+html[data-theme="gold"] .tl-tx small{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .tl-tx time{color:rgba(240,226,199,.38)}
+html[data-theme="gold"] .tl-item::before{background:rgba(228,181,95,.22)}
+html[data-theme="gold"] .tl-dot{background:rgba(20,14,7,.9);border-color:rgba(228,181,95,.3)}
+html[data-theme="gold"] .result-foot,html[data-theme="gold"] .result-foot small{border-color:rgba(228,181,95,.16);color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .result-empty{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .result-empty svg{stroke:rgba(228,181,95,.45)}
+
+/* 客服 */
+html[data-theme="gold"] .faq{border-color:rgba(228,181,95,.16)}
+html[data-theme="gold"] .faq details{border-color:rgba(228,181,95,.16)}
+html[data-theme="gold"] .faq summary{color:#f3e3c6}
+html[data-theme="gold"] .faq summary::after{border-color:#e9c07a}
+html[data-theme="gold"] .faq .ans{color:rgba(240,226,199,.68)}
+html[data-theme="gold"] .chan b{color:#f3e3c6}
+html[data-theme="gold"] .chan small{color:rgba(240,226,199,.55)}
+html[data-theme="gold"] .chan .go{color:#f0c778}
+html[data-theme="gold"] .chan-ico{background:linear-gradient(150deg,rgba(228,181,95,.28),rgba(228,181,95,.12));border-color:rgba(228,181,95,.32)}
+html[data-theme="gold"] .chan-ico svg{stroke:#f0c778}
+html[data-theme="gold"] .svc-card{background:rgba(228,181,95,.08);border-color:rgba(228,181,95,.28)}
+html[data-theme="gold"] .svc-card b{color:#f3e3c6}
+html[data-theme="gold"] .svc-card p{color:rgba(240,226,199,.62)}
+
+/* 页脚 */
+html[data-theme="gold"] footer{background:linear-gradient(180deg,rgba(10,7,3,.6),rgba(8,6,3,.9));border-top-color:rgba(228,181,95,.16)}
+html[data-theme="gold"] .foot-brand p,html[data-theme="gold"] .foot-col a,html[data-theme="gold"] .foot-col span{color:rgba(240,226,199,.55)}
+html[data-theme="gold"] .foot-col h4{color:#e9c07a}
+html[data-theme="gold"] .foot-col a:hover{color:#f2ce8b}
+html[data-theme="gold"] .foot-bottom{border-top-color:rgba(228,181,95,.14);color:rgba(240,226,199,.4)}
+
+/* 浮层/聊天 */
+html[data-theme="gold"] .chat-panel{background:#100c06;border-color:rgba(228,181,95,.3)}
+html[data-theme="gold"] .chat-body{background:linear-gradient(180deg,#0e0a05,#120d07)}
+html[data-theme="gold"] .msg.bot{background:rgba(255,255,255,.07);border-color:rgba(228,181,95,.2);color:#efdcb8}
+html[data-theme="gold"] .msg .t{color:rgba(240,226,199,.35)}
+html[data-theme="gold"] .quick{background:#120d07}
+html[data-theme="gold"] .quick button{background:rgba(255,255,255,.06);border-color:rgba(228,181,95,.28);color:#e9c07a}
+html[data-theme="gold"] .chat-input{background:#0f0b06;border-color:rgba(228,181,95,.2)}
+html[data-theme="gold"] .chat-input input{background:rgba(0,0,0,.5);border-color:rgba(228,181,95,.25);color:#f8eeda}
+html[data-theme="gold"] .typing{background:rgba(255,255,255,.07);border-color:rgba(228,181,95,.2)}
+html[data-theme="gold"] .toast{background:#e6bd72;color:#1a1208}
+
+/* 作品墙 */
+html[data-theme="gold"] .wall{background:transparent;border-color:rgba(228,181,95,.14)}
+html[data-theme="gold"] .wtile{border-color:rgba(228,181,95,.24)}
+html[data-theme="gold"] .wall-foot{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .works-foot{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .more-link{color:#f0c778;border-color:rgba(228,181,95,.35)}
+
+/* 装饰层减弱，让背景更突出 */
+html[data-theme="gold"] .hero-wheat{opacity:.18}
+html[data-theme="gold"] .hero::before{opacity:.35}
+html[data-theme="gold"] .story-note{background:rgba(20,14,7,.9);border-color:rgba(228,181,95,.28)}
+html[data-theme="gold"] .story-note b{color:#f2ce8b}
+html[data-theme="gold"] .story-note span{color:rgba(240,226,199,.6)}
+html[data-theme="gold"] .story-quote{background:linear-gradient(90deg,rgba(228,181,95,.14),transparent);color:#f3e3c6;border-color:rgba(228,181,95,.5)}
+html[data-theme="gold"] .story-quote small{color:rgba(240,226,199,.5)}
+html[data-theme="gold"] .mini-facts b{color:#f2ce8b}
+html[data-theme="gold"] .mini-facts div{color:rgba(240,226,199,.55)}
+html[data-theme="gold"] .story-text p{color:rgba(240,226,199,.74)}
+html[data-theme="gold"] .story-text p b{color:#fbeccd}
+
+/* 只在文字后面加底衬，其余区域露出动图 */
+html[data-theme="gold"] .sec-head{
+  padding:18px 22px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(10,7,3,.58),rgba(10,7,3,.44));
+  border:1px solid rgba(228,181,95,.12);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+}
+html[data-theme="gold"] .sec-head.center{margin-left:auto;margin-right:auto}
+html[data-theme="gold"] .hero-sub{padding:14px 16px;border-radius:12px;background:rgba(10,7,3,.46);border:1px solid rgba(228,181,95,.1)}
+html[data-theme="gold"] .hero-stats{padding:16px 18px;border-radius:14px;background:rgba(10,7,3,.42);border:1px solid rgba(228,181,95,.1)}
+html[data-theme="gold"] .story-text p{padding:10px 14px;border-radius:10px;background:rgba(10,7,3,.44)}
+html[data-theme="gold"] .works-foot,html[data-theme="gold"] .wall-foot{
+  display:inline-flex;padding:8px 14px;border-radius:999px;background:rgba(10,7,3,.55);border:1px solid rgba(228,181,95,.12);
+}
+html[data-theme="gold"] .foot-brand p{padding:8px 12px;border-radius:10px;background:rgba(10,7,3,.45)}
+html[data-theme="gold"] .themes{padding:12px 14px;border-radius:14px;background:rgba(10,7,3,.4)}
+html[data-theme="gold"] .wall-grid,html[data-theme="gold"] .works-grid{position:relative}
+</style>
+</head>
+<body>
+
+<div class="bg-gold" aria-hidden="true"></div>
+
+<!-- ================= 公共 SVG 定义（麦秆色 + 纹理） ================= -->
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gStrawA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbecc4"/><stop offset=".38" stop-color="#e8c37d"/>
+      <stop offset=".72" stop-color="#cf9c3f"/><stop offset="1" stop-color="#b57d24"/>
+    </linearGradient>
+    <linearGradient id="gStrawB" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#f2d59a"/><stop offset=".5" stop-color="#d9a441"/>
+      <stop offset="1" stop-color="#a06416"/>
+    </linearGradient>
+    <linearGradient id="gStrawC" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#fdf3d6"/><stop offset="1" stop-color="#e4bd74"/>
+    </linearGradient>
+    <linearGradient id="gStrawD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a86c1c"/><stop offset=".55" stop-color="#7d4c10"/>
+      <stop offset="1" stop-color="#4f2e08"/>
+    </linearGradient>
+    <linearGradient id="gPaper" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#fbf2dc"/><stop offset=".55" stop-color="#f4e6c8"/>
+      <stop offset="1" stop-color="#ecd9b4"/>
+    </linearGradient>
+    <linearGradient id="gInk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9cf9a"/><stop offset="1" stop-color="#c4963f"/>
+    </linearGradient>
+    <radialGradient id="gSun" cx=".38" cy=".32" r=".78">
+      <stop offset="0" stop-color="#fff4d4"/><stop offset=".55" stop-color="#efc86f"/>
+      <stop offset="1" stop-color="#c08a2c"/>
+    </radialGradient>
+    <radialGradient id="gVig" cx=".5" cy=".45" r=".78">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5a3a0c" stop-opacity=".22"/>
+    </radialGradient>
+    <pattern id="pStraw" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#7d4c10" stroke-opacity=".26" stroke-width="1.1"/>
+      <line x1="3.5" y1="0" x2="3.5" y2="7" stroke="#fff6dd" stroke-opacity=".34" stroke-width="1"/>
+    </pattern>
+    <pattern id="pSeed" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.1" fill="#5a3a0c" fill-opacity=".55"/>
+    </pattern>
+  </defs>
+</svg>
+
+<!-- ================= 导航 ================= -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="麦秆画跨境定制平台首页">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+        <rect x="1" y="1" width="42" height="42" rx="11" fill="#f6e8cb" stroke="#c08a2c" stroke-opacity=".55"/>
+        <path d="M22 35V13" stroke="#a9761c" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M22 20c-4.4-.6-7-3.2-7.6-7.2 4.4.4 7 3 7.6 7.2Z" fill="#d9a441"/>
+        <path d="M22 20c4.4-.6 7-3.2 7.6-7.2-4.4.4-7 3-7.6 7.2Z" fill="#e8c37d"/>
+        <path d="M22 27.5c-4-.5-6.4-2.9-7-6.5 4 .4 6.4 2.7 7 6.5Z" fill="#c08a2c" opacity=".9"/>
+        <path d="M22 27.5c4-.5 6.4-2.9 7-6.5-4 .4-6.4 2.7-7 6.5Z" fill="#d9a441" opacity=".9"/>
+        <circle cx="22" cy="11.4" r="1.5" fill="#7d4c10"/>
+      </svg>
+      <span class="brand-tx"><b>麦秆画</b><span>STRAW ART ATELIER</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#story">品牌背景</a>
+      <a href="#value">工艺价值</a>
+      <a href="#works">作品</a>
+      <a href="#process">设计流程</a>
+      <a href="#customize">在线定制</a>
+      <a href="#track">查物流</a>
+      <a href="#service">客服</a>
+    </nav>
+    <div class="nav-acts">
+      <button class="lang-btn" type="button" id="langBtn" data-lang-btn data-lang="zh" aria-pressed="false" aria-label="切换语言 / Switch language">
+        <b data-k="zh">中</b><b data-k="en">EN</b>
+      </button>
+      <label class="sr-only" for="curSel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">结算货币</label>
+      <select class="cur" id="curSel" aria-label="结算货币">
+        <option value="USD">USD $</option>
+        <option value="CNY">CNY ¥</option>
+        <option value="EUR">EUR €</option>
+        <option value="GBP">GBP £</option>
+      </select>
+      <button class="icon-btn" id="navTrack" title="查询订单物流" aria-label="查询订单物流">
+        <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17.5" cy="18.5" r="1.8"/></svg>
+      </button>
+      <button class="icon-btn" id="navChat" title="联系在线客服" aria-label="联系在线客服">
+        <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-3.1-6.3"/><path d="M21 4v5h-5"/><path d="M8 11h8M8 15h5"/></svg>
+      </button>
+      <a class="btn btn-gold btn-sm" href="#customize">开始定制</a>
+    </div>
+  </div>
+  <div class="mnav">
+    <div class="mnav-in">
+      <a href="#story">品牌背景</a>
+      <a href="#value">工艺价值</a>
+      <a href="#works">作品</a>
+      <a href="#process">设计流程</a>
+      <a href="#customize">在线定制</a>
+      <a href="#track">查物流</a>
+      <a href="#service">客服</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div class="hero-wheat" data-wheat aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow reveal">中国非遗 · 麦秆画 · 跨境定制</div>
+        <h1 class="reveal" data-i18n-html="hero.title">把一根<em>麦秆</em><br>做成世界收藏的艺术</h1>
+        <p class="hero-sub reveal" data-i18n-html="hero.sub">
+          从华北麦田到纽约客厅。我们提供<b>选稿打样 → 手工制作 → 装裱质检 → 跨境直发</b>的全链路定制：
+          <b>1 件起订、7 天出样、28 国签收</b>，支持品牌联名与 OEM/ODM。
+        </p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-gold" href="#customize">在线定制报价
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#process">看制作流程</a>
+        </div>
+        <div class="hero-stats reveal">
+          <div><b>28</b><span>国家与地区直发</span></div>
+          <div><b>3,400+</b><span>跨境定制订单</span></div>
+          <div><b>7 天</b><span>出样 / 打样周期</span></div>
+          <div><b>96%</b><span>复购与转介绍</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art reveal">
+        <div class="hero-card">
+          <img src="assets/works/shuanghe.jpg" width="700" height="875" alt="麦秆画《双鹤朝阳》实拍" loading="eager">
+          <div class="plate">
+            <div>
+              <b>双鹤朝阳 · Two Cranes</b>
+              <small>40 × 60 cm ｜ 麦秆拼贴 ｜ 实木框</small>
+            </div>
+            <span class="price" data-usd="189">$189</span>
+          </div>
+        </div>
+        <div class="float-chip chip-1"><b>非遗工坊直做</b><span>河南 · 濮阳基地</span></div>
+        <div class="float-chip chip-2"><b>DHL 3–7 天</b><span>含全程物流追踪</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hr-gold">
+
+  <!-- ================= 品牌背景 ================= -->
+  <section class="sec" id="story">
+    <div class="wrap story-grid">
+      <div class="story-visual reveal">
+        <div class="story-frame">
+          <img src="assets/works/mudan.jpg" width="700" height="875" alt="麦秆画《金牡丹》实拍细节" loading="lazy">
+        </div>
+        <div class="story-note">
+          <b>一束麦秆，十二道工</b>
+          <span>选秆 · 浸泡 · 蒸煮 · 熨平 · 剖切 · 分色 · 描图 · 剪片 · 烫色 · 拼贴 · 装裱 · 质检</span>
+        </div>
+      </div>
+      <div class="story-text reveal">
+        <div class="eyebrow">品牌背景 / OUR STORY</div>
+        <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 18px" data-i18n-html="story.title">让麦秆走出麦田，<br>让手艺走进世界的客厅</h2>
+        <p data-i18n-html="story.p1">
+          麦秆画起源于隋唐，以小麦秸秆为唯一主材：剖开的麦秆自带天然蜡质光泽，
+          经<b>浸泡软化、蒸煮防蛀、熨烫展平、剖切分色</b>后，再由匠人逐片拼贴成画。
+          它既是农作物废弃物的再利用，也是<b>可保存数十年的收藏级手工艺术品</b>。
+        </p>
+        <p data-i18n-html="story.p2">
+          我们的工坊在河南濮阳与广东潮州，签约 40 余位工艺师，其中 12 位为省市级非遗代表性传承人。
+          过去十年，我们把这门手艺从<b>旅游纪念品</b>重新设计为<b>可定制的艺术商品</b>：
+          统一色卡、标准化装裱、可复刻的工艺参数——让海外买家敢下单、能复购。
+        </p>
+        <div class="story-quote" data-i18n-html="story.quote">
+          “海外客户买的不是一张画，是一段能被讲述的来源。
+          所以我们把每幅作品的麦秆产地、匠人姓名、制作日期都写进证书。”
+          <small>— 主理人 · 王砚秋</small>
+        </div>
+        <div class="mini-facts">
+          <div><b>2 大</b><span>非遗工坊基地</span></div>
+          <div><b>12 位</b><span>传承人驻场</span></div>
+          <div><b>48h</b><span>报价响应</span></div>
+          <div><b>5 年</b><span>作品质保</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 工艺价值 ================= -->
+  <section class="sec sec-tight" id="value">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="eyebrow">工艺价值 / WHY STRAW ART</div>
+        <h2>为什么麦秆画值得被卖到海外</h2>
+        <p>材料几乎免费，价值来自手艺与叙事。这是我们为客户算过的六笔账。</p>
+      </div>
+      <div class="value-grid">
+        <article class="vcard reveal">
+          <div class="vicon"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1 5.6L12 15.7 7.1 18.4l1-5.6L4 8.9l5.6-.7z"/></svg></div>
+          <h3>非遗手工 · 一物一版</h3>
+          <p>每幅作品由匠人手工剖秆拼贴，麦秆天然色差让两幅画永不重复，天然具备“限量”属性。</p>
+          <span class="tag">稀缺性</span>
+        </article>
+        <article class="vcard reveal">
+          <div class="vicon"><svg viewBox="0 0 24 24"><path d="M4 19V9M9 19V5M14 19v-8M19 19V8"/><path d="M3 19h18"/></svg></div>
+          <h3>低成本 · 高溢价</h3>
+          <p>主材为农业秸秆，成本集中在人工。终端零售价 $89–$2,900，毛利率通常可达 55%–70%。</p>
+          <span class="tag">利润模型</span>
+        </article>
+        <article class="vcard reveal">
+          <div class="vicon"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/></svg></div>
+          <h3>轻小易运 · 破损率低</h3>
+          <p>单幅 1.2kg 起，可平装纸箱+蜂窝板，空运成本可控；标准化包装让破损率稳定在 0.6% 以下。</p>
+          <span class="tag">跨境友好</span>
+        </article>
+        <article class="vcard reveal">
+          <div class="vicon"><svg viewBox="0 0 24 24"><path d="M12 21c5-4 7-7.4 7-10.5A7 7 0 0 0 5 10.5C5 13.6 7 17 12 21z"/><path d="M12 6c-2 2.4-2 5.6 0 8 2-2.4 2-5.6 0-8z"/></svg></div>
+          <h3>环保叙事 · 可讲故事</h3>
+          <p>秸秆再利用 + 天然可降解材料，契合 ESG、绿色消费与非塑料礼赠趋势，营销素材自带话题。</p>
+          <span class="tag">ESG 友好</span>
+        </article>
+        <article class="vcard reveal">
+          <div class="vicon"><svg viewBox="0 0 24 24"><path d="M4 17l5-5-5-5"/><path d="M12 7h8M12 12h8M12 17h5"/></svg></div>
+          <h3>1 件起订 · 支持 OEM</h3>
+          <p>样品单 1–3 件即可下单，批量可做品牌联名：定制礼盒、品牌卡片、独立条码与吊牌。</p>
+          <span class="tag">低门槛</span>
+        </article>
+        <article class="vcard reveal">
+          <div class="vicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg></div>
+          <h3>全链路托管 · DDP 可选</h3>
+          <p>报关资料、原产地证、HS 归类、干线运输、目的国清关与末端派送一站式，可做双清包税到门。</p>
+          <span class="tag">省心交付</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 精选系列（实拍产品卡） ================= -->
+  <section class="sec" id="works">
+    <div class="wrap">
+      <div class="works-top">
+        <div class="sec-head reveal">
+          <div class="eyebrow">精选系列 / FEATURED</div>
+          <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 8px">小批量现货，即刻可发</h2>
+          <p>工坊常备三款版式，现货 7 天内出货；也可按你的尺寸、配色与包装重新制作。</p>
+        </div>
+        <a class="more-link reveal" href="#archive" data-i18n-html="works.more">查看全部作品
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="works-grid" id="worksGrid">
+        <article class="pcard reveal">
+          <div class="pcard-media">
+            <img src="assets/works/mudan.jpg" width="700" height="875" alt="麦秆画《金牡丹》实拍：分层麦秆拼贴的牡丹花头" loading="eager">
+            <span class="pcard-tag">花卉</span>
+            <button class="pcard-add" type="button" data-cart="金牡丹">加入询价车</button>
+          </div>
+          <div class="pcard-body">
+            <h3 data-i18n-html="work.mudan">金牡丹<span>PEONY IN GOLD</span></h3>
+            <div class="pcard-meta"><span class="pcard-price" data-usd="289">$289</span><span class="pcard-size">60 × 90 cm</span></div>
+          </div>
+        </article>
+        <article class="pcard reveal">
+          <div class="pcard-media">
+            <img src="assets/works/shuanghe.jpg" width="700" height="875" alt="麦秆画《双鹤朝阳》实拍：双鹤与朝阳的麦秆拼贴作品" loading="eager">
+            <span class="pcard-tag">飞禽</span>
+            <button class="pcard-add" type="button" data-cart="双鹤朝阳">加入询价车</button>
+          </div>
+          <div class="pcard-body">
+            <h3 data-i18n-html="work.cranes">双鹤朝阳<span>TWO CRANES AT SUNRISE</span></h3>
+            <div class="pcard-meta"><span class="pcard-price" data-usd="189">$189</span><span class="pcard-size">40 × 60 cm</span></div>
+          </div>
+        </article>
+        <article class="pcard reveal">
+          <div class="pcard-media is-dark">
+            <img src="assets/works/jinli.jpg" width="700" height="875" alt="麦秆画《锦鲤静水》实拍：深色背景下的锦鲤麦秆作品" loading="eager">
+            <span class="pcard-tag">水族</span>
+            <button class="pcard-add" type="button" data-cart="锦鲤静水">加入询价车</button>
+          </div>
+          <div class="pcard-body">
+            <h3 data-i18n-html="work.koi">锦鲤静水<span>KOI IN STILL WATER</span></h3>
+            <div class="pcard-meta"><span class="pcard-price" data-usd="169">$169</span><span class="pcard-size">40 × 60 cm</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="themes reveal" id="themes">
+        <span class="themes-label">更多可定制题材</span>
+        <div class="theme-chips">
+          <a class="tchip" href="#customize"><i data-art="sunflower"></i><span>向日葵</span></a>
+          <a class="tchip" href="#customize"><i data-art="crane"></i><span>云鹤</span></a>
+          <a class="tchip" href="#customize"><i data-art="koi"></i><span>锦鲤</span></a>
+          <a class="tchip" href="#customize"><i data-art="moon"></i><span>山月</span></a>
+          <a class="tchip" href="#customize"><i data-art="bamboo"></i><span>竹影</span></a>
+          <a class="tchip" href="#customize"><i data-art="peony"></i><span>牡丹</span></a>
+        </div>
+      </div>
+      <div class="works-foot reveal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a5a12" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.6"/></svg>
+        <span>作品图为工坊实拍。麦秆天然色差与拼贴纹理属正常现象，可先索取实物样再下单。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 作品墙（网络实拍） ================= -->
+  <section class="sec wall" id="archive">
+    <div class="wrap">
+      <div class="works-top">
+        <div class="sec-head reveal" style="max-width:660px">
+          <div class="eyebrow">作品墙 / ARCHIVE</div>
+          <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 12px">真实的麦秆画，长这样</h2>
+          <p>以下为公开报道与图库中出现过的麦秆画实物照，用来展示材质、色阶与装裱差异；具体题材都能按你的需求复刻。</p>
+        </div>
+      </div>
+      <div class="wall-grid">
+        <figure class="wtile reveal">
+          <img src="assets/web/n1.jpg" width="900" height="901" alt="麦秆画实物照 01" loading="lazy">
+          <figcaption><span>No.01</span>麦秆拼贴 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web/n2.jpg" width="900" height="1600" alt="麦秆画实物照 02" loading="lazy">
+          <figcaption><span>No.02</span>麦秆拼贴 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web/g5.jpg" width="900" height="1014" alt="麦秆画实物照 03" loading="lazy">
+          <figcaption><span>No.03</span>麦秆拼贴 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web/n3.jpg" width="900" height="1388" alt="麦秆画实物照 04" loading="lazy">
+          <figcaption><span>No.04</span>麦秆拼贴 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web/g6.jpg" width="900" height="870" alt="麦秆画实物照 05" loading="lazy">
+          <figcaption><span>No.05</span>麦秆拼贴 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web/n4.jpg" width="900" height="880" alt="麦秆画实物照 06" loading="lazy">
+          <figcaption><span>No.06</span>麦秆拼贴 · 实拍</figcaption>
+        </figure>
+      </div>
+      <div class="wall-foot reveal">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.6v.6"/></svg>
+        图片来自公开网络报道与图库，仅作材质与工艺示意；商用请替换为你自己的作品实拍。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 设计流程 ================= -->
+  <section class="sec proc" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">设计流程 / DESIGN PROCESS</div>
+        <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 12px">从一张参考图，到一件能上架的商品</h2>
+        <p>六个阶段、每一阶段都有交付物与验收标准。点击左侧阶段查看该环节做什么。</p>
+      </div>
+      <div class="proc-grid">
+        <div class="steps reveal" role="tablist" aria-label="制作阶段" id="stepList"></div>
+        <div class="step-body reveal" id="stepBody" role="tabpanel" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 在线定制 ================= -->
+  <section class="sec" id="customize">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">在线定制 / CUSTOM QUOTE</div>
+        <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 12px">三分钟，拿到一份可执行的报价</h2>
+        <p>选择规格与数量，右侧实时生成 FOB 参考价与交期。正式报价以确认打样稿后为准。</p>
+      </div>
+      <div class="cfg-grid">
+        <div class="panel reveal">
+          <h3><span class="n">1</span>选择主题与规格</h3>
+          <p class="hint">所有规格均支持横竖构图互换；更大尺寸可单独核价。</p>
+          <div class="field">
+            <label>作品主题</label>
+            <div class="opt-row" id="themeRow">
+              <button class="opt" data-theme="peony" aria-pressed="true">金牡丹<small>高端家居</small></button>
+              <button class="opt" data-theme="crane" aria-pressed="false">双鹤朝阳<small>商务礼赠</small></button>
+              <button class="opt" data-theme="koi" aria-pressed="false">锦鲤静水<small>水族 / 门店</small></button>
+              <button class="opt" data-theme="moon" aria-pressed="false">山月<small>酒店 / 办公</small></button>
+            </div>
+          </div>
+          <div class="field">
+            <label>成品尺寸</label>
+            <div class="opt-row" id="sizeRow">
+              <button class="opt" data-size="s" aria-pressed="false">30 × 40 cm<small>$89 起</small></button>
+              <button class="opt" data-size="m" aria-pressed="true">40 × 60 cm<small>$159 起</small></button>
+              <button class="opt" data-size="l" aria-pressed="false">60 × 90 cm<small>$289 起</small></button>
+              <button class="opt" data-size="xl" aria-pressed="false">90 × 120 cm<small>$520 起</small></button>
+            </div>
+          </div>
+          <div class="field">
+            <label>装裱方式</label>
+            <div class="opt-row" id="frameRow">
+              <button class="opt" data-frame="none" aria-pressed="true">简装<small>无框 含背板</small></button>
+              <button class="opt" data-frame="wood" aria-pressed="false">实木框<small>+ $35</small></button>
+              <button class="opt" data-frame="float" aria-pressed="false">亚克力悬浮<small>+ $55</small></button>
+            </div>
+          </div>
+          <div class="field">
+            <label style="display:flex;justify-content:space-between"><span>定制数量</span> <span style="font-weight:400;color:#7c6a4d">≥10 件 8% off · ≥50 件 15% off</span></label>
+            <div class="slider">
+              <input type="range" id="qtyRange" min="1" max="200" value="12" step="1" aria-label="定制数量">
+              <span class="qty-val" id="qtyVal">12 件</span>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <span>添加品牌礼盒与说明卡（+ $12 / 件）</span>
+            <button class="switch" id="giftSwitch" aria-pressed="false" aria-label="添加品牌礼盒"></button>
+          </div>
+          <div class="toggle-row" style="border-top-style:solid">
+            <span>需要 DDP 双清包税到门</span>
+            <button class="switch" id="ddpSwitch" aria-pressed="true" aria-label="DDP 双清包税"></button>
+          </div>
+        </div>
+
+        <aside class="quote reveal">
+          <div class="quote-card">
+            <div class="quote-head">
+              <div>
+                <h3>定制报价单</h3>
+                <small>QUOTATION · 参考价，含工艺与简装</small>
+              </div>
+              <span class="badge-live">实时估算</span>
+            </div>
+            <div class="quote-amount">
+              <span class="num" id="qTotal">$2,058</span>
+              <span class="unit" id="qUnit">USD</span>
+              <span class="alt" id="qAlt">≈ ¥14,818<br>单件 $171.5</span>
+            </div>
+            <div class="quote-lines" id="qLines"></div>
+            <div class="quote-foot">
+              <button class="btn btn-gold" id="btnInquiry">提交询价 · 24h 内出正式报价</button>
+              <div class="trust">
+                <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>免费打样抵扣</span></span>
+                <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>贸易保障</span></span>
+              </div>
+              <div class="quote-note">报价基于 FOB 上海/宁波港；DDP 与空运价按目的国另计。</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 物流追踪 ================= -->
+  <section class="sec" id="track">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">订单与物流 / TRACK ORDER</div>
+        <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 12px">你的麦秆画，走到哪一步了</h2>
+        <p>输入订单号即可查看制作进度与国际段轨迹。制作中的订单会显示工坊实时工序状态。</p>
+      </div>
+      <div class="track-wrap">
+        <div class="panel track-form reveal">
+          <h3 style="font-size:14px;letter-spacing:.04em">订单查询</h3>
+          <form class="track-search" id="trackForm">
+            <input id="orderInput" placeholder="输入订单号，如 MG240612" autocomplete="off" aria-label="订单号">
+            <button class="btn btn-dark btn-sm" type="submit">查询</button>
+          </form>
+          <div class="demo-orders">
+            <span>演示单号：</span>
+            <button type="button" data-demo="MG240612">MG240612</button>
+            <button type="button" data-demo="MG240588">MG240588</button>
+            <button type="button" data-demo="MG240731">MG240731</button>
+          </div>
+          <div class="track-side">
+            <div class="line">
+              <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="17.5" cy="18.5" r="1.7"/></svg>
+              <div><b>国际段默认 DHL / UPS</b>发货后 24 小时内同步运单号与轨迹链接。</div>
+            </div>
+            <div class="line">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+              <div><b>运输破损全赔</b>含防潮纸、蜂窝板与四角护角，签收 48h 内可发起理赔。</div>
+            </div>
+            <div class="line">
+              <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              <div><b>需要报关资料？</b>商业发票、装箱单、原产地证可一键下载，HS 编码 9703.00。</div>
+            </div>
+          </div>
+        </div>
+        <div class="result reveal" id="trackResult" aria-live="polite">
+          <div class="result-empty" id="trackEmpty">
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.7"/><circle cx="17.5" cy="18.5" r="1.7"/></svg>
+            <div data-i18n-html="track.empty">输入订单号后，这里会显示完整的制作与运输节点。<br>没有订单号？先用右侧客服聊聊你的项目。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 客服 ================= -->
+  <section class="sec" id="service">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">客户服务 / SUPPORT</div>
+        <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 12px">中英双语，真人跟单</h2>
+        <p>每个订单配 1 名跟单顾问，微信 / WhatsApp / 邮件三通道，工作日 2 小时内响应。</p>
+      </div>
+      <div class="svc-grid">
+        <div class="reveal">
+          <div class="faq">
+            <details open>
+              <summary>最小起订量（MOQ）是多少？可以只买一件吗？</summary>
+              <div class="ans">可以。1 件即可下单，适合终端零售与样品测试。样品单 1–3 件走国际小包或快递到付；批量定制建议 20 件以上，能显著摊薄头程与关税成本。</div>
+            </details>
+            <details>
+              <summary>从确认设计到收到货需要多久？</summary>
+              <div class="ans">标准交期 7–15 天：打样 2 天、手工制作 3–6 天、装裱与质检 1 天、国际运输 3–7 天。旺季（10 月至次年 1 月）建议预留额外 5 天；加急单可申请工坊插单，最快 4 天出货。</div>
+            </details>
+            <details>
+              <summary>运费和关税怎么算？能做 DDP 吗？</summary>
+              <div class="ans">空运按实际重量计费，单幅 1.2–3.5kg；海运拼箱适合 100 件以上。我们可提供 DDP 双清包税到门，也可按 FOB/CIF 由你的货代承接。艺术品类目在多数国家适用较低税率，原产地证与商业发票我们会随货提供。</div>
+            </details>
+            <details>
+              <summary>能否按我们的品牌做联名与定制包装？</summary>
+              <div class="ans">支持 OEM/ODM：来图打样、指定配色与尺寸、定制礼盒、品牌卡片、吊牌、独立条码与说明书。联名最小量 50 件，含 2 版构图方案与 1 次免费改稿。</div>
+            </details>
+            <details>
+              <summary>麦秆画会褪色、生虫或受潮吗？</summary>
+              <div class="ans">麦秆经蒸煮防蛀、熨烫定型与水性保护涂层处理，正常室内避直射光可保存数十年。我们提供 5 年质保：非人为受潮、开胶、褪色可免费修复一次。运输采用防潮纸 + 蜂窝板 + 四角护角，破损率稳定在 0.6% 以下。</div>
+            </details>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="channels">
+            <a class="chan" href="#chat" data-open-chat>
+              <span class="chan-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.9-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+              <span><b>在线客服 · 中文 / English</b><small>工作日 9:00–21:00 (GMT+8)</small></span>
+              <span class="go">立即对话 →</span>
+            </a>
+            <a class="chan" href="https://wa.me/8613800000000" target="_blank" rel="noopener">
+              <span class="chan-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.2A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.8 9.4c.4 2.6 2.2 4.4 4.8 4.8l1-1.2 1.8.8"/></svg></span>
+              <span><b>WhatsApp 商务</b><small>+86 138 0000 0000</small></span>
+              <span class="go">打开 →</span>
+            </a>
+            <a class="chan" href="mailto:hello@strawart.studio">
+              <span class="chan-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></span>
+              <span><b>商务邮箱</b><small>hello@strawart.studio · 24h 内回复</small></span>
+              <span class="go">写信 →</span>
+            </a>
+            <a class="chan" href="#customize">
+              <span class="chan-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="M9 15h2M13 15h2"/></svg></span>
+              <span><b>预约视频验厂</b><small>看窑、看秆、看匠人现场</small></span>
+              <span class="go">预约 →</span>
+            </a>
+          </div>
+          <div class="svc-card">
+            <b><span class="dot"></span><span>此刻有 3 位跟单顾问在线</span></b>
+            <p>平均首次响应 42 秒。报上订单号可直接查进度；新项目请说明用途、数量与目的国，我们能一次给出可执行方案。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+            <rect x="1" y="1" width="42" height="42" rx="11" fill="#f6e8cb" stroke="#c08a2c" stroke-opacity=".55"/>
+            <path d="M22 35V13" stroke="#a9761c" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M22 20c-4.4-.6-7-3.2-7.6-7.2 4.4.4 7 3 7.6 7.2Z" fill="#d9a441"/>
+            <path d="M22 20c4.4-.6 7-3.2 7.6-7.2-4.4.4-7 3-7.6 7.2Z" fill="#e8c37d"/>
+            <path d="M22 27.5c-4-.5-6.4-2.9-7-6.5 4 .4 6.4 2.7 7 6.5Z" fill="#c08a2c" opacity=".9"/>
+            <path d="M22 27.5c4-.5 6.4-2.9 7-6.5-4 .4-6.4 2.7-7 6.5Z" fill="#d9a441" opacity=".9"/>
+            <circle cx="22" cy="11.4" r="1.5" fill="#7d4c10"/>
+          </svg>
+          <span class="brand-tx"><b>麦秆画</b><span>STRAW ART ATELIER</span></span>
+        </div>
+        <p>非遗麦秆画跨境定制平台。连接中国工坊与全球买家：一件起订、全程可追踪、双语跟单。</p>
+      </div>
+      <div class="foot-col">
+        <h4>选购</h4>
+        <a href="#works">全部作品</a>
+        <a href="#customize">在线定制</a>
+        <a href="#process">制作流程</a>
+        <a href="#value">工艺价值</a>
+      </div>
+      <div class="foot-col">
+        <h4>服务</h4>
+        <a href="#track">订单与物流</a>
+        <a href="#service">常见问题</a>
+        <a href="#chat" data-open-chat>在线客服</a>
+        <a href="mailto:hello@strawart.studio">商务合作</a>
+      </div>
+      <div class="foot-col">
+        <h4>交付</h4>
+        <span>DHL / UPS 国际快递</span>
+        <span>DDP 双清包税</span>
+        <span>FOB 上海 / 宁波</span>
+        <span>30% 定金 + 70% 见提单</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 STRAW ART ATELIER · 非遗麦秆画跨境定制（演示站点，数据为示例）</span>
+      <span>隐私政策 · 服务条款 · 知识产权声明</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= 浮动客服 ================= -->
+<button class="chat-launcher" id="chatLauncher" aria-label="打开在线客服" aria-expanded="false">
+  <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.9-4.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
+  <span class="dot"></span>
+  <span class="badge" id="chatBadge">1</span>
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="在线客服">
+  <div class="chat-head">
+    <span class="chat-ava">麦</span>
+    <div>
+      <b>麦秆画 · 工艺顾问 阿禾</b>
+      <small>在线 · 平均 42 秒回复</small>
+    </div>
+    <button class="chat-close" id="chatClose" aria-label="关闭客服窗口">×</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="quick" id="chatQuick"></div>
+  <form class="chat-input" id="chatForm">
+    <input id="chatText" placeholder="输入问题，如：起订量 / 交期 / 运费" autocomplete="off" aria-label="输入消息">
+    <button type="submit" aria-label="发送">
+      <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.4-6.2z"/></svg>
+    </button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   国际化 · 中英切换
+   EN 的键 = 中文原文（空白归一化后比较），值 = 英文
+   ============================================================ */
+window.I18N = (function(){
+  var HTML = {
+    'hero.title': 'Turn a single <em>stalk of straw</em><br>into art the world collects',
+    'hero.sub': 'From wheat fields in North China to living rooms in New York. We run the whole chain — <b>art direction → handcrafting → framing &amp; QC → worldwide shipping</b> — with <b>one-piece minimums, 7-day samples and delivery to 28 countries</b>, plus private label and OEM/ODM.',
+    'story.title': 'Out of the wheat field,<br>into living rooms worldwide',
+    'story.p1': 'Straw art took shape in the Sui–Tang era and uses wheat straw as its only material. Split straw carries a natural waxy sheen; after <b>softening, steaming, pressing and colour sorting</b>, artisans inlay it piece by piece — farm waste turned into <b>a collectible that lasts decades</b>.',
+    'story.p2': 'Our workshops sit in Puyang (Henan) and Chaozhou (Guangdong), working with 40+ artisans — 12 of them recognised provincial or municipal heritage bearers. Over the past decade we redesigned the craft from <b>a souvenir</b> into <b>made-to-order art</b>: one colour system, standard framing, repeatable specs, so overseas buyers can order with confidence and reorder at scale.',
+    'story.quote': '“Overseas clients are not buying a picture, they are buying a story they can tell. That is why every certificate lists where the straw grew, who made it and when.”<small>— Founder, Wang Yanqiu</small>',
+    'work.mudan': 'Golden Peony<span>PEONY IN GOLD</span>',
+    'work.cranes': 'Cranes at Sunrise<span>TWO CRANES AT SUNRISE</span>',
+    'work.koi': 'Koi in Still Water<span>KOI IN STILL WATER</span>',
+    'works.more': 'View all works<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    'track.empty': 'Enter an order number to see production and shipping milestones.<br>No order yet? Talk to our team on the right.'
+  };
+
+  var EN = {
+    /* 导航 / 通用 */
+    '麦秆画':'Straw Art', '品牌背景':'Story', '工艺价值':'Value', '作品':'Works',
+    '设计流程':'Process', '在线定制':'Custom', '查物流':'Track', '客服':'Support',
+    '开始定制':'Start a project', '结算货币':'Billing currency', '发送':'Send',
+    '主导航':'Main navigation', '麦秆画跨境定制平台首页':'Straw Art — home',
+    '订单号':'Order number', '制作阶段':'Production stage', '定制数量':'Quantity',
+    '在线客服':'Live chat', '输入消息':'Type a message', '查询订单物流':'Track an order',
+    '联系在线客服':'Contact support', '打开在线客服':'Open live chat', '关闭客服窗口':'Close chat',
+    '添加品牌礼盒':'Add branded gift box', 'DDP 双清包税':'DDP duty paid',
+    '输入订单号，如 MG240612':'Order number, e.g. MG240612',
+    '输入问题，如：起订量 / 交期 / 运费':'Ask about MOQ, lead time or shipping',
+
+    /* 首屏 */
+    '中国非遗 · 麦秆画 · 跨境定制':'Chinese heritage · straw art · made to order',
+    '在线定制报价':'Get a quote', '看制作流程':'See the process',
+    '国家与地区直发':'Countries shipped', '跨境定制订单':'Custom orders delivered',
+    '出样 / 打样周期':'Sample lead time', '复购与转介绍':'Repeat & referral rate',
+    '7 天':'7 days', '28':'28', '96%':'96%', '3,400+':'3,400+',
+    '非遗工坊直做':'Made in our own workshop', '河南 · 濮阳基地':'Puyang, Henan',
+    'DHL 3–7 天':'DHL 3–7 days', '含全程物流追踪':'Tracked door to door',
+    '40 × 60 cm ｜ 麦秆拼贴 ｜ 实木框':'40 × 60 cm · straw marquetry · solid wood frame',
+    '双鹤朝阳 · Two Cranes':'Cranes at Sunrise · 双鹤朝阳',
+    '麦秆画《双鹤朝阳》实拍':'Straw art — Cranes at Sunrise, workshop photo',
+    '麦秆画《金牡丹》实拍细节':'Straw art — Golden Peony, close-up',
+    '麦秆画《金牡丹》实拍：分层麦秆拼贴的牡丹花头':'Straw art — Golden Peony, layered straw inlay',
+    '麦秆画《双鹤朝阳》实拍：双鹤与朝阳的麦秆拼贴作品':'Straw art — Cranes at Sunrise',
+    '麦秆画《锦鲤静水》实拍：深色背景下的锦鲤麦秆作品':'Straw art — Koi in Still Water',
+
+    /* 品牌背景 */
+    '一束麦秆，十二道工':'One bundle of straw, twelve steps',
+    '选秆 · 浸泡 · 蒸煮 · 熨平 · 剖切 · 分色 · 描图 · 剪片 · 烫色 · 拼贴 · 装裱 · 质检':
+      'select · soak · steam · press · split · sort · trace · cut · singe · inlay · frame · inspect',
+    '让麦秆走出麦田，':'Out of the wheat field,', '让手艺走进世界的客厅':'into living rooms worldwide',
+    '2 大':'2', '非遗工坊基地':'workshop bases', '12 位':'12', '传承人驻场':'heritage artisans',
+    '48h':'48h', '报价响应':'quote turnaround', '5 年':'5 yrs', '作品质保':'warranty',
+
+    /* 工艺价值 */
+    '为什么麦秆画值得被卖到海外':'Why straw art sells overseas',
+    '材料几乎免费，价值来自手艺与叙事。这是我们为客户算过的六笔账。':
+      'The material costs almost nothing; the value is craft and story. Six numbers we work through with every client.',
+    '非遗手工 · 一物一版':'Handmade · one of a kind',
+    '每幅作品由匠人手工剖秆拼贴，麦秆天然色差让两幅画永不重复，天然具备“限量”属性。':
+      'Every piece is split and inlaid by hand, and natural colour variation means no two are identical — scarcity comes built in.',
+    '稀缺性':'Scarcity',
+    '低成本 · 高溢价':'Low material cost · high margin',
+    '主材为农业秸秆，成本集中在人工。终端零售价 $89–$2,900，毛利率通常可达 55%–70%。':
+      'The raw material is farm straw, so cost sits in labour. Retail lands at $89–$2,900 with 55–70% gross margin.',
+    '利润模型':'Margin model',
+    '轻小易运 · 破损率低':'Light · flat · low breakage',
+    '单幅 1.2kg 起，可平装纸箱+蜂窝板，空运成本可控；标准化包装让破损率稳定在 0.6% 以下。':
+      'From 1.2 kg a piece, packed flat with honeycomb board; standardised packing keeps damage under 0.6%.',
+    '跨境友好':'Export-friendly',
+    '环保叙事 · 可讲故事':'A green story to tell',
+    '秸秆再利用 + 天然可降解材料，契合 ESG、绿色消费与非塑料礼赠趋势，营销素材自带话题。':
+      'Upcycled straw and biodegradable materials fit ESG, sustainable retail and plastic-free gifting — the story sells itself.',
+    'ESG 友好':'ESG-ready',
+    '1 件起订 · 支持 OEM':'MOQ of one · OEM welcome',
+    '样品单 1–3 件即可下单，批量可做品牌联名：定制礼盒、品牌卡片、独立条码与吊牌。':
+      'Order 1–3 pieces to start; scale into private label with gift boxes, brand cards, barcodes and hang tags.',
+    '低门槛':'Low barrier',
+    '全链路托管 · DDP 可选':'End-to-end · DDP optional',
+    '报关资料、原产地证、HS 归类、干线运输、目的国清关与末端派送一站式，可做双清包税到门。':
+      'Customs papers, certificate of origin, HS classification, freight, import clearance and last mile — one partner, DDP if you prefer.',
+    '省心交付':'Hands-off delivery',
+
+    /* 精选 */
+    '精选系列 / FEATURED':'Featured collection',
+    '小批量现货，即刻可发':'Small batches in stock, ready to ship',
+    '工坊常备三款版式，现货 7 天内出货；也可按你的尺寸、配色与包装重新制作。':
+      'Three standard designs kept in stock and shipped within 7 days — or remade to your size, palette and packaging.',
+    '查看全部作品':'View all works',
+    '花卉':'Floral', '飞禽':'Birds', '水族':'Aquatic',
+    '加入询价车':'Add to enquiry', '已加入':'Added',
+    '金牡丹':'Golden Peony', '双鹤朝阳':'Cranes at Sunrise', '锦鲤静水':'Koi in Still Water',
+    '60 × 90 cm':'60 × 90 cm', '40 × 60 cm':'40 × 60 cm', '30 × 40 cm':'30 × 40 cm', '90 × 120 cm':'90 × 120 cm',
+    '更多可定制题材':'More themes to customise',
+    '向日葵':'Sunflower', '云鹤':'Cranes', '锦鲤':'Koi', '山月':'Moon over Ridge', '竹影':'Bamboo', '牡丹':'Peony',
+    '作品图为工坊实拍。麦秆天然色差与拼贴纹理属正常现象，可先索取实物样再下单。':
+      'Photographed in our workshop. Natural straw variation is expected — request a physical sample before bulk orders.',
+
+    /* 设计流程 · 步骤数据 */
+    'Art direction':'Art direction', 'Straw preparation':'Straw preparation', 'Drawing & cutting':'Drawing & cutting',
+    'Shading & collage':'Shading & collage', 'Framing':'Framing', 'QC & global shipping':'QC & global shipping',
+    '从一张参考图，到一件能上架的商品':'From a reference image to a shelf-ready product',
+    '六个阶段、每一阶段都有交付物与验收标准。点击左侧阶段查看该环节做什么。':
+      'Six stages, each with a deliverable and an acceptance check. Pick a stage to see what happens.',
+    '选稿与打样':'Art direction & sampling',
+    '你给我一张参考图、一个品牌 VI，或者一句“我想要一幅适合北欧客厅的植物画”。我们出 2 版构图方案与色卡，确认后再进入实物打样。':
+      'Send a reference, a brand guideline, or just a brief — “something botanical for a Nordic living room”. We return two layout options and a colour card, then move to a physical sample.',
+    '2 版构图 + 3 套麦秆色卡':'2 layouts + 3 straw colour sets',
+    '含尺寸/边框/悬挂方式的建议':'Size, frame and hanging recommendations',
+    '可提供 3D 挂墙预览图':'Optional 3D wall preview',
+    '构图方案':'Layouts', '数字样稿':'Digital proof', '色卡确认':'Colour sign-off',
+    '1–2 天':'1–2 days',
+    '麦秆处理':'Straw preparation',
+    '取材当年新麦秆，只取中段笔直、无节疤的部分。经浸泡软化、蒸煮防蛀、熨烫展平，再按色阶剖切分类，单幅作品需 300–1200 片。':
+      'We use the year’s new straw and keep only straight, knot-free middle sections. It is soaked, steamed against insects and pressed flat, then split and sorted by tone — 300 to 1,200 pieces per picture.',
+    '蒸煮防蛀 40 分钟，杜绝生虫':'40-minute steam treatment prevents insects',
+    '按 12 级色阶人工分色':'Hand-sorted into 12 tone steps',
+    '每批留样，保证复单一致性':'Reference samples kept for repeat orders',
+    '防蛀处理':'Anti-insect', '12 级色阶':'12 tone steps', '留样复刻':'Repeatable batches',
+    '2 天':'2 days',
+    '描图与裁片':'Tracing & cutting',
+    '放大描图、分区编号，匠人按编号逐片剪裁。花瓣边缘精度约 0.5–2mm，细小处用镊子拼贴，这一环节决定作品的“锐度”。':
+      'The artwork is enlarged, traced and numbered; artisans cut each piece to its number. Edges hold to 0.5–2 mm, with tweezers for the smallest parts — this is where sharpness comes from.',
+    '分区编号，避免错位':'Numbered zones prevent misalignment',
+    '精度 0.5–2mm，细部用镊子':'0.5–2 mm precision, tweezers for detail',
+    '1:1 底稿存档，支持返单':'1:1 master file archived for reorders',
+    '分区编号':'Numbered zones', '精密切片':'Precision cutting', '底稿存档':'Master file',
+    '烫色与拼贴':'Singeing & inlay',
+    '用控温烙铁在麦秆上烫出深浅，利用麦秆本身的反光做体积感。拼贴从暗部到亮部逐层叠加，每贴一层都要压平定型。':
+      'A temperature-controlled iron burns tone into the straw, and its own sheen creates volume. Pieces are inlaid from shadow to highlight, pressed flat at every layer.',
+    '烙铁控温，烫出 12 级明暗':'Iron controlled to 12 levels of shading',
+    '暗部先贴、亮部后压':'Shadow first, highlights last',
+    '天然蜡质形成缎面光泽':'Natural wax gives a satin finish',
+    '手工烫色':'Hand singeing', '分层拼贴':'Layered inlay', '压平定形':'Pressed flat',
+    '2–4 天':'2–4 days',
+    '装裱与保护':'Framing & protection',
+    '无酸卡纸隔离、防潮背板、实木或亚克力悬浮框。可选挂绳/铝挂片，出口包装前做四角加固与整幅覆膜检查。':
+      'Acid-free mount, moisture barrier and a solid-wood or acrylic float frame. Hanging cord or aluminium plates optional; corners reinforced and the surface inspected before export packing.',
+    '无酸材料，避免酸化发黄':'Acid-free materials stop yellowing',
+    '防潮背板 + 挂绳/挂片':'Moisture barrier + hanging hardware',
+    '可定制品牌铭牌与证书':'Custom nameplate and certificate',
+    '无酸卡纸':'Acid-free mount', '防潮背板':'Moisture barrier', '品牌铭牌':'Nameplate',
+    '1 天':'1 day',
+    '质检与跨境发货':'QC & global shipping',
+    '48 小时老化测试与跌落测试通过后，按目的国出具商业发票、装箱单与原产地证。DHL/UPS 直发，全程可追踪，含破损全赔。':
+      'After 48-hour ageing and drop tests we issue the invoice, packing list and certificate of origin. DHL/UPS direct, fully tracked, with damage covered in full.',
+    '48h 老化 + 跌落测试':'48h ageing + drop test',
+    '报关资料与 HS 归类代办':'Customs papers and HS code handled',
+    'DHL 3–7 天，可 DDP 包税':'DHL 3–7 days, DDP available',
+    '48h 老化测试':'48h ageing test', '报关代办':'Customs handled', '全程追踪':'Fully tracked',
+    '1–3 天 + 运输':'1–3 days + transit',
+
+    /* 在线定制 */
+    '三分钟，拿到一份可执行的报价':'A working quote in three minutes',
+    '选择规格与数量，右侧实时生成 FOB 参考价与交期。正式报价以确认打样稿后为准。':
+      'Pick spec and quantity for a live FOB estimate and lead time. Final pricing follows sample approval.',
+    '选择主题与规格':'Choose theme & format',
+    '所有规格均支持横竖构图互换；更大尺寸可单独核价。':'Portrait or landscape at any size; larger formats quoted individually.',
+    '作品主题':'Theme', '成品尺寸':'Size', '装裱方式':'Framing',
+    '≥10 件 8% off · ≥50 件 15% off':'≥10 pcs 8% off · ≥50 pcs 15% off',
+    '高端家居':'Premium interiors', '商务礼赠':'Corporate gifting', '水族 / 门店':'Aquariums & retail', '酒店 / 办公':'Hotels & offices',
+    '简装':'Simple pack', '无框 含背板':'Unframed, backboard',
+    '实木框':'Solid wood frame', '亚克力悬浮':'Acrylic float',
+    '添加品牌礼盒与说明卡（+ $12 / 件）':'Add branded gift box &amp; card (+$12 / pc)',
+    '需要 DDP 双清包税到门':'DDP door-to-door, duty &amp; tax included',
+    '定制报价单':'Quotation', 'QUOTATION · 参考价，含工艺与简装':'Indicative · incl. craft &amp; simple pack',
+    '实时估算':'Live estimate', '小计':'Subtotal', '合计（到门）':'Total (delivered)',
+    '提交询价 · 24h 内出正式报价':'Send enquiry — formal quote in 24h',
+    '免费打样抵扣':'Sample fee credited', '贸易保障':'Trade assurance',
+    '报价基于 FOB 上海/宁波港；DDP 与空运价按目的国另计。':'Based on FOB Shanghai/Ningbo; DDP and air freight priced by destination.',
+
+    /* 物流 */
+    '你的麦秆画，走到哪一步了':'Where is your piece right now?',
+    '输入订单号即可查看制作进度与国际段轨迹。制作中的订单会显示工坊实时工序状态。':
+      'Enter an order number for workshop progress and the international leg. In-production orders show live stage status.',
+    '订单查询':'Track an order', '查询':'Track', '演示单号：':'Demo orders:',
+    '国际段默认 DHL / UPS':'International leg via DHL / UPS',
+    '发货后 24 小时内同步运单号与轨迹链接。':'Tracking number and link within 24h of dispatch.',
+    '运输破损全赔':'Damage covered in full',
+    '含防潮纸、蜂窝板与四角护角，签收 48h 内可发起理赔。':'Moisture paper, honeycomb board and corner guards; claims within 48h of delivery.',
+    '需要报关资料？':'Need customs documents?',
+    '商业发票、装箱单、原产地证可一键下载，HS 编码 9703.00。':'Invoice, packing list and certificate of origin in one click. HS 9703.00.',
+    '目的国 / 城市':'Destination', '承运商':'Carrier', '运单号':'AWB', '预计到达':'ETA',
+    '订单确认':'Order confirmed', '备料选秆':'Straw selected', '手工制作':'In production',
+    '质检装裱':'QC & framing', '出口报关':'Export customs', '国际干线':'Air freight',
+    '目的国清关':'Import clearance', '派送签收':'Delivered',
+    '待触发':'Scheduled', '进行中':'In progress', '有问题？联系跟单顾问':'Questions? Message your order manager',
+    '最近更新':'Last update', '预计':'Est.', '美国 · 纽约 NY 10013':'New York, USA 10013',
+    '德国 · 汉堡 20095':'Hamburg, Germany 20095', '新加坡 · 乌节路 238872':'Orchard Road, Singapore 238872',
+    '手工制作中':'In production', '国际运输中':'In transit', '已签收':'Delivered',
+    '金牡丹 · Peony in Gold':'Golden Peony', '双鹤朝阳 · Two Cranes':'Cranes at Sunrise', '锦鲤静水 · Koi':'Koi in Still Water',
+    '60 × 90 cm · 实木框':'60 × 90 cm · solid wood', '40 × 60 cm · 简装':'40 × 60 cm · simple pack',
+    '40 × 60 cm · 亚克力悬浮':'40 × 60 cm · acrylic float',
+    'PI 已确认，定金 30% 到账':'PI confirmed, 30% deposit received',
+    '完成色阶分色，留样编号 S-0612':'Colour sorting done, sample ref S-0612',
+    '第 3 批拼贴中（工坊 B 组，王师傅）':'Batch 3 in inlay (team B, Mr Wang)',
+    '批量单 60 件，含品牌礼盒':'Batch of 60 with branded gift boxes',
+    '色阶 S-0588 复刻版':'Repeat run of colour set S-0588',
+    '60 件全部完成，抽检 6 件':'All 60 finished, 6 spot-checked',
+    '48h 老化 + 跌落测试通过':'48h ageing and drop test passed',
+    '原产地证 CO 已出':'Certificate of origin issued',
+    '已离港 PVG → FRA，件重 78kg':'Departed PVG → FRA, 78 kg',
+    '客户为画廊，需证书与作者签名':'Gallery order, certificate and signature required',
+    '选秆 1,100 片，色阶 12 级':'1,100 pieces selected, 12 tone steps',
+    '3 幅完成，耗时 96 工时':'3 pieces finished, 96 work hours',
+    '检验通过，附编号证书 3 份':'Passed, 3 numbered certificates enclosed',
+    'HS 9703.00，申报价值 $867':'HS 9703.00, declared value $867',
+    'PVG → SIN，2 天达':'PVG → SIN, 2-day transit',
+    'GST 已由 DDP 代缴':'GST paid under DDP',
+    '已签收，签收人 LIM':'Delivered, signed by LIM',
+
+    /* 客服 */
+    '中英双语，真人跟单':'Bilingual, human order management',
+    '每个订单配 1 名跟单顾问，微信 / WhatsApp / 邮件三通道，工作日 2 小时内响应。':
+      'Every order gets one dedicated manager on WeChat, WhatsApp or email — replies within 2 hours on business days.',
+    '最小起订量（MOQ）是多少？可以只买一件吗？':'What is the MOQ? Can I order just one piece?',
+    '可以。1 件即可下单，适合终端零售与样品测试。样品单 1–3 件走国际小包或快递到付；批量定制建议 20 件以上，能显著摊薄头程与关税成本。':
+      'Yes — one piece is fine for retail testing. Sample orders of 1–3 ship by parcel or express collect; for volume, 20+ pieces spreads freight and duty much better.',
+    '从确认设计到收到货需要多久？':'How long from design sign-off to delivery?',
+    '标准交期 7–15 天：打样 2 天、手工制作 3–6 天、装裱与质检 1 天、国际运输 3–7 天。旺季（10 月至次年 1 月）建议预留额外 5 天；加急单可申请工坊插单，最快 4 天出货。':
+      'Standard 7–15 days: 2 days sampling, 3–6 days production, 1 day framing and QC, 3–7 days transit. Add 5 days in peak season (Oct–Jan); rush orders can jump the queue at 4 days.',
+    '运费和关税怎么算？能做 DDP 吗？':'How are freight and duties calculated? Can you do DDP?',
+    '空运按实际重量计费，单幅 1.2–3.5kg；海运拼箱适合 100 件以上。我们可提供 DDP 双清包税到门，也可按 FOB/CIF 由你的货代承接。艺术品类目在多数国家适用较低税率，原产地证与商业发票我们会随货提供。':
+      'Air freight is charged on actual weight (1.2–3.5 kg per piece); LCL sea freight suits 100+ pieces. We can quote DDP door-to-door or FOB/CIF for your forwarder. Artworks usually attract lower duty; origin certificate and invoice travel with the goods.',
+    '能否按我们的品牌做联名与定制包装？':'Can you do private label and custom packaging?',
+    '支持 OEM/ODM：来图打样、指定配色与尺寸、定制礼盒、品牌卡片、吊牌、独立条码与说明书。联名最小量 50 件，含 2 版构图方案与 1 次免费改稿。':
+      'Yes — OEM/ODM with sampling from your artwork, chosen palette and sizes, gift boxes, brand cards, hang tags, barcodes and inserts. Minimum 50 pieces for a co-brand, including two layouts and one free revision.',
+    '麦秆画会褪色、生虫或受潮吗？':'Will the straw fade, warp or attract insects?',
+    '麦秆经蒸煮防蛀、熨烫定型与水性保护涂层处理，正常室内避直射光可保存数十年。我们提供 5 年质保：非人为受潮、开胶、褪色可免费修复一次。运输采用防潮纸 + 蜂窝板 + 四角护角，破损率稳定在 0.6% 以下。':
+      'Steamed against insects, pressed and sealed with a water-based coating, a piece lasts decades indoors away from direct sun. Five-year warranty with one free repair for moisture, lifting or fading. Packed with moisture paper, honeycomb board and corner guards — damage stays under 0.6%.',
+    '在线客服 · 中文 / English':'Live chat · 中文 / English',
+    '工作日 9:00–21:00 (GMT+8)':'Weekdays 9:00–21:00 (GMT+8)',
+    '立即对话 →':'Start chat →', 'WhatsApp 商务':'WhatsApp (B2B)',
+    '商务邮箱':'Email', 'hello@strawart.studio · 24h 内回复':'hello@strawart.studio · reply within 24h',
+    '写信 →':'Write →', '预约视频验厂':'Book a video factory tour',
+    '看窑、看秆、看匠人现场':'See the straw, the bench, the artisans',
+    '预约 →':'Book →', '此刻有 3 位跟单顾问在线':'3 order managers online now',
+    '平均首次响应 42 秒。报上订单号可直接查进度；新项目请说明用途、数量与目的国，我们能一次给出可执行方案。':
+      'Average first reply 42s. Send an order number for status, or your use case, quantity and destination for a workable plan in one go.',
+    '麦秆画 · 工艺顾问 阿禾':'Straw Art · Advisor Ahe',
+    '在线 · 平均 42 秒回复':'Online · replies in ~42s',
+
+    /* 客服话术 */
+    '你好呀 👋 我是阿禾。想了解价格、交期、起订量，还是查某个订单的物流？直接说关键词就行。':
+      'Hi 👋 I’m Ahe. Ask me about pricing, lead time, MOQ — or the status of an order.',
+    '国际段默认走 DHL / UPS，发货后 24 小时内把运单号发到你邮箱。你也可以在本页「订单与物流」输入订单号看全流程节点，演示单号 MG240612（制作中）、MG240588（运输中）、MG240731（已签收）。':
+      'International leg goes by DHL / UPS, with the tracking number emailed within 24h of dispatch. You can also enter an order number under “Track order” — try MG240612 (in production), MG240588 (in transit), MG240731 (delivered).',
+    '标准品参考价：30×40cm $89、40×60cm $159、60×90cm $289、90×120cm $520（含简装）。实木框 +$35，亚克力悬浮 +$55；≥10 件 8% off，≥50 件 15% off。上方「在线定制」可以实时算总价。':
+      'Reference prices: 30×40 cm $89, 40×60 cm $159, 60×90 cm $289, 90×120 cm $520 (simple pack). Solid wood +$35, acrylic float +$55; 8% off at 10+, 15% off at 50+. The customiser above prices it live.',
+    '1 件起订，样品单 1–3 件可走国际快递到付。批量建议 20 件以上，能明显摊薄头程运费；50 件以上我们可安排拼箱海运。':
+      'One piece is enough to start. Samples of 1–3 ship express collect; 20+ pieces bring freight down, and 50+ can go by LCL sea.',
+    '标准 7–15 天到门：打样 2 天 + 制作 3–6 天 + 装裱质检 1 天 + 国际运输 3–7 天。旺季（10 月–次年 1 月）建议多留 5 天，加急可申请插单，最快 4 天出货。':
+      'Standard 7–15 days door to door: 2 days sampling + 3–6 days production + 1 day framing and QC + 3–7 days transit. Allow 5 extra days in peak season; rush orders can ship in 4 days.',
+    '打样费 $45/款，含 1 幅 20×30cm 实物样，批量下单后全额抵扣。数字稿免费，实物样 5–7 天出，DHL 到付。':
+      'Sampling is $45 per design for one 20×30 cm physical sample, fully credited against a bulk order. Digital proofs are free; physical samples take 5–7 days, freight collect.',
+    '可以做 DDP 双清包税到门，也可以按 FOB / CIF 交给你的货代。艺术品 HS 编码 9703.00，多数国家税率较低；原产地证、商业发票、装箱单我们随货提供。':
+      'We can do DDP door-to-door, or FOB / CIF for your forwarder. Artworks fall under HS 9703.00 with low duty in most markets; certificate of origin, invoice and packing list go with the goods.',
+    '支持 T/T、PayPal、Stripe、Wise 与阿里巴巴信保。批量订单 30% 定金 + 70% 见提单副本；老客户可申请 30 天账期。':
+      'We accept T/T, PayPal, Stripe, Wise and Alibaba Trade Assurance. Bulk terms are 30% deposit + 70% against the B/L copy; 30-day terms available for repeat clients.',
+    '支持来图定制与品牌联名：给一张参考图或 VI，我们出 2 版构图方案 + 色卡，含 1 次免费改稿。联名最小量 50 件，可定制礼盒、吊牌、证书与独立条码。':
+      'Yes — send a reference or brand guide and we return two layouts plus a colour card, with one free revision. Co-brand minimum 50 pieces; custom boxes, hang tags, certificates and barcodes available.',
+    '常规 30×40、40×60、60×90、90×120cm 四种，横竖构图可互换。异形与超大幅（2m 以上）可单独立项，工期约 20 天。':
+      'Four standard sizes: 30×40, 40×60, 60×90 and 90×120 cm, portrait or landscape. Custom shapes and pieces over 2 m are quoted separately, around 20 days.',
+    '麦秆经蒸煮防蛀与保护涂层处理，避直射光可保存数十年；提供 5 年质保，非人为问题免费修复一次。运输含防潮纸 + 蜂窝板 + 护角，破损全赔。':
+      'Steamed against insects and sealed with a protective coating, it lasts decades out of direct sun. Five-year warranty with one free repair; packed with moisture paper, honeycomb board and corner guards, damage covered in full.',
+    '工坊在河南濮阳与广东潮州，可预约视频验厂，看选秆、剖切与拼贴现场。每幅作品附匠人姓名、麦秆产地与制作日期证书，可提供非遗相关资质扫描件。':
+      'Workshops in Puyang (Henan) and Chaozhou (Guangdong); book a video tour to see selection, splitting and inlay live. Every piece ships with a certificate naming the artisan, the straw’s origin and the date, plus scanned heritage credentials on request.',
+    '收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。':
+      'Got it — noted. Send me the use case, quantity and destination country and I can draft a plan; or leave your email and an order manager will reply within 2 hours on business days.',
+    '起订量是多少':'What is the MOQ?', '多久能到':'How fast is delivery?',
+    '能查物流吗':'Can I track my order?', '定制礼盒怎么报价':'How are gift boxes priced?',
+
+    '作品墙 / ARCHIVE':'Archive', '真实的麦秆画，长这样':'What straw art really looks like',
+    '以下为公开报道与图库中出现过的麦秆画实物照，用来展示材质、色阶与装裱差异；具体题材都能按你的需求复刻。':
+      'Photographs of straw art published in Chinese media and stock galleries, shown to illustrate material, tone steps and framing — any subject can be reproduced to order.',
+    '麦秆拼贴 · 实拍':'Straw marquetry · photo',
+    '图片来自公开网络报道与图库，仅作材质与工艺示意；商用请替换为你自己的作品实拍。':
+      'Images sourced from public media and stock galleries, for material reference only. Replace with your own photography before commercial use.',
+    '品牌背景 / OUR STORY':'Our story', '工艺价值 / WHY STRAW ART':'Why straw art',
+    '设计流程 / DESIGN PROCESS':'How a piece is made', '在线定制 / CUSTOM QUOTE':'Custom quote',
+    '订单与物流 / TRACK ORDER':'Orders & shipping', '客户服务 / SUPPORT':'Support',
+    '$89 起':'from $89', '$159 起':'from $159', '$289 起':'from $289', '$520 起':'from $520',
+    '打开 →':'Open →', '订单与物流':'Orders & shipping', '麦':'S',
+    '切换语言 / Switch language':'Switch language',
+    '在线客服 · 中文 / English':'Live chat · Chinese / English',
+    '向日葵麦秆画':'Sunflower straw art', '云鹤麦秆画':'Cranes straw art', '锦鲤麦秆画':'Koi straw art',
+    '山月麦秆画':'Moon over ridge straw art', '竹影麦秆画':'Bamboo straw art', '牡丹麦秆画':'Peony straw art',
+    '铭牌/证书':'Plate / cert', '温度 / 时长曲线':'Temp / time curve', '±0.5–2mm':'±0.5–2 mm',
+    '美国':'United States', '德国':'Germany', '新加坡':'Singapore',
+    '工期':'Lead time', '件':'pcs', '礼盒':'gift box', '单件':'each', '批量折扣':'Volume discount',
+    '含':'incl.', '合计（到门）':'Total (delivered)', '合计（离岸）':'Total (FOB)',
+    'DDP 双清包税（估 12%）':'DDP duty & tax (est. 12%)',
+    '24 件':'24 pcs', '60 件':'60 pcs', '3 件':'3 pcs', '12 件':'12 pcs',
+    'STEP 01 · 需求':'STEP 01 · Brief', 'STEP 02 · 备料':'STEP 02 · Materials',
+    'STEP 03 · 成形':'STEP 03 · Form', 'STEP 04 · 成画':'STEP 04 · Artwork',
+    'STEP 05 · 装裱':'STEP 05 · Framing', 'STEP 06 · 交付':'STEP 06 · Delivery',
+    '你好，我是麦秆画工坊的跟单顾问阿禾 🌾 价格、交期、起订量、清关、定制打样都可以问我，也能帮你查订单走到哪了。':
+      'Hi, I am Ahe, the order manager at the workshop 🌾 Ask me about pricing, lead time, MOQ, customs or sampling — I can also check where your order is.',
+
+    /* 页脚 */
+    '非遗麦秆画跨境定制平台。连接中国工坊与全球买家：一件起订、全程可追踪、双语跟单。':
+      'A cross-border platform for heritage straw art, connecting Chinese workshops with buyers worldwide — one-piece minimums, full tracking, bilingual support.',
+    '选购':'Shop', '服务':'Service', '交付':'Delivery', '全部作品':'All works',
+    '制作流程':'How it is made', '常见问题':'FAQ', '在线客服':'Live chat', '商务合作':'Partnerships',
+    'DHL / UPS 国际快递':'DHL / UPS express', 'DDP 双清包税':'DDP duty paid',
+    'FOB 上海 / 宁波':'FOB Shanghai / Ningbo', '30% 定金 + 70% 见提单':'30% deposit + 70% against B/L',
+    '隐私政策 · 服务条款 · 知识产权声明':'Privacy · Terms · IP notice',
+    '© 2025 STRAW ART ATELIER · 非遗麦秆画跨境定制（演示站点，数据为示例）':
+      '© 2025 STRAW ART ATELIER · heritage straw art, made to order (demo site, sample data)'
+  };
+
+  var lang = 'zh';
+  var origText = new WeakMap();
+  var origHtml = new WeakMap();
+  var origAttr = new WeakMap();
+  var hooks = [];
+  var norm = function(s){ return String(s).replace(/\s+/g,' ').trim(); };
+
+  var KEYS = {};
+  Object.keys(EN).forEach(function(k){ KEYS[norm(k)] = EN[k]; });
+
+  function applyLeaves(root){
+    var scope = root || document.body;
+    var walker = document.createTreeWalker(scope, NodeFilter.SHOW_ELEMENT, null, false);
+    var el;
+    while ((el = walker.nextNode())) {
+      var tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SVG' || tag === 'PATH') continue;
+      if (el.closest('[data-i18n-html]') || el.closest('.svg-defs')) continue;
+      if (el.children.length !== 0) continue;
+      var raw = el.textContent;
+      if (!raw || !raw.trim()) continue;
+      if (lang === 'zh') {
+        if (origText.has(el)) el.textContent = origText.get(el);
+        continue;
+      }
+      var target = KEYS[norm(raw)];
+      if (!target) continue;
+      if (!origText.has(el)) origText.set(el, raw);
+      el.textContent = target;
+    }
+  }
+
+  function applyHtml(){
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var key = el.getAttribute('data-i18n-html');
+      if (!origHtml.has(el)) origHtml.set(el, el.innerHTML);
+      var src = origHtml.get(el);
+      el.innerHTML = (lang === 'en' && HTML[key]) ? HTML[key] : src;
+    });
+  }
+
+  function applyFragments(root){
+    (root || document).querySelectorAll('button, a, label, span, b, small, p, li, h3, text, div, summary, figcaption').forEach(function(el){
+      if (el.closest('[data-i18n-html]') || el.closest('.svg-defs')) return;
+      var kids = el.childNodes;
+      if (!kids.length || el.children.length === 0) return;
+      var nodes = [];
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].nodeType === 3 && kids[i].nodeValue.trim()) nodes.push(kids[i]);
+      }
+      if (nodes.length !== 1) return;
+      var node = nodes[0];
+      if (lang === 'zh') {
+        if (origText.has(node)) node.nodeValue = origText.get(node);
+        return;
+      }
+      var target = KEYS[norm(node.nodeValue)];
+      if (!target) return;
+      if (!origText.has(node)) origText.set(node, node.nodeValue);
+      var lead = (node.nodeValue.match(/^\s*/) || [''])[0];
+      var tail = (node.nodeValue.match(/\s*$/) || [''])[0];
+      node.nodeValue = lead + target + tail;
+    });
+  }
+
+  function applyAttrs(){
+    ['placeholder', 'aria-label', 'title', 'alt'].forEach(function(attr){
+      document.querySelectorAll('[' + attr + ']').forEach(function(el){
+        if (!origAttr.has(el)) origAttr.set(el, {});
+        var store = origAttr.get(el);
+        if (!(attr in store)) store[attr] = el.getAttribute(attr);
+        var src = store[attr];
+        var target = KEYS[norm(src)];
+        if (!target) return;
+        el.setAttribute(attr, lang === 'en' ? target : src);
+      });
+    });
+  }
+
+  function apply(next){
+    if (next) lang = next;
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    document.documentElement.setAttribute('data-lang', lang);
+    applyHtml();
+    hooks.forEach(function(fn){ try { fn(lang); } catch (e) {} });
+    applyFragments();
+    applyLeaves();
+    applyAttrs();
+    document.title = lang === 'en'
+      ? 'Straw Art Atelier — heritage straw art, made to order'
+      : '麦秆画 · 跨境定制平台 | STRAW ART ATELIER';
+    document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+      b.setAttribute('data-lang', lang);
+      b.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    });
+    try { localStorage.setItem('sa-lang', lang); } catch (e) {}
+  }
+
+  function t(zh){
+    if (lang !== 'en') return zh;
+    return KEYS[norm(zh)] || zh;
+  }
+
+  function init(){
+    var saved = null;
+    try { saved = localStorage.getItem('sa-lang'); } catch (e) {}
+    if (saved === 'en') apply('en');
+  }
+
+  return {
+    t: t,
+    apply: apply,
+    init: init,
+    on: function(fn){ hooks.push(fn); },
+    refresh: function(root){
+      if (lang !== 'en') return;
+      applyFragments(root || null);
+      applyLeaves(root || null);
+    },
+    get lang(){ return lang; }
+  };
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  const tr = window.I18N.t;
+  const EN = function(){ return window.I18N.lang === 'en'; };
+  const L = function(zh, en){ return EN() ? en : zh; };
+  const loc = function(v){ return EN() ? String(v).replace(/^预计 /, 'Est. ') : String(v); };
+
+  /* ============================================================
+     1. 矢量“麦秆画”生成器
+     ============================================================ */
+  const NS = 'xmlns="http://www.w3.org/2000/svg"';
+  const VB = '0 0 400 300';
+
+  function shell(inner, opts){
+    opts = opts || {};
+    return '<svg viewBox="'+VB+'" '+NS+' role="img" aria-label="'+(opts.label||'麦秆画作品')+'" preserveAspectRatio="xMidYMid slice">'
+      + '<rect width="400" height="300" fill="url(#gPaper)"/>'
+      + (opts.bg || '')
+      + inner
+      + '<rect width="400" height="300" fill="url(#pStraw)" opacity=".5"/>'
+      + '<rect width="400" height="300" fill="url(#gVig)"/>'
+      + '<rect x="9" y="9" width="382" height="282" fill="none" stroke="#8a5a12" stroke-opacity=".22"/>'
+      + '<rect x="14" y="14" width="372" height="272" fill="none" stroke="#8a5a12" stroke-opacity=".14"/>'
+      + '</svg>';
+  }
+
+  // 向日葵
+  function artSunflower(){
+    let petals = '';
+    for(let i=0;i<20;i++){
+      petals += '<ellipse cx="200" cy="101" rx="13.5" ry="31" fill="url(#gStrawB)" '
+        + 'transform="rotate('+(i*18)+' 200 152)" opacity="'+(i%2?0.88:1)+'"/>';
+    }
+    let back = '';
+    for(let i=0;i<20;i++){
+      back += '<ellipse cx="200" cy="109" rx="15" ry="33" fill="url(#gStrawD)" opacity=".28" '
+        + 'transform="rotate('+(i*18+9)+' 200 152)"/>';
+    }
+    let seeds = '';
+    for(let i=0;i<90;i++){
+      const a = i*2.399, r = 6 + Math.sqrt(i)*3.05;
+      seeds += '<circle cx="'+(200+Math.cos(a)*r).toFixed(1)+'" cy="'+(152+Math.sin(a)*r).toFixed(1)
+        + '" r="'+(1.7+ (1-i/110)) +'" fill="#5a3a0c" opacity=".5"/>';
+    }
+    const stem = '<path d="M200 152C198 200 190 240 178 286" stroke="#a9761c" stroke-width="7" fill="none" stroke-linecap="round"/>'
+      + '<path d="M197 210c-22-4-34-16-38-34 21 2 33 14 38 34Z" fill="url(#gStrawB)" opacity=".92"/>'
+      + '<path d="M199 238c20-4 32-15 36-32-20 2-31 13-36 32Z" fill="url(#gStrawA)" opacity=".92"/>';
+    return shell(
+      '<circle cx="200" cy="152" r="74" fill="#f6e6c2" opacity=".55"/>'
+      + back + petals
+      + '<circle cx="200" cy="152" r="45" fill="url(#gSun)"/>'
+      + '<circle cx="200" cy="152" r="45" fill="url(#pSeed)" opacity=".45"/>'
+      + '<circle cx="200" cy="152" r="45" fill="none" stroke="#7d4c10" stroke-opacity=".5" stroke-width="1.6"/>'
+      + seeds + stem,
+      {label:'向日葵麦秆画'}
+    );
+  }
+
+  // 云鹤（飞鹤）
+  function artCrane(){
+    const cloudA = 'M40 236c0-16 14-26 29-22 5-14 24-18 33-6 12-4 24 5 22 17 0 1 0 2-.1 3'
+      + ' 13 1 22 9 22 20 0 5-2 9-5 12H52c-7 0-12-6-12-13Z';
+    const cloudB = 'M268 96c-1-11 8-18 18-16 3-9 15-12 21-5 8-3 16 3 15 12 9 0 15 6 15 13 0 4-2 7-4 9h-58c-4 0-7-4-7-8Z';
+    return shell(
+      '<circle cx="286" cy="78" r="34" fill="#f2d8a2" opacity=".75"/>'
+      + '<path d="'+cloudA+'" fill="#f6e8c8" opacity=".85"/>'
+      + '<path d="'+cloudB+'" fill="#f6e8c8" opacity=".7"/>'
+      // 双翼
+      + '<path d="M96 178C140 138 182 112 236 106c26-3 48 4 66 20-20-2-38 2-54 11 22 12 42 34 58 66-34-18-64-30-92-34-34-5-70-3-118 9Z" fill="url(#gStrawB)"/>'
+      + '<path d="M104 190c46-32 86-54 132-62-14 16-22 32-24 48 22 4 40 14 54 30-36-10-72-16-104-15-20 1-39 6-58 15Z" fill="url(#gStrawA)" opacity=".78"/>'
+      // 颈与头
+      + '<path d="M300 126c14-14 26-24 36-30" stroke="url(#gStrawD)" stroke-width="9" stroke-linecap="round" fill="none"/>'
+      + '<path d="M336 96l16-9-9 14" fill="#7d4c10"/>'
+      + '<circle cx="332" cy="98" r="6.4" fill="url(#gStrawD)"/>'
+      + '<circle cx="334.4" cy="96.4" r="1.5" fill="#2a1a06"/>'
+      // 尾羽
+      + '<path d="M96 178l-26 22 6-30-24 8 22-24z" fill="url(#gStrawB)" opacity=".9"/>'
+      // 腿
+      + '<path d="M250 196c6 14 14 24 24 30M258 190c10 10 18 20 24 30" stroke="#7d4c10" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>'
+      // 水面
+      + '<path d="M60 262h280" stroke="#c08a2c" stroke-opacity=".28" stroke-width="2"/>'
+      + '<path d="M96 272h150M120 280h96" stroke="#c08a2c" stroke-opacity=".16" stroke-width="2"/>'
+      + '<ellipse cx="196" cy="258" rx="96" ry="9" fill="#a9761c" opacity=".12"/>',
+      {label:'云鹤麦秆画'}
+    );
+  }
+
+  // 锦鲤
+  function artKoi(){
+    return shell(
+      '<circle cx="200" cy="150" r="104" fill="#f7ead0" opacity=".5"/>'
+      + '<path d="M94 150c0-52 62-68 104-44 26 15 42 30 62 44-20 14-36 29-62 44-42 24-104 8-104-44Z" fill="url(#gStrawB)"/>'
+      + '<path d="M104 150c0-40 50-56 92-36-16 4-30 16-38 32 12 18 26 30 46 38-42 22-100 6-100-34Z" fill="url(#gStrawA)" opacity=".8"/>'
+      // 尾
+      + '<path d="M94 150c-22-16-38-36-46-58 22 4 40 14 54 30-6 12-8 20-8 28Z" fill="url(#gStrawC)"/>'
+      + '<path d="M94 150c-22 16-38 36-46 58 22-4 40-14 54-30-6-12-8-20-8-28Z" fill="url(#gStrawB)" opacity=".9"/>'
+      // 鳍
+      + '<path d="M168 96c10-14 24-20 40-18-10 10-16 20-18 32z" fill="url(#gStrawD)" opacity=".8"/>'
+      + '<path d="M168 206c10 14 24 20 40 18-10-10-16-20-18-32z" fill="url(#gStrawD)" opacity=".65"/>'
+      + '<path d="M236 128c14-4 26 0 36 12-14 2-26 8-36 18z" fill="url(#gStrawA)" opacity=".85"/>'
+      // 斑纹
+      + '<path d="M160 118c14 10 20 22 18 34-2 12-10 20-22 26" stroke="#7d4c10" stroke-opacity=".45" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M210 116c12 12 16 24 12 36-4 12-12 20-24 24" stroke="#7d4c10" stroke-opacity=".3" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      // 眼
+      + '<circle cx="120" cy="140" r="2.2" fill="#2a1a06"/>'
+      + '<path d="M150 254c14-8 28-10 42-6M196 266c14-8 28-10 42-6" stroke="#c08a2c" stroke-opacity=".25" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+      {label:'锦鲤麦秆画'}
+    );
+  }
+
+  // 牡丹
+  function artPeony(){
+    let ring1='', ring2='', ring3='';
+    for(let i=0;i<10;i++){
+      ring1 += '<ellipse cx="200" cy="96" rx="17" ry="34" fill="url(#gStrawB)" opacity=".95" transform="rotate('+(i*36)+' 200 158)"/>';
+    }
+    for(let i=0;i<8;i++){
+      ring2 += '<ellipse cx="200" cy="112" rx="15" ry="27" fill="url(#gStrawA)" transform="rotate('+(i*45+22)+' 200 158)"/>';
+    }
+    for(let i=0;i<6;i++){
+      ring3 += '<ellipse cx="200" cy="132" rx="12" ry="19" fill="url(#gStrawC)" transform="rotate('+(i*60+15)+' 200 158)"/>';
+    }
+    let stamens='';
+    for(let i=0;i<16;i++){
+      const a = i*(Math.PI*2/16);
+      stamens += '<circle cx="'+(200+Math.cos(a)*13).toFixed(1)+'" cy="'+(158+Math.sin(a)*11).toFixed(1)+'" r="2.4" fill="#7d4c10" opacity=".75"/>';
+    }
+    return shell(
+      '<circle cx="200" cy="158" r="96" fill="#f8ecd4" opacity=".45"/>'
+      + '<path d="M200 190c-6 34-16 60-34 84M200 196c8 30 20 52 38 72" stroke="#a9761c" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M172 236c-18-2-30-10-36-24 18 2 30 10 36 24Z" fill="url(#gStrawB)" opacity=".85"/>'
+      + '<path d="M232 244c16-3 26-11 31-24-16 2-27 10-31 24Z" fill="url(#gStrawB)" opacity=".7"/>'
+      + ring1 + ring2 + ring3
+      + '<circle cx="200" cy="158" r="15" fill="url(#gSun)"/>'
+      + stamens,
+      {label:'牡丹麦秆画'}
+    );
+  }
+
+  // 山月
+  function artMoon(){
+    return shell(
+      '<circle cx="272" cy="92" r="42" fill="url(#gSun)" opacity=".9"/>'
+      + '<circle cx="272" cy="92" r="42" fill="none" stroke="#fdf3d6" stroke-opacity=".5" stroke-width="1.4"/>'
+      + '<path d="M-4 300V206l58-46 44 40 52-64 56 58 52-40 64 56 26 22v68z" fill="url(#gStrawC)" opacity=".55"/>'
+      + '<path d="M-4 300V232l62-44 52 42 44-46 54 50 58-36 74 52v50z" fill="url(#gStrawB)" opacity=".82"/>'
+      + '<path d="M-4 300V262l54-32 50 30 56-38 46 34 60-28 60 40 32 22v30z" fill="url(#gStrawD)" opacity=".9"/>'
+      + '<path d="M0 300h400" stroke="#4f2e08" stroke-opacity=".5" stroke-width="2"/>'
+      + '<path d="M126 214c-6-10-4-20 6-26-2 8 0 16 6 22z" fill="#7d4c10" opacity=".45"/>'
+      + '<path d="M300 246c8-8 16-10 24-8-6 6-12 10-20 12z" fill="#5a3a0c" opacity=".4"/>',
+      {label:'山月麦秆画'}
+    );
+  }
+
+  // 竹影
+  function artBamboo(){
+    const stalks = [
+      {x:118,w:12,top:-10,h:320,o:1},
+      {x:186,w:9,top:30,h:290,o:.9},
+      {x:248,w:14,top:-20,h:330,o:.8}
+    ];
+    let body = '';
+    stalks.forEach(function(s,i){
+      body += '<rect x="'+s.x+'" y="'+s.top+'" width="'+s.w+'" height="'+s.h+'" fill="url(#gStrawB)" opacity="'+s.o+'"/>';
+      for(let y=s.top+26;y<320;y+=44){
+        body += '<rect x="'+(s.x-2)+'" y="'+y+'" width="'+(s.w+4)+'" height="3" fill="#7d4c10" opacity=".35"/>';
+      }
+      body += '<rect x="'+(s.x+s.w*0.15)+'" y="'+s.top+'" width="2.4" height="'+s.h+'" fill="#fff6dd" opacity=".55"/>';
+    });
+    const leaves = [
+      [128,86,38,-24],[130,120,44,-8],[196,70,34,-18],[192,150,40,10],
+      [256,96,46,-20],[254,180,40,14],[118,196,36,18],[248,238,34,-14],
+      [180,236,30,16],[300,150,28,-26]
+    ];
+    let lv = '';
+    leaves.forEach(function(l){
+      lv += '<ellipse cx="'+l[0]+'" cy="'+l[1]+'" rx="'+l[2]+'" ry="6.5" fill="url(#gStrawC)" '
+        + 'transform="rotate('+l[3]+' '+l[0]+' '+l[1]+')" opacity=".92"/>';
+      lv += '<path d="M'+(l[0]-l[2])+' '+l[1]+'L'+(l[0]+l[2])+' '+l[1]+'" stroke="#7d4c10" stroke-opacity=".22" stroke-width="1.2"/>';
+    });
+    return shell(
+      '<circle cx="316" cy="66" r="30" fill="#f2d8a2" opacity=".55"/>'
+      + '<path d="M40 300c40-30 90-40 160-34M200 300c50-26 100-32 200-24" stroke="#c08a2c" stroke-opacity=".2" stroke-width="2" fill="none"/>'
+      + body + lv
+      + '<ellipse cx="200" cy="296" rx="190" ry="12" fill="#7d4c10" opacity=".08"/>',
+      {label:'竹影麦秆画'}
+    );
+  }
+
+  const ART = {sunflower:artSunflower, crane:artCrane, koi:artKoi, peony:artPeony, moon:artMoon, bamboo:artBamboo};
+
+  document.querySelectorAll('[data-art]').forEach(function(el){
+    const key = el.getAttribute('data-art');
+    if(ART[key]) el.innerHTML = ART[key]();
+  });
+
+  /* 麦田背景（Hero 底部装饰层） */
+  function artWheatField(){
+    const W = 1440, H = 300;
+    let stalks = '';
+    for(let i=0;i<20;i++){
+      const x = 24 + i*75 + Math.sin(i*1.7)*15;
+      const top = 62 + Math.sin(i*2.3)*26;
+      const lean = Math.sin(i*1.1)*24;
+      const gx = x + lean;
+      stalks += '<path d="M'+x.toFixed(1)+' '+(H+10)+' C'+(x+8).toFixed(1)+' '+(H-90)
+        + ' '+(x+lean*0.4).toFixed(1)+' '+(top+96).toFixed(1)+' '+gx.toFixed(1)+' '+top.toFixed(1)
+        + '" stroke="#a9761c" stroke-width="2.1" fill="none" stroke-linecap="round" opacity=".7"/>';
+      for(let j=0;j<7;j++){
+        const py = top + 6 + j*13.5;
+        const side = j%2 ? 1 : -1;
+        const cx = gx + side*4.4;
+        stalks += '<ellipse cx="'+cx.toFixed(1)+'" cy="'+py.toFixed(1)+'" rx="4.1" ry="8.4" fill="url(#gStrawB)"'
+          + ' transform="rotate('+(side*20)+' '+cx.toFixed(1)+' '+py.toFixed(1)+')" opacity="'+(j%3===0?0.62:0.9)+'"/>';
+      }
+      // 麦芒
+      stalks += '<path d="M'+gx.toFixed(1)+' '+(top-4).toFixed(1)+'l'+(lean*0.4-6).toFixed(1)+' -14" stroke="#a9761c" stroke-opacity=".45" stroke-width="1.2"/>'
+        + '<path d="M'+gx.toFixed(1)+' '+(top-4).toFixed(1)+'l'+(lean*0.4+7).toFixed(1)+' -13" stroke="#a9761c" stroke-opacity=".45" stroke-width="1.2"/>';
+    }
+    return '<svg viewBox="0 0 '+W+' '+H+'" '+NS+' preserveAspectRatio="xMidYMax slice" focusable="false">'
+      + stalks + '</svg>';
+  }
+  const wheatHost = document.querySelector('[data-wheat]');
+  if(wheatHost) wheatHost.innerHTML = artWheatField();
+
+  /* 导航高亮（滚动联动） */
+  (function(){
+    const ids = ['story','value','works','process','customize','track','service'];
+    const secs = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+    function mark(id){
+      document.querySelectorAll('.nav-links a, .mnav a').forEach(function(a){
+        if(a.getAttribute('href') === '#'+id) a.setAttribute('aria-current','true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    if(!('IntersectionObserver' in window)) return;
+    const spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) mark(en.target.id); });
+    }, {rootMargin:'-46% 0px -50% 0px'});
+    secs.forEach(function(s){ spy.observe(s); });
+  })();
+
+  /* ============================================================
+     2. 货币
+     ============================================================ */
+  const RATES = {USD:{r:1,s:'$',n:'USD',d:2}, CNY:{r:7.20,s:'¥',n:'CNY',d:0}, EUR:{r:0.92,s:'€',n:'EUR',d:2}, GBP:{r:0.79,s:'£',n:'GBP',d:2}};
+  let CUR = 'USD';
+
+  function money(usd, decimals){
+    const c = RATES[CUR];
+    const v = usd * c.r;
+    const dd = decimals === undefined ? c.d : decimals;
+    const str = v.toLocaleString('en-US', {minimumFractionDigits:dd, maximumFractionDigits:dd});
+    return c.s + str;
+  }
+  function refreshPrices(){
+    document.querySelectorAll('[data-usd]').forEach(function(el){
+      el.textContent = money(parseFloat(el.getAttribute('data-usd')), 0);
+    });
+    renderQuote();
+  }
+  document.getElementById('curSel').addEventListener('change', function(e){
+    CUR = e.target.value;
+    refreshPrices();
+    toast(L('结算货币已切换为 ' + CUR, 'Currency switched to ' + CUR));
+  });
+
+  /* ============================================================
+     3. 设计流程
+     ============================================================ */
+  const STEPS = [
+    {
+      no:'01', title:'选稿与打样', sub:'Art direction', kicker:'STEP 01 · 需求',
+      desc:'你给我一张参考图、一个品牌 VI，或者一句“我想要一幅适合北欧客厅的植物画”。我们出 2 版构图方案与色卡，确认后再进入实物打样。',
+      bullets:['2 版构图 + 3 套麦秆色卡','含尺寸/边框/悬挂方式的建议','可提供 3D 挂墙预览图'],
+      tags:['构图方案','数字样稿','色卡确认'], time:'1–2 天'
+    },
+    {
+      no:'02', title:'麦秆处理', sub:'Straw preparation', kicker:'STEP 02 · 备料',
+      desc:'取材当年新麦秆，只取中段笔直、无节疤的部分。经浸泡软化、蒸煮防蛀、熨烫展平，再按色阶剖切分类，单幅作品需 300–1200 片。',
+      bullets:['蒸煮防蛀 40 分钟，杜绝生虫','按 12 级色阶人工分色','每批留样，保证复单一致性'],
+      tags:['防蛀处理','12 级色阶','留样复刻'], time:'2 天'
+    },
+    {
+      no:'03', title:'描图与裁片', sub:'Drawing & cutting', kicker:'STEP 03 · 成形',
+      desc:'放大描图、分区编号，匠人按编号逐片剪裁。花瓣边缘精度约 0.5–2mm，细小处用镊子拼贴，这一环节决定作品的“锐度”。',
+      bullets:['分区编号，避免错位','精度 0.5–2mm，细部用镊子','1:1 底稿存档，支持返单'],
+      tags:['分区编号','精密切片','底稿存档'], time:'1–2 天'
+    },
+    {
+      no:'04', title:'烫色与拼贴', sub:'Shading & collage', kicker:'STEP 04 · 成画',
+      desc:'用控温烙铁在麦秆上烫出深浅，利用麦秆本身的反光做体积感。拼贴从暗部到亮部逐层叠加，每贴一层都要压平定型。',
+      bullets:['烙铁控温，烫出 12 级明暗','暗部先贴、亮部后压','天然蜡质形成缎面光泽'],
+      tags:['手工烫色','分层拼贴','压平定形'], time:'2–4 天'
+    },
+    {
+      no:'05', title:'装裱与保护', sub:'Framing', kicker:'STEP 05 · 装裱',
+      desc:'无酸卡纸隔离、防潮背板、实木或亚克力悬浮框。可选挂绳/铝挂片，出口包装前做四角加固与整幅覆膜检查。',
+      bullets:['无酸材料，避免酸化发黄','防潮背板 + 挂绳/挂片','可定制品牌铭牌与证书'],
+      tags:['无酸卡纸','防潮背板','品牌铭牌'], time:'1 天'
+    },
+    {
+      no:'06', title:'质检与跨境发货', sub:'QC & global shipping', kicker:'STEP 06 · 交付',
+      desc:'48 小时老化测试与跌落测试通过后，按目的国出具商业发票、装箱单与原产地证。DHL/UPS 直发，全程可追踪，含破损全赔。',
+      bullets:['48h 老化 + 跌落测试','报关资料与 HS 归类代办','DHL 3–7 天，可 DDP 包税'],
+      tags:['48h 老化测试','报关代办','全程追踪'], time:'1–3 天 + 运输'
+    }
+  ];
+
+  const VIS = [
+    function(){ // 选稿
+      return '<svg viewBox="0 0 320 240" '+NS+' aria-hidden="true">'
+        + '<rect x="24" y="22" width="272" height="196" rx="6" fill="#fffdf6" stroke="#c08a2c" stroke-opacity=".45"/>'
+        + '<g stroke="#c08a2c" stroke-opacity=".14"><path d="M24 71h272M24 120h272M24 169h272M92 22v196M160 22v196M228 22v196"/></g>'
+        + '<path d="M84 176c18-46 44-72 78-78 20-4 38 2 52 16" stroke="#a9761c" stroke-width="2.4" fill="none" stroke-dasharray="5 5"/>'
+        + '<circle cx="160" cy="120" r="30" fill="none" stroke="#c08a2c" stroke-opacity=".5" stroke-dasharray="4 4"/>'
+        + '<text x="168" y="126" font-size="11" fill="#8a5a12" font-family="sans-serif">A1</text>'
+        + '<rect x="196" y="150" width="76" height="52" rx="4" fill="#f6e8cb" stroke="#c08a2c" stroke-opacity=".5"/>'
+        + '<rect x="203" y="157" width="26" height="15" fill="#e8c37d"/><rect x="234" y="157" width="30" height="15" fill="#d9a441"/>'
+        + '<rect x="203" y="177" width="38" height="15" fill="#c08a2c"/><rect x="246" y="177" width="18" height="15" fill="#f2d59a"/>'
+        + '</svg>';
+    },
+    function(){ // 麦秆处理
+      let stalks='';
+      for(let i=0;i<9;i++){
+        const x = 52+i*24;
+        stalks += '<rect x="'+x+'" y="'+(52+(i%3)*6)+'" width="9" height="150" rx="4.5" fill="url(#gStrawB)" opacity="'+(0.6+ (i%3)*0.14)+'"/>'
+          + '<rect x="'+(x+2.4)+'" y="'+(52+(i%3)*6)+'" width="2" height="150" fill="#fff6dd" opacity=".5"/>';
+      }
+      return '<svg viewBox="0 0 320 240" '+NS+' aria-hidden="true">'
+        + '<rect x="26" y="44" width="268" height="4" rx="2" fill="#c08a2c" opacity=".5"/>'
+        + stalks
+        + '<path d="M26 196h268" stroke="#8a5a12" stroke-opacity=".3" stroke-width="2"/>'
+        + '<g fill="none" stroke="#8a5a12" stroke-opacity=".45" stroke-width="1.6">'
+        + '<rect x="196" y="188" width="26" height="8" rx="2"/><rect x="228" y="188" width="26" height="8" rx="2"/>'
+        + '<rect x="260" y="188" width="26" height="8" rx="2"/></g>'
+        + '<text x="196" y="180" font-size="9" fill="#8a5a12" font-family="sans-serif">' + tr('12 级色阶') + '</text>'
+        + '</svg>';
+    },
+    function(){ // 裁片
+      let pieces='';
+      const pts=[[80,80],[120,72],[150,96],[104,120],[176,120],[140,148],[200,96],[210,140],[92,160],[168,172]];
+      pts.forEach(function(p,i){
+        pieces += '<path d="M'+p[0]+' '+p[1]+'l16 6-6 16-16-6z" fill="url(#gStraw'+(['B','A','C'][i%3])+')" opacity=".9" stroke="#8a5a12" stroke-opacity=".25"/>';
+      });
+      return '<svg viewBox="0 0 320 240" '+NS+' aria-hidden="true">'
+        + '<rect x="30" y="30" width="180" height="180" rx="4" fill="#fffdf6" stroke="#c08a2c" stroke-opacity=".35"/>'
+        + pieces
+        + '<path d="M232 96l40 40M272 96l-40 40" stroke="#8a5a12" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>'
+        + '<circle cx="236" cy="100" r="7" fill="none" stroke="#8a5a12" stroke-opacity=".55" stroke-width="3"/>'
+        + '<circle cx="268" cy="100" r="7" fill="none" stroke="#8a5a12" stroke-opacity=".55" stroke-width="3"/>'
+        + '<path d="M240 132l28 28M268 132l-28 28" stroke="#c08a2c" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round"/>'
+        + '<text x="234" y="186" font-size="9" fill="#8a5a12" font-family="sans-serif">±0.5–2mm</text>'
+        + '</svg>';
+    },
+    function(){ // 烫色
+      return '<svg viewBox="0 0 320 240" '+NS+' aria-hidden="true">'
+        + '<rect x="36" y="56" width="132" height="150" rx="4" fill="#f7ecd5" stroke="#c08a2c" stroke-opacity=".4"/>'
+        + '<rect x="36" y="56" width="132" height="50" fill="#7d4c10" opacity=".55"/>'
+        + '<rect x="36" y="106" width="132" height="34" fill="#a9761c" opacity=".55"/>'
+        + '<rect x="36" y="140" width="132" height="30" fill="#d9a441" opacity=".6"/>'
+        + '<rect x="36" y="170" width="132" height="36" fill="#f0d49b" opacity=".85"/>'
+        + '<path d="M110 30v34" stroke="#8a5a12" stroke-width="4" stroke-linecap="round"/>'
+        + '<path d="M92 64h36l-6 30h-24z" fill="#5a3a0c" opacity=".75"/>'
+        + '<path d="M98 94h24" stroke="#f0d49b" stroke-width="2"/>'
+        + '<path d="M206 120c26-16 52-10 66 14" stroke="#a9761c" stroke-width="2.4" fill="none" stroke-dasharray="4 4"/>'
+        + '<g fill="none" stroke="#8a5a12" stroke-opacity=".5" stroke-width="1.4">'
+        + '<rect x="204" y="152" width="20" height="20"/><rect x="228" y="152" width="20" height="20"/>'
+        + '<rect x="252" y="152" width="20" height="20"/><rect x="276" y="152" width="20" height="20"/></g>'
+        + '<text x="204" y="190" font-size="9" fill="#8a5a12" font-family="sans-serif">' + tr('温度 / 时长曲线') + '</text>'
+        + '</svg>';
+    },
+    function(){ // 装裱
+      return '<svg viewBox="0 0 320 240" '+NS+' aria-hidden="true">'
+        + '<rect x="56" y="30" width="188" height="180" rx="3" fill="#e8d4ae"/>'
+        + '<rect x="66" y="40" width="168" height="160" rx="2" fill="url(#gStrawB)"/>'
+        + '<circle cx="150" cy="104" r="26" fill="#f2d59a" opacity=".85"/>'
+        + '<path d="M84 176c30-26 62-30 96-12" stroke="#7d4c10" stroke-opacity=".4" stroke-width="3" fill="none"/>'
+        + '<rect x="56" y="30" width="188" height="180" rx="3" fill="none" stroke="#8a5a12" stroke-opacity=".7" stroke-width="7"/>'
+        + '<rect x="60" y="34" width="180" height="172" fill="none" stroke="#f0d49b" stroke-opacity=".8" stroke-width="1.6"/>'
+        + '<path d="M120 30v-14h60v14" stroke="#8a5a12" stroke-opacity=".5" stroke-width="2.4" fill="none"/>'
+        + '<g stroke="#c08a2c" stroke-opacity=".5" stroke-width="1.4" fill="none"><rect x="256" y="120" width="34" height="24" rx="2"/><path d="M256 132h34"/></g>'
+        + '<text x="256" y="112" font-size="8.5" fill="#8a5a12" font-family="sans-serif">' + tr('铭牌/证书') + '</text>'
+        + '</svg>';
+    },
+    function(){ // 发货
+      return '<svg viewBox="0 0 320 240" '+NS+' aria-hidden="true">'
+        + '<path d="M40 108l70-28 70 28v58l-70 28-70-28z" fill="url(#gStrawA)" stroke="#8a5a12" stroke-opacity=".35"/>'
+        + '<path d="M40 108l70 28 70-28" fill="none" stroke="#8a5a12" stroke-opacity=".4" stroke-width="1.6"/>'
+        + '<path d="M110 136v58" stroke="#8a5a12" stroke-opacity=".3" stroke-width="1.6"/>'
+        + '<path d="M110 80v28l58-24" fill="none" stroke="#8a5a12" stroke-opacity=".3" stroke-width="1.4"/>'
+        + '<g fill="#c08a2c" opacity=".55"><rect x="62" y="150" width="30" height="6" rx="2"/><rect x="62" y="162" width="44" height="6" rx="2"/></g>'
+        + '<path d="M182 74c30-14 62-8 84 16" stroke="#a9761c" stroke-width="2" fill="none" stroke-dasharray="5 6"/>'
+        + '<path d="M226 44l66 20-26 12-12 26-8-30z" fill="url(#gStrawB)" stroke="#8a5a12" stroke-opacity=".3"/>'
+        + '<circle cx="262" cy="128" r="22" fill="none" stroke="#c08a2c" stroke-opacity=".45" stroke-dasharray="3 4"/>'
+        + '<text x="252" y="132" font-size="9" fill="#8a5a12" font-family="sans-serif">DDP</text>'
+        + '<path d="M36 206h248" stroke="#c08a2c" stroke-opacity=".3" stroke-width="2"/>'
+        + '</svg>';
+    }
+  ];
+
+  const stepList = document.getElementById('stepList');
+  const stepBody = document.getElementById('stepBody');
+  let activeStep = 0;
+
+  STEPS.forEach(function(s,i){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'step';
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-selected', i===0 ? 'true' : 'false');
+    b.innerHTML = '<span class="step-num">'+s.no+'</span><span class="step-tx"><b>'+s.title+'</b><small>'+s.sub+'</small></span>';
+    b.addEventListener('click', function(){ renderStep(i); });
+    stepList.appendChild(b);
+  });
+
+  function renderStep(i){
+    activeStep = i;
+    const s = STEPS[i];
+    Array.from(stepList.children).forEach(function(el,idx){
+      el.setAttribute('aria-selected', idx===i ? 'true' : 'false');
+    });
+    stepBody.innerHTML =
+      '<div class="step-vis">' + VIS[i]() + '</div>'
+      + '<div class="step-info">'
+        + '<span class="step-kicker">'+tr(s.kicker)+'</span>'
+        + '<h3>'+tr(s.title)+'</h3>'
+        + '<p>'+tr(s.desc)+'</p>'
+        + '<ul class="step-list">'+s.bullets.map(function(b){return '<li>'+tr(b)+'</li>';}).join('')+'</ul>'
+        + '<div class="step-foot">'
+          + '<span class="pill time">'+tr('工期')+' · '+tr(s.time)+'</span>'
+          + s.tags.map(function(tg){return '<span class="pill">'+tr(tg)+'</span>';}).join('')
+        + '</div>'
+      + '</div>';
+    if (window.I18N.refresh) window.I18N.refresh(stepBody);
+  }
+  renderStep(0);
+
+  /* ============================================================
+     4. 在线定制报价
+     ============================================================ */
+  const SIZES = {s:{base:89,label:'30 × 40 cm'}, m:{base:159,label:'40 × 60 cm'}, l:{base:289,label:'60 × 90 cm'}, xl:{base:520,label:'90 × 120 cm'}};
+  const FRAMES = {none:{p:0,label:'简装'}, wood:{p:35,label:'实木框'}, float:{p:55,label:'亚克力悬浮'}};
+  const THEMES = {peony:'金牡丹', crane:'双鹤朝阳', koi:'锦鲤静水', moon:'山月'};
+  const GIFT = 12;
+
+  const st = {theme:'peony', size:'m', frame:'none', qty:12, gift:false, ddp:true};
+
+  function discountRate(q){
+    if(q >= 50) return 0.15;
+    if(q >= 10) return 0.08;
+    return 0;
+  }
+  function calcQuote(){
+    const unit = SIZES[st.size].base + FRAMES[st.frame].p + (st.gift ? GIFT : 0);
+    const gross = unit * st.qty;
+    const rate = discountRate(st.qty);
+    const disc = gross * rate;
+    const sub = gross - disc;
+    const ddp = st.ddp ? Math.round(sub * 0.12 * 100)/100 : 0;
+    const total = sub + ddp;
+    return {unit:unit, gross:gross, rate:rate, disc:disc, sub:sub, ddp:ddp, total:total, per:total/st.qty};
+  }
+
+  function renderQuote(){
+    const q = calcQuote();
+    const totalEl = document.getElementById('qTotal');
+    totalEl.textContent = money(q.total);
+    document.getElementById('qUnit').textContent = CUR;
+    const altRate = CUR === 'USD' ? 'CNY' : 'USD';
+    const altVal = q.total * (altRate === 'CNY' ? RATES.CNY.r : 1);
+    document.getElementById('qAlt').innerHTML =
+      '≈ ' + (altRate === 'CNY' ? '¥' : '$') + altVal.toLocaleString('en-US',{maximumFractionDigits:0})
+      + '<br>' + tr('单件') + ' ' + money(q.per);
+
+    document.getElementById('qLines').innerHTML =
+      '<div class="qline"><span>'+SIZES[st.size].label+' · '+tr(FRAMES[st.frame].label)+(st.gift?' · '+tr('礼盒'):'')+'</span><b>'+money(q.unit, 2)+' × '+st.qty+'</b></div>'
+      + '<div class="qline"><span>'+tr('小计')+'</span><b>'+money(q.gross, 2)+'</b></div>'
+      + (q.rate>0 ? '<div class="qline disc"><span>'+tr('批量折扣')+' '+Math.round(q.rate*100)+'%</span><b>−'+money(q.disc,2)+'</b></div>' : '')
+      + '<div class="qline"><span>'+(st.ddp?tr('DDP 双清包税（估 12%）'):tr('FOB 上海 / 宁波'))+'</span><b>'+(st.ddp?money(q.ddp,2):tr('含'))+'</b></div>'
+      + '<div class="qline total"><span>'+tr(st.ddp?'合计（到门）':'合计（离岸）')+'</span><b>'+money(q.total,2)+'</b></div>';
+  }
+
+  document.getElementById('themeRow').addEventListener('click', function(e){
+    const b = e.target.closest('[data-theme]'); if(!b) return;
+    st.theme = b.dataset.theme;
+    this.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed', o===b ? 'true':'false'); });
+  });
+  document.getElementById('sizeRow').addEventListener('click', function(e){
+    const b = e.target.closest('[data-size]'); if(!b) return;
+    st.size = b.dataset.size;
+    this.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed', o===b ? 'true':'false'); });
+    renderQuote();
+  });
+  document.getElementById('frameRow').addEventListener('click', function(e){
+    const b = e.target.closest('[data-frame]'); if(!b) return;
+    st.frame = b.dataset.frame;
+    this.querySelectorAll('.opt').forEach(function(o){ o.setAttribute('aria-pressed', o===b ? 'true':'false'); });
+    renderQuote();
+  });
+
+  const qtyRange = document.getElementById('qtyRange');
+  function paintRange(){
+    const pct = (qtyRange.value - qtyRange.min) / (qtyRange.max - qtyRange.min) * 100;
+    qtyRange.style.setProperty('--p', pct + '%');
+  }
+  qtyRange.addEventListener('input', function(){
+    st.qty = parseInt(this.value,10);
+    document.getElementById('qtyVal').textContent = st.qty + ' ' + tr('件');
+    paintRange(); renderQuote();
+  });
+  paintRange();
+
+  document.getElementById('giftSwitch').addEventListener('click', function(){
+    st.gift = !st.gift;
+    this.setAttribute('aria-pressed', st.gift ? 'true':'false');
+    renderQuote();
+  });
+  document.getElementById('ddpSwitch').addEventListener('click', function(){
+    st.ddp = !st.ddp;
+    this.setAttribute('aria-pressed', st.ddp ? 'true':'false');
+    renderQuote();
+  });
+
+  /* ============================================================
+     5. 订单物流
+     ============================================================ */
+  const STAGES = ['订单确认','备料选秆','手工制作','质检装裱','出口报关','国际干线','目的国清关','派送签收'];
+
+  const ORDERS = {
+    'MG240612': {
+      status:'手工制作中', cls:'', step:2,
+      theme:'金牡丹 · Peony in Gold', size:'60 × 90 cm · 实木框', qty:'24 件',
+      dest:'美国 · 纽约 NY 10013', carrier:'DHL Express', awb:'JD0146000098',
+      eta:'2025-06-27', ship:'2025-06-22',
+      nodes:[
+        {t:'订单确认', d:'2025-06-14 10:22', n:'PI 已确认，定金 30% 到账'},
+        {t:'备料选秆', d:'2025-06-15 09:05', n:'完成色阶分色，留样编号 S-0612'},
+        {t:'手工制作', d:'2025-06-17 16:40', n:'第 3 批拼贴中（工坊 B 组，王师傅）'},
+        {t:'质检装裱', d:'预计 2025-06-21', n:''},
+        {t:'出口报关', d:'预计 2025-06-22', n:''},
+        {t:'国际干线', d:'预计 2025-06-23', n:''},
+        {t:'目的国清关', d:'预计 2025-06-25', n:''},
+        {t:'派送签收', d:'预计 2025-06-27', n:''}
+      ]
+    },
+    'MG240588': {
+      status:'国际运输中', cls:'transit', step:5,
+      theme:'双鹤朝阳 · Two Cranes', size:'40 × 60 cm · 简装', qty:'60 件',
+      dest:'德国 · 汉堡 20095', carrier:'UPS Worldwide', awb:'1Z9A88X7034921',
+      eta:'2025-06-24', ship:'2025-06-18',
+      nodes:[
+        {t:'订单确认', d:'2025-06-02 14:10', n:'批量单 60 件，含品牌礼盒'},
+        {t:'备料选秆', d:'2025-06-04 08:30', n:'色阶 S-0588 复刻版'},
+        {t:'手工制作', d:'2025-06-10 18:00', n:'60 件全部完成，抽检 6 件'},
+        {t:'质检装裱', d:'2025-06-14 11:20', n:'48h 老化 + 跌落测试通过'},
+        {t:'出口报关', d:'2025-06-17 09:45', n:'原产地证 CO 已出'},
+        {t:'国际干线', d:'2025-06-18 21:30', n:'已离港 PVG → FRA，件重 78kg'},
+        {t:'目的国清关', d:'预计 2025-06-21', n:''},
+        {t:'派送签收', d:'预计 2025-06-24', n:''}
+      ]
+    },
+    'MG240731': {
+      status:'已签收', cls:'ok', step:8,
+      theme:'锦鲤静水 · Koi', size:'40 × 60 cm · 亚克力悬浮', qty:'3 件',
+      dest:'新加坡 · 乌节路 238872', carrier:'DHL Express', awb:'JD0146000155',
+      eta:'2025-06-09', ship:'2025-06-05',
+      nodes:[
+        {t:'订单确认', d:'2025-05-26 11:02', n:'客户为画廊，需证书与作者签名'},
+        {t:'备料选秆', d:'2025-05-27 09:20', n:'选秆 1,100 片，色阶 12 级'},
+        {t:'手工制作', d:'2025-06-01 20:15', n:'3 幅完成，耗时 96 工时'},
+        {t:'质检装裱', d:'2025-06-03 10:00', n:'检验通过，附编号证书 3 份'},
+        {t:'出口报关', d:'2025-06-04 15:30', n:'HS 9703.00，申报价值 $867'},
+        {t:'国际干线', d:'2025-06-05 02:10', n:'PVG → SIN，2 天达'},
+        {t:'目的国清关', d:'2025-06-06 09:40', n:'GST 已由 DDP 代缴'},
+        {t:'派送签收', d:'2025-06-09 14:26', n:'已签收，签收人 LIM'}
+      ]
+    }
+  };
+
+  const CHECK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+
+  let lastOrderKey = null;
+  function ringTrack(key, silent){
+    lastOrderKey = key;
+    const o = ORDERS[key];
+    const wrapEl = document.getElementById('trackResult');
+    const nodesHtml = o.nodes.map(function(nd, i){
+      let state = i < o.step ? 'done' : (i === o.step ? 'now' : 'future');
+      if(o.step >= STAGES.length && i === o.nodes.length-1) state = 'done';
+      return '<div class="tl-item '+state+'">'
+        + '<span class="tl-dot">'+CHECK+'</span>'
+        + '<div class="tl-tx"><b>'+tr(nd.t)+'</b>'
+          + (nd.n ? '<small>'+tr(nd.n)+'</small>' : '<small>'+tr(state==='future'?'待触发':'进行中')+'</small>')
+          + '<time>'+loc(nd.d)+'</time>'
+        + '</div></div>';
+    }).join('');
+
+    wrapEl.innerHTML =
+      '<div class="order-top">'
+        + '<div><div class="oid">'+key+'</div>'
+        + '<div class="meta"><span>'+tr(o.theme)+'</span><span>'+tr(o.size)+'</span><span>'+tr(o.qty)+'</span></div></div>'
+        + '<span class="status '+o.cls+'">'+tr(o.status)+'</span>'
+      + '</div>'
+      + '<div class="order-kv">'
+        + '<div><small>'+tr('目的国 / 城市')+'</small><b>'+tr(o.dest.split(' · ')[0])+'</b></div>'
+        + '<div><small>'+tr('承运商')+'</small><b>'+o.carrier+'</b></div>'
+        + '<div><small>'+tr('运单号')+'</small><b>'+o.awb+'</b></div>'
+        + '<div><small>'+tr('预计到达')+'</small><b>'+o.eta+'</b></div>'
+      + '</div>'
+      + '<div class="timeline">'+nodesHtml+'</div>'
+      + '<div class="result-foot">'
+        + '<small>'+tr('最近更新')+' '+loc(o.nodes[Math.min(o.step, o.nodes.length-1)].d)+(EN()?' (GMT+8)':'（GMT+8）')+'</small>'
+        + '<button class="btn btn-ghost btn-sm" id="askTracking">'+tr('有问题？联系跟单顾问')+'</button>'
+      + '</div>';
+
+    const ask = document.getElementById('askTracking');
+    if(ask) ask.addEventListener('click', function(){
+      openChat();
+      setTimeout(function(){ pushUser(L('订单 '+key+' 现在到哪一步了？', 'Order '+key+' — where is it now?')); }, 320);
+    });
+    if(!silent) wrapEl.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+
+  document.getElementById('trackForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const key = document.getElementById('orderInput').value.trim().toUpperCase();
+    if(!key){ toast(L('请输入订单号', 'Enter an order number')); return; }
+    if(ORDERS[key]){ ringTrack(key); return; }
+    document.getElementById('trackResult').innerHTML =
+      '<div class="result-empty">'
+      + '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>'
+      + '<div>'+(EN() ? 'No order found for <b>'+key+'</b>.<br>Check the number, or try a demo order: MG240612 / MG240588 / MG240731.' : '没有查到「'+key+'」的订单记录。<br>请检查单号，或试试演示单号 MG240612 / MG240588 / MG240731。')+'</div>'
+      + '</div>';
+  });
+
+  document.querySelectorAll('[data-demo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.getElementById('orderInput').value = this.dataset.demo;
+      ringTrack(this.dataset.demo);
+    });
+  });
+
+  document.getElementById('navTrack').addEventListener('click', function(){
+    document.getElementById('track').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ document.getElementById('orderInput').focus({preventScroll:true}); }, 500);
+  });
+
+  /* ============================================================
+     6. 客服
+     ============================================================ */
+  const RULES = [
+    {k:['物流','快递','到哪','追踪','运单','发货','签收'], a:'国际段默认走 DHL / UPS，发货后 24 小时内把运单号发到你邮箱。你也可以在本页「订单与物流」输入订单号看全流程节点，演示单号 MG240612（制作中）、MG240588（运输中）、MG240731（已签收）。'},
+    {k:['价格','报价','多少钱','费用','成本','折扣','便宜'], a:'标准品参考价：30×40cm $89、40×60cm $159、60×90cm $289、90×120cm $520（含简装）。实木框 +$35，亚克力悬浮 +$55；≥10 件 8% off，≥50 件 15% off。上方「在线定制」可以实时算总价。'},
+    {k:['起订','MOQ','最低','一件','少量'], a:'1 件起订，样品单 1–3 件可走国际快递到付。批量建议 20 件以上，能明显摊薄头程运费；50 件以上我们可安排拼箱海运。'},
+    {k:['交期','多久','几天','时间','加急'], a:'标准 7–15 天到门：打样 2 天 + 制作 3–6 天 + 装裱质检 1 天 + 国际运输 3–7 天。旺季（10 月–次年 1 月）建议多留 5 天，加急可申请插单，最快 4 天出货。'},
+    {k:['样品','打样','样稿'], a:'打样费 $45/款，含 1 幅 20×30cm 实物样，批量下单后全额抵扣。数字稿免费，实物样 5–7 天出，DHL 到付。'},
+    {k:['关税','清关','税','DDP','进口','报关'], a:'可以做 DDP 双清包税到门，也可以按 FOB / CIF 交给你的货代。艺术品 HS 编码 9703.00，多数国家税率较低；原产地证、商业发票、装箱单我们随货提供。'},
+    {k:['支付','付款','定金','账期','付款方式'], a:'支持 T/T、PayPal、Stripe、Wise 与阿里巴巴信保。批量订单 30% 定金 + 70% 见提单副本；老客户可申请 30 天账期。'},
+    {k:['定制','来图','logo','联名','OEM','ODM','改稿'], a:'支持来图定制与品牌联名：给一张参考图或 VI，我们出 2 版构图方案 + 色卡，含 1 次免费改稿。联名最小量 50 件，可定制礼盒、吊牌、证书与独立条码。'},
+    {k:['尺寸','大小','多大','厘米','cm'], a:'常规 30×40、40×60、60×90、90×120cm 四种，横竖构图可互换。异形与超大幅（2m 以上）可单独立项，工期约 20 天。'},
+    {k:['褪色','受潮','虫','保存','质保','坏','破损'], a:'麦秆经蒸煮防蛀与保护涂层处理，避直射光可保存数十年；提供 5 年质保，非人为问题免费修复一次。运输含防潮纸 + 蜂窝板 + 护角，破损全赔。'},
+    {k:['工厂','验厂','证书','非遗','匠人','传承人'], a:'工坊在河南濮阳与广东潮州，可预约视频验厂，看选秆、剖切与拼贴现场。每幅作品附匠人姓名、麦秆产地与制作日期证书，可提供非遗相关资质扫描件。'},
+    {k:['你好','hi','hello','在吗','嗨'], a:'你好呀 👋 我是阿禾。想了解价格、交期、起订量，还是查某个订单的物流？直接说关键词就行。'}
+  ];
+
+  const QUICK = ['起订量是多少', '多久能到', '能查物流吗', '定制礼盒怎么报价'];
+
+  const chatPanel = document.getElementById('chatPanel');
+  const chatBody = document.getElementById('chatBody');
+  const chatLauncher = document.getElementById('chatLauncher');
+  const chatBadge = document.getElementById('chatBadge');
+  let greeted = false;
+
+  function now(){
+    const d = new Date();
+    return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  }
+  function bubble(text, who){
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    div.innerHTML = '<span class="tx">' + text + '</span><span class="t">'+now()+'</span>';
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return div;
+  }
+  function typing(){
+    const d = document.createElement('div');
+    d.className = 'typing';
+    d.id = 'typing';
+    d.innerHTML = '<i></i><i></i><i></i>';
+    chatBody.appendChild(d);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+  function botReply(text){
+    typing();
+    setTimeout(function(){
+      const t = document.getElementById('typing');
+      if(t) t.remove();
+      bubble(text, 'bot');
+    }, 700 + Math.random()*500);
+  }
+  function pushUser(text){
+    bubble(text.replace(/[<>]/g,''), 'user');
+    const hit = RULES.find(function(r){
+      return r.k.some(function(k){ return text.toLowerCase().indexOf(k.toLowerCase()) > -1; });
+    });
+    botReply(tr(hit ? hit.a : '收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。'));
+  }
+  function openChat(){
+    chatPanel.classList.add('open');
+    chatLauncher.setAttribute('aria-expanded','true');
+    if(chatBadge) chatBadge.style.display = 'none';
+    if(!greeted){
+      greeted = true;
+      botReply(tr('你好，我是麦秆画工坊的跟单顾问阿禾 🌾 价格、交期、起订量、清关、定制打样都可以问我，也能帮你查订单走到哪了。'));
+    }
+    setTimeout(function(){ document.getElementById('chatText').focus({preventScroll:true}); }, 260);
+  }
+  function closeChat(){
+    chatPanel.classList.remove('open');
+    chatLauncher.setAttribute('aria-expanded','false');
+  }
+
+  chatLauncher.addEventListener('click', function(){
+    if(chatPanel.classList.contains('open')) closeChat(); else openChat();
+  });
+  document.getElementById('chatClose').addEventListener('click', closeChat);
+  document.getElementById('navChat').addEventListener('click', function(e){ e.preventDefault(); openChat(); });
+  document.querySelectorAll('[data-open-chat]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); openChat(); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && chatPanel.classList.contains('open')) closeChat();
+  });
+
+  const quick = document.getElementById('chatQuick');
+  function renderQuick(){
+    quick.innerHTML = '';
+    QUICK.forEach(function(q){
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = tr(q);
+      b.addEventListener('click', function(){ pushUser(q); });
+      quick.appendChild(b);
+    });
+  }
+  renderQuick();
+
+  document.getElementById('chatForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const input = document.getElementById('chatText');
+    const v = input.value.trim();
+    if(!v) return;
+    input.value = '';
+    pushUser(v);
+  });
+
+  /* ============================================================
+     7. Toast / 询价 / 筛选 / 动效
+     ============================================================ */
+  let toastTimer;
+  function toast(msg){
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2400);
+  }
+
+  document.getElementById('btnInquiry').addEventListener('click', function(){
+    const q = calcQuote();
+    toast(L('询价单已生成：'+tr(THEMES[st.theme])+' · '+st.qty+' 件 · '+money(q.total)+'，顾问将联系你确认打样稿', 'Enquiry created: '+tr(THEMES[st.theme])+' · '+st.qty+' pcs · '+money(q.total)+'. We will confirm the sample with you.'));
+    openChat();
+    setTimeout(function(){
+      pushUser(L('我想询价：'+tr(THEMES[st.theme])+'，'+SIZES[st.size].label+'，'+st.qty+' 件，'+(st.ddp?'需要 DDP 到门':'FOB 即可'), 'I would like a quote: '+tr(THEMES[st.theme])+', '+SIZES[st.size].label+', '+st.qty+' pcs, '+(st.ddp?'DDP door-to-door':'FOB is fine')));
+    }, 420);
+  });
+
+  // 加入询价车
+  document.querySelectorAll('[data-cart]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const name = btn.dataset.cart;
+      toast(L('已加入询价车：' + tr(name) + ' · 现货，可 7 天内发货', tr(name) + ' added to your enquiry · in stock, ships within 7 days'));
+      btn.closest('.pcard').classList.add('is-added');
+      const tag = btn.closest('.pcard').querySelector('.pcard-tag');
+      if(tag) tag.textContent = tr('已加入');
+    });
+  });
+
+  // 滚动揭示
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // 大屏轻微视差：Hero 卡片跟随光标
+  const heroCard = document.querySelector('.hero-card');
+  if(heroCard && window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const heroArt = document.querySelector('.hero-art');
+    heroArt.addEventListener('mousemove', function(e){
+      const r = heroArt.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5;
+      const y = (e.clientY - r.top)/r.height - .5;
+      heroCard.style.transform = 'rotate('+(-1.1 + x*2.2)+'deg) translate('+(x*8)+'px,'+(y*8-2)+'px)';
+    });
+    heroArt.addEventListener('mouseleave', function(){
+      heroCard.style.transform = '';
+    });
+  }
+
+  /* 每个场景一张真实麦秆画实拍，缓慢运镜 */
+  (function(){
+    const SCENES = [
+      ['.hero',      'g6', 'light', 15],
+      ['story',      'n1', 'light', 18],
+      ['value',      'g5', 'light', 19],
+      ['works',      'n3', 'light', 16],
+      ['archive',    'n4', 'dark',  15],
+      ['process',    'g5', 'light', 20],
+      ['customize',  'n1', 'light', 17],
+      ['track',      'g6', 'light', 19],
+      ['service',    'n3', 'light', 16]
+    ];
+    if(window.__GOLD_BG !== false) return;   // 金黑背景模式下不再逐节注入
+    SCENES.forEach(function(row, i){
+      const el = row[0].charAt(0) === '.' ? document.querySelector(row[0]) : document.getElementById(row[0]);
+      if(!el || el.querySelector('.scene-bg')) return;
+      el.classList.add('scene');
+      const bg = document.createElement('div');
+      bg.className = 'scene-bg';
+      bg.setAttribute('aria-hidden', 'true');
+      bg.dataset.still = 'url(assets/web/' + row[1] + '.jpg)';
+      bg.dataset.gif = 'url(assets/anim/sc-' + row[1] + '.gif)';
+      bg.style.backgroundImage = bg.dataset.still;
+      bg.style.opacity = row[2] === 'dark' ? '.9' : '.85';
+      const veil = document.createElement('div');
+      veil.className = 'scene-veil';
+      veil.setAttribute('data-tone', row[2]);
+      veil.setAttribute('aria-hidden', 'true');
+      el.insertBefore(bg, el.firstChild);
+      el.insertBefore(veil, bg.nextSibling);
+    });
+    const stillMode = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function play(bg, on){
+      if(bg.dataset.on === (on ? '1' : '0')) return;
+      bg.dataset.on = on ? '1' : '0';
+      bg.style.backgroundImage = (on && !stillMode) ? bg.dataset.gif : bg.dataset.still;
+    }
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          const bg = en.target.querySelector('.scene-bg');
+          en.target.classList.toggle('is-live', en.isIntersecting);
+          if(bg) play(bg, en.isIntersecting);
+        });
+      }, {rootMargin:'160px 0px'});
+      document.querySelectorAll('.scene').forEach(function(el){ io.observe(el); });
+    } else {
+      document.querySelectorAll('.scene').forEach(function(el){
+        el.classList.add('is-live');
+        const bg = el.querySelector('.scene-bg');
+        if(bg) play(bg, true);
+      });
+    }
+  })();
+
+  /* 语言切换 */
+  const langBtn = document.getElementById('langBtn');
+  if(langBtn){
+    langBtn.addEventListener('click', function(){
+      window.I18N.apply(EN() ? 'zh' : 'en');
+    });
+  }
+  window.I18N.on(function(){
+    renderStep(activeStep);
+    renderQuote();
+    renderQuick();
+    if(lastOrderKey) ringTrack(lastOrderKey, true);
+    document.querySelectorAll('.pcard.is-added .pcard-tag').forEach(function(el){ el.textContent = tr('已加入'); });
+  });
+
+  refreshPrices();
+  renderStep(0);
+  window.I18N.init();
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

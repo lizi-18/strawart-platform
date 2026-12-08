@@ -23,6 +23,7 @@ function head(title, desc) {
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/dark.css">
 </head>
 <body>`;
 }
@@ -608,6 +609,8 @@ const PAGES = {
   'gallery.html': gallery, 'value.html': value, 'custom.html': custom, 'support.html': support
 };
 for (const [f, html] of Object.entries(PAGES)) {
-  writeFileSync(f, html, 'utf8');
-  console.log(f, (html.length / 1024).toFixed(0) + 'KB');
+  const pageId = f.replace('.html', '');
+  const out = html.replace('<body>', `<body data-page="${pageId}">`);
+  writeFileSync(f, out, 'utf8');
+  console.log(f, (out.length / 1024).toFixed(0) + 'KB');
 }

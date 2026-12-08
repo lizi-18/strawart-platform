@@ -22,6 +22,7 @@ function head(title, desc) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/dark.css">
 </head>
@@ -113,7 +114,7 @@ function footer() {
     <div><h4>服务</h4><a href="custom.html">在线定制</a><a href="value.html">价值拆解</a><a href="support.html">物流与售后</a><a href="support.html#faq">常见问题</a></div>
     <div><h4>交付</h4><span>DHL / UPS 国际快递</span><span>DDP 双清包税</span><span>FOB 上海 / 宁波</span><span>30% 定金 + 70% 见提单</span></div>
   </div>
-  <div class="ftr-btm"><span>© 2025 STRAW ART ATELIER · 非遗麦秆画跨境定制（演示站点）</span><span>素材仅作演示 · 商用请替换实拍</span></div>
+  <div class="ftr-btm"><span>© 2025 STRAW ART ATELIER · 非遗麦秆画跨境定制（演示站点）</span><span><a href="api.html" style="color:inherit">开放接口 / API</a> · 素材仅作演示 · 商用请替换实拍</span></div>
 </div></footer>`;
 }
 

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN" data-page="api">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接口控制台 · Straw Art API</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/dark.css">
+<style>
+  .api-wrap{width:min(1180px,90vw);margin:0 auto;padding:40px 0 90px}
+  .api-hd h1{font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);font-weight:500;margin:10px 0 10px;color:var(--ink)}
+  .api-hd p{color:var(--mute);font-size:14px;max-width:44em}
+  .api-grid{display:grid;grid-template-columns:320px 1fr;gap:24px;margin-top:32px;align-items:start}
+  .ep{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+  .ep h3{font-family:var(--serif);font-size:14px;color:var(--ink);margin:0 0 10px;font-weight:500}
+  .ep button{
+    display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid transparent;
+    background:rgba(255,255,255,.03);color:var(--ink-2);font-size:12px;padding:9px 10px;border-radius:9px;
+    cursor:pointer;margin-bottom:6px;transition:.2s;font-family:inherit;
+  }
+  .ep button:hover{background:rgba(211,167,97,.12);border-color:var(--line-2)}
+  .ep button.on{background:rgba(211,167,97,.18);border-color:var(--line-2);color:var(--gold-pale)}
+  .ep code{font-size:10px;color:var(--gold-2);background:rgba(211,167,97,.1);border-radius:4px;padding:1px 5px}
+  .console{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0f0c08}
+  .console-hd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);
+    background:rgba(20,16,10,.9);font-size:12px;color:var(--mute)}
+  .console-hd b{color:var(--gold-pale);font-weight:500}
+  .console-hd .st{margin-left:auto;font-size:10.5px;padding:3px 9px;border-radius:999px;
+    background:rgba(120,160,110,.16);color:#a8dc98;border:1px solid rgba(120,160,110,.3)}
+  .console pre{margin:0;padding:16px;font-size:12px;line-height:1.75;color:#cfc3ab;overflow:auto;max-height:520px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .console pre .k{color:#d8b878}.console pre .s{color:#a8c98f}.console pre .n{color:#e0a06a}
+  .try{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px}
+  .try h3{font-size:13px;color:var(--ink);margin:0 0 10px;font-family:var(--serif);font-weight:500}
+  .try .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+  .try input,.try select{background:rgba(0,0,0,.42);border:1px solid var(--line-2);color:var(--ink);
+    border-radius:9px;padding:9px 11px;font-size:12.5px;outline:none;font-family:inherit}
+  .try button{padding:9px 15px;border-radius:9px;border:0;background:linear-gradient(145deg,#e7c287,#a97b34);
+    color:#1b1308;font-size:12.5px;cursor:pointer;font-weight:600}
+  .try .out{margin-top:10px;font-size:11.5px;color:var(--mute);word-break:break-all}
+  @media(max-width:900px){.api-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="api">
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="11" fill="#1a1309" stroke="#c08a2c" stroke-opacity=".6"/><path d="M22 35V13" stroke="#e6bd72" stroke-width="1.8" stroke-linecap="round"/><path d="M22 20c-4.4-.6-7-3.2-7.6-7.2 4.4.4 7 3 7.6 7.2Z" fill="#e6bd72"/><path d="M22 20c4.4-.6 7-3.2 7.6-7.2-4.4.4-7 3-7.6 7.2Z" fill="#f2ce8b"/><circle cx="22" cy="11.4" r="1.5" fill="#f7dfae"/></svg>
+    <span><b>麦秆画</b><span>STRAW ART ATELIER</span></span></a>
+  <nav class="nav" aria-label="主导航">
+    <a href="index.html">首页</a><a href="story.html">品牌</a><a href="craft.html">工艺</a>
+    <a href="gallery.html">作品</a><a href="value.html">价值</a><a href="experience.html">体验</a>
+    <a href="custom.html">定制</a><a href="support.html">服务</a>
+  </nav>
+  <div class="hdr-acts"><a class="pill-btn dark" href="api/README.md">接口文档</a></div>
+</div></header>
+
+<div class="api-wrap">
+  <div class="api-hd">
+    <div class="kicker">API CONSOLE</div>
+    <h1>接口控制台</h1>
+    <p>点左边的接口，右边立即返回真实数据（就是线上 <code style="font-size:11px">/api/*.json</code> 的内容）。这里是只读的静态接口；写操作（报价、询价）在本地服务里演示。</p>
+  </div>
+
+  <div class="api-grid">
+    <div class="ep">
+      <h3>GET 接口</h3>
+      <div id="epList"></div>
+    </div>
+    <div>
+      <div class="console">
+        <div class="console-hd"><b id="epName">/api/index.json</b><span id="epTime"></span><span class="st" id="epStat">200</span></div>
+        <pre id="epBody">加载中…</pre>
+      </div>
+
+      <div class="try">
+        <h3>试一下 POST（需本地服务 127.0.0.1:8080）</h3>
+        <div class="row">
+          <select id="pSize"><option value="s">30×40</option><option value="m">40×60</option><option value="l" selected>60×90</option><option value="xl">90×120</option></select>
+          <select id="pFrame"><option value="none">简装</option><option value="wood" selected>实木框</option><option value="float">亚克力悬浮</option></select>
+          <input id="pQty" type="number" value="60" min="1" style="width:90px">
+          <button type="button" id="pGo">POST /api/quote</button>
+        </div>
+        <div class="out" id="pOut">会请求 http://127.0.0.1:8080/api/quote（线上静态站无此接口）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="ftr" style="margin-top:40px"><div class="wrap">
+  <div class="ftr-btm" style="margin-top:0;border-top:0;padding-top:0">
+    <span>© 2025 STRAW ART ATELIER · API 控制台</span>
+    <span><a href="index.html" style="display:inline">返回首页</a> · <a href="api/README.md" style="display:inline">接口文档</a></span>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var EPS=[
+    ['/api/index.json','接口目录'],
+    ['/api/works.json','作品列表'],
+    ['/api/products.json','规格与价格'],
+    ['/api/quote.json','报价规则'],
+    ['/api/regions.json','市场与时效'],
+    ['/api/faq.json','常见问题'],
+    ['/api/order/MG240612.json','订单 MG240612'],
+    ['/api/order/MG240588.json','订单 MG240588'],
+    ['/api/order/MG240731.json','订单 MG240731']
+  ];
+  var list=document.getElementById('epList'), body=document.getElementById('epBody');
+  var name=document.getElementById('epName'), stat=document.getElementById('epStat'), tm=document.getElementById('epTime');
+
+  function hl(json){
+    return json.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/"([^"]+)":/g,'<span class="k">"$1"</span>:')
+      .replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>')
+      .replace(/: (\d+(\.\d+)?)/g,': <span class="n">$1</span>');
+  }
+  function load(path, label){
+    name.textContent=path; body.textContent='请求中…'; stat.textContent='…';
+    var t0=Date.now();
+    fetch(path,{cache:'no-store'}).then(function(r){
+      stat.textContent=r.status;
+      stat.style.background = r.ok ? 'rgba(120,160,110,.16)' : 'rgba(166,58,44,.18)';
+      return r.text();
+    }).then(function(txt){
+      var pretty=txt;
+      try{ pretty=JSON.stringify(JSON.parse(txt),null,2); }catch(e){}
+      body.innerHTML=hl(pretty);
+      tm.textContent='· '+(Date.now()-t0)+'ms · '+label;
+    }).catch(function(e){
+      stat.textContent='ERR'; stat.style.background='rgba(166,58,44,.2)';
+      body.textContent='请求失败：'+e.message;
+    });
+  }
+  EPS.forEach(function(e,i){
+    var b=document.createElement('button');
+    b.type='button';
+    b.innerHTML='<code>GET</code><span>'+e[0]+'</span>';
+    b.addEventListener('click',function(){
+      list.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); load(e[0],e[1]);
+    });
+    if(i===0) b.classList.add('on');
+    list.appendChild(b);
+  });
+  load(EPS[0][0],EPS[0][1]);
+
+  document.getElementById('pGo').addEventListener('click',function(){
+    var out=document.getElementById('pOut');
+    var payload={size:document.getElementById('pSize').value,frame:document.getElementById('pFrame').value,qty:+document.getElementById('pQty').value,gift:false};
+    out.textContent='请求中…';
+    fetch('http://127.0.0.1:8080/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.text();})
+      .then(function(t){ out.textContent=t; })
+      .catch(function(){ out.textContent='连不上本地服务（127.0.0.1:8080 未启动，或线上环境无此接口）'; });
+  });
+})();
+</script>
+</body>
+</html>

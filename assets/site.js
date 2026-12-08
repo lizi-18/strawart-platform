@@ -317,6 +317,17 @@
     };
     var STEPS = ['订单确认', '备料选秆', '手工制作', '质检装裱', '出口报关', '国际干线', '目的国清关', '派送签收'];
     function show(key){
+      var box = document.getElementById('trackOut');
+      box.innerHTML = '<div class="track-empty">查询中…</div>';
+      fetch('api/order/' + encodeURIComponent(key) + '.json', { cache: 'no-store' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(o){
+          if (o && o.nodes) ORDERS[key] = { s: o.status || '', cls: '', n: o.nodes };
+          paint(key);
+        })
+        .catch(function(){ paint(key); });
+    }
+    function paint(key){
       var o = ORDERS[key], box = document.getElementById('trackOut');
       if (!o) { box.innerHTML = '<div class="track-empty">没有查到「' + key + '」的记录，试试 MG240612 / MG240588 / MG240731。</div>'; return; }
       var idx = o.n.findIndex(function(x){ return x[2] === ''; });

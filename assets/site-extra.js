@@ -357,12 +357,33 @@
     });
   }
 
-  /* 全站动图背景层（柔和流动光） */
+  /* 全站背景：轮播（5 张实拍交叉淡入 + 缓慢推近） */
+  if (!document.querySelector('.bg-rot')) {
+    var SLIDES = [
+      'assets/works/mudan.jpg',
+      'assets/web2/changcheng-2.jpg',
+      'assets/works/shuanghe.jpg',
+      'assets/web2/shufa-1.jpg',
+      'assets/works/jinli.jpg'
+    ];
+    var rot = document.createElement('div');
+    rot.className = 'bg-rot';
+    rot.setAttribute('aria-hidden', 'true');
+    SLIDES.forEach(function(src, i){
+      var d = document.createElement('div');
+      d.className = 'slide';
+      d.style.backgroundImage = 'url("' + src + '")';
+      d.style.animationDelay = (i * 8) + 's';
+      rot.appendChild(d);
+    });
+    document.body.insertBefore(rot, document.body.firstChild);
+  }
+  /* 柔和流动光层 */
   if (!document.querySelector('.bg-anim')) {
     var anim = document.createElement('div');
     anim.className = 'bg-anim';
     anim.setAttribute('aria-hidden', 'true');
-    document.body.insertBefore(anim, document.body.firstChild);
+    document.body.insertBefore(anim, document.body.firstChild.nextSibling);
   }
 
   /* ---------------- 客户实景：挂墙预览 ---------------- */

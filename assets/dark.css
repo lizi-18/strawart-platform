@@ -330,3 +330,29 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 #stageTitle{color:var(--ink)}
 .hold-btn{background:linear-gradient(145deg,#e7c287,#a97b34);color:#1b1308}
 .cert .seal{background:linear-gradient(145deg,#b04a3a,#7e2419)}
+
+/* ================= 背景轮播 ================= */
+.bg-rot{position:fixed;inset:-6%;z-index:-4;pointer-events:none;overflow:hidden}
+.bg-rot .slide{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;filter:saturate(.75) brightness(.72) contrast(1.04) blur(1px);
+  animation:slideCycle 40s linear infinite;transform:scale(1.08);
+}
+@keyframes slideCycle{
+  0%   {opacity:0;   transform:scale(1.08)}
+  3%   {opacity:.34}
+  16%  {opacity:.34; transform:scale(1.14)}
+  20%  {opacity:0;   transform:scale(1.16)}
+  100% {opacity:0;   transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .bg-rot .slide{animation:none;opacity:.2;transform:none}
+  .bg-rot .slide:not(:first-child){display:none}
+}
+/* 轮播之上再压一层暗纱，保证文字可读 */
+.bg-rot::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(8,6,3,.55), rgba(8,6,3,.78) 55%, rgba(8,6,3,.9)),
+    linear-gradient(180deg, rgba(8,6,3,.5), rgba(10,7,4,.82));
+}

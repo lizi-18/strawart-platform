@@ -44,7 +44,7 @@ window.MT = (function(){
     if (FAILED[lang]) return Promise.resolve(dict);
 
     var idx = 0, done = 0, failed = 0;
-    var LIMIT = 8;
+    var LIMIT = 12;
 
     function worker(){
       if (idx >= todo.length) return Promise.resolve();

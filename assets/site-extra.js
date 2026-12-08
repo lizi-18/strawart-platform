@@ -36,7 +36,7 @@
     lb.innerHTML = '<button class="x" type="button" aria-label="关闭">×</button>'
       + '<button class="nav-lb prev" type="button" aria-label="上一幅">‹</button>'
       + '<button class="nav-lb next" type="button" aria-label="下一幅">›</button>'
-      + '<div class="frame"><div class="imgbox"><img alt=""></div><div class="side">'
+      + '<div class="frame"><div class="imgbox"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div><div class="side">'
       + '<div class="k">WORKS / 作品详情</div><h3></h3><div class="en"></div>'
       + '<div class="desc"></div>'
       + '<div class="rows"></div>'
@@ -93,7 +93,8 @@
     var TOTAL = FRAMES.length * PER;
     var cur = 0, t = 0, playing = true, timer = null;
 
-    stage.innerHTML = FRAMES.map(function(f, i){
+    stage.innerHTML = '<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>'
+      + FRAMES.map(function(f, i){
       return '<img src="' + f[0] + '" alt="' + f[2] + '" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>';
     }).join('') + '<div class="cap" id="vcrCap"></div>';
 
@@ -223,6 +224,15 @@
       { id: 'af', x: 470, y: 236, t: '非洲', pages: 'custom.html', info: '南非 / 尼日利亚：7–12 天' }
     ];
     map.innerHTML = '<svg class="map-svg" viewBox="0 0 800 400" role="img" aria-label="全球交付地图">'
+      + '<defs>'
+      + '<linearGradient id="mapSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f3ecdc"/></linearGradient>'
+      + '<linearGradient id="mapLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(214,178,116,.34)"/><stop offset="1" stop-color="rgba(196,158,96,.2)"/></linearGradient>'
+      + '</defs>'
+      + '<rect class="ocean" width="800" height="400"/>'
+      + '<g class="grid">'
+      + Array.from({length:7},function(_,i){ return '<line x1="0" y1="' + (i*66+20) + '" x2="800" y2="' + (i*66+20) + '"/>'; }).join('')
+      + Array.from({length:11},function(_,i){ return '<line x1="' + (i*80) + '" y1="0" x2="' + (i*80) + '" y2="400"/>'; }).join('')
+      + '</g>'
       + '<g class="land">'
       + '<path d="M120 96l46-26 62-8 54 18 30 30-14 34-34 16-26 34-40 6-30-22-30-30z"/>'
       + '<path d="M212 214l30 12 18 34-12 42-22 30-20-26 4-46z"/>'
@@ -345,4 +355,31 @@
       b.addEventListener('click', function(){ promptEl.value = b.dataset.t; compose(b.dataset.t); });
     });
   }
-})();
+
+  /* ---------------- 客户实景：挂墙预览 ---------------- */
+  var roomStage = document.getElementById('roomStage');
+  if (roomStage) {
+    var roomImg = document.getElementById('roomImg');
+    var artImg = document.getElementById('artImg');
+    document.querySelectorAll('#roomPicker button').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('#roomPicker button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        roomImg.src = b.dataset.room;
+        roomImg.style.opacity = '.35';
+        setTimeout(function(){ roomImg.style.opacity = '1'; }, 180);
+      });
+    });
+    document.querySelectorAll('#artPicker button').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('#artPicker button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        artImg.src = b.dataset.art;
+      });
+    });
+    var alt = document.getElementById('t2iBtn2');
+    if (alt) alt.addEventListener('click', function(){
+      var tb2 = document.getElementById('t2iBtn');
+      if (tb2) tb2.click();
+    });
+  }})();

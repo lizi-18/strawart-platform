@@ -121,6 +121,42 @@
       </div>
       <p style="margin-top:20px;font-size:11.5px;color:rgba(240,226,199,.45)">
         标「来源：公开报道 / 图库」的是网络实拍，仅作材质与题材示意；带作品名的是工坊在制版式。点击任意一幅可进入定制并自动选中对应题材。</p>
+    </div></section><section class="sec" id="scene"><div class="wrap grid g2" style="align-items:center;gap:48px">
+      <div class="reveal">
+        <div class="room-stage" id="roomStage">
+          <img id="roomImg" src="assets/room/living-1.jpg" alt="客户实景：客厅">
+          <div class="art-frame" id="artFrame"><img id="artImg" src="assets/works/mudan.jpg" alt="挂墙预览"></div>
+          <span class="room-tag">合成预览 · 非实拍</span>
+        </div>
+        <div class="room-picker" id="roomPicker">
+          <button type="button" data-room="assets/room/living-1.jpg" aria-pressed="true" title="客厅">
+              <img src="assets/room/living-1.jpg" alt="客厅"><span>客厅</span></button><button type="button" data-room="assets/room/study-1.jpg" aria-pressed="false" title="书房">
+              <img src="assets/room/study-1.jpg" alt="书房"><span>书房</span></button><button type="button" data-room="assets/room/study-2.jpg" aria-pressed="false" title="茶室">
+              <img src="assets/room/study-2.jpg" alt="茶室"><span>茶室</span></button><button type="button" data-room="assets/room/hotel-1.jpg" aria-pressed="false" title="酒店">
+              <img src="assets/room/hotel-1.jpg" alt="酒店"><span>酒店</span></button><button type="button" data-room="assets/room/hallway-1.jpg" aria-pressed="false" title="玄关">
+              <img src="assets/room/hallway-1.jpg" alt="玄关"><span>玄关</span></button>
+        </div>
+        <div class="art-picker" id="artPicker">
+          <button type="button" data-art="assets/works/mudan.jpg" aria-pressed="true" title="金牡丹"><img src="assets/works/mudan.jpg" alt="金牡丹"></button><button type="button" data-art="assets/works/shuanghe.jpg" aria-pressed="false" title="双鹤朝阳"><img src="assets/works/shuanghe.jpg" alt="双鹤朝阳"></button><button type="button" data-art="assets/works/jinli.jpg" aria-pressed="false" title="锦鲤静水"><img src="assets/works/jinli.jpg" alt="锦鲤静水"></button><button type="button" data-art="assets/web2/shufa-1.jpg" aria-pressed="false" title="书法"><img src="assets/web2/shufa-1.jpg" alt="书法"></button>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">客户实景 / IN SITU</div>
+        <h2 style="font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);line-height:1.4;margin:16px 0 16px;font-weight:500">
+          先看挂在你家墙上<br>是什么样</h2>
+        <p style="color:#584f3e;font-size:14px;line-height:2">
+          挑一间房、挑一幅画，右侧预览会按墙面比例合上去。尺寸不确定时，把墙面照片发我们，给到挂高与边框建议。</p>
+        <ul style="margin:20px 0 0;padding-left:18px;color:#584f3e;font-size:13px;line-height:2">
+          <li>3 米层高 / 沙发背景墙：建议 60×90cm 横挂，离地 1.45m</li>
+          <li>酒店大堂 / 玄关端景：建议竖挂 90×120cm，配射灯</li>
+          <li>书房茶室：40×60cm 单幅或两联，留白多一些更好</li>
+        </ul>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-ink" href="custom.html">按这个尺寸定制
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="btn btn-ghost" type="button" id="t2iBtn2">不知道选什么？看构图草案</button>
+        </div>
+      </div>
     </div></section><section class="cta-band"><div class="wrap">
   <h2>没有你要的题材？</h2><p>给一张参考图，我们出 2 版构图方案，2 天打样。</p>
   <a class="btn btn-gold" href="custom.html">来图定制

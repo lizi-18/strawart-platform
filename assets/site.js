@@ -87,7 +87,7 @@
     }
     // 视口内的先译，滚动到哪译到哪
     order.sort(function(a, b){ return a.y - b.y; });
-    return order.map(function(o){ return o.t; }).slice(0, 90);
+    return order.map(function(o){ return o.t; }).slice(0, 28);
   }
 
   function applyDict(lang){
@@ -170,6 +170,17 @@
   }
 
   buildPicker();
+  // 空闲时预热英文与上次用的语言，切换时命中缓存秒开
+  (function prefetch(){
+    if (!window.MT) return;
+    var targets = ['en'];
+    try { var last = localStorage.getItem('sa-lang'); if (last && last !== 'zh' && targets.indexOf(last) === -1) targets.push(last); } catch(e) {}
+    var run = function(){
+      targets.forEach(function(l){ if (l === window.__lang) return; var list = collect(); if (list.length) window.MT.translate(list, l); });
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 3500 });
+    else setTimeout(run, 2200);
+  })();
   try {
     var saved = localStorage.getItem('sa-lang');
     if (saved && saved !== 'zh') setLang(saved); else window.__lang = 'zh';

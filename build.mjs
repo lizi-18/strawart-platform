@@ -362,6 +362,41 @@ const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山
       <p style="margin-top:20px;font-size:11.5px;color:rgba(240,226,199,.45)">
         标「来源：公开报道 / 图库」的是网络实拍，仅作材质与题材示意；带作品名的是工坊在制版式。点击任意一幅可进入定制并自动选中对应题材。</p>
     </div></section>`
+  + `<section class="sec" id="scene"><div class="wrap grid g2" style="align-items:center;gap:48px">
+      <div class="reveal">
+        <div class="room-stage" id="roomStage">
+          <img id="roomImg" src="assets/room/living-1.jpg" alt="客户实景：客厅">
+          <div class="art-frame" id="artFrame"><img id="artImg" src="assets/works/mudan.jpg" alt="挂墙预览"></div>
+          <span class="room-tag">合成预览 · 非实拍</span>
+        </div>
+        <div class="room-picker" id="roomPicker">
+          ${['living-1:客厅', 'study-1:书房', 'study-2:茶室', 'hotel-1:酒店', 'hallway-1:玄关']
+            .map((x, i) => { const [f, n] = x.split(':'); return `<button type="button" data-room="assets/room/${f}.jpg" aria-pressed="${i === 0}" title="${n}">
+              <img src="assets/room/${f}.jpg" alt="${n}"><span>${n}</span></button>`; }).join('')}
+        </div>
+        <div class="art-picker" id="artPicker">
+          ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/jinli.jpg', '锦鲤静水'], ['assets/web2/shufa-1.jpg', '书法']]
+            .map(([src, n], i) => `<button type="button" data-art="${src}" aria-pressed="${i === 0}" title="${n}"><img src="${src}" alt="${n}"></button>`).join('')}
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="eyebrow">客户实景 / IN SITU</div>
+        <h2 style="font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);line-height:1.4;margin:16px 0 16px;font-weight:500">
+          先看挂在你家墙上<br>是什么样</h2>
+        <p style="color:#584f3e;font-size:14px;line-height:2">
+          挑一间房、挑一幅画，右侧预览会按墙面比例合上去。尺寸不确定时，把墙面照片发我们，给到挂高与边框建议。</p>
+        <ul style="margin:20px 0 0;padding-left:18px;color:#584f3e;font-size:13px;line-height:2">
+          <li>3 米层高 / 沙发背景墙：建议 60×90cm 横挂，离地 1.45m</li>
+          <li>酒店大堂 / 玄关端景：建议竖挂 90×120cm，配射灯</li>
+          <li>书房茶室：40×60cm 单幅或两联，留白多一些更好</li>
+        </ul>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-ink" href="custom.html">按这个尺寸定制
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="btn btn-ghost" type="button" id="t2iBtn2">不知道选什么？看构图草案</button>
+        </div>
+      </div>
+    </div></section>`
   + cta('没有你要的题材？', '给一张参考图，我们出 2 版构图方案，2 天打样。', 'custom.html', '来图定制')
   + footer() + scripts()
   + `<script>

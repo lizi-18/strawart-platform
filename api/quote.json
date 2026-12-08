@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "incoterm": "FOB Shanghai / Ningbo",
+  "leadTime": {
+    "sample": "2 days",
+    "production": "3-6 days",
+    "qc": "1 day",
+    "shipping": "3-7 days",
+    "total": "7-15 days"
+  },
+  "surcharges": {
+    "rush": 0.25,
+    "giftBox": 12
+  },
+  "notes": "DDP 与空运按目的国另计；正式报价以确认打样稿后为准。"
+}

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "origin": "Shanghai / Ningbo",
+  "data": [
+    {
+      "id": "us",
+      "name": "北美",
+      "markets": [
+        "美国",
+        "加拿大"
+      ],
+      "days": "3-5",
+      "incoterm": [
+        "DDP",
+        "FOB"
+      ]
+    },
+    {
+      "id": "eu",
+      "name": "欧洲",
+      "markets": [
+        "德国",
+        "法国",
+        "荷兰",
+        "意大利"
+      ],
+      "days": "4-7",
+      "incoterm": [
+        "DDP",
+        "DAP"
+      ]
+    },
+    {
+      "id": "uk",
+      "name": "英国",
+      "markets": [
+        "英国"
+      ],
+      "days": "4-6",
+      "incoterm": [
+        "DDP"
+      ]
+    },
+    {
+      "id": "me",
+      "name": "中东",
+      "markets": [
+        "阿联酋",
+        "沙特"
+      ],
+      "days": "5-8",
+      "incoterm": [
+        "DDP",
+        "CIF"
+      ]
+    },
+    {
+      "id": "in",
+      "name": "南亚",
+      "markets": [
+        "印度",
+        "巴基斯坦"
+      ],
+      "days": "5-8",
+      "incoterm": [
+        "CIF",
+        "FOB"
+      ]
+    },
+    {
+      "id": "sea",
+      "name": "东南亚",
+      "markets": [
+        "新加坡",
+        "马来西亚",
+        "泰国",
+        "越南"
+      ],
+      "days": "3-5",
+      "incoterm": [
+        "DDP",
+        "DAP"
+      ]
+    },
+    {
+      "id": "jp",
+      "name": "日韩",
+      "markets": [
+        "日本",
+        "韩国"
+      ],
+      "days": "2-4",
+      "incoterm": [
+        "DDP"
+      ]
+    },
+    {
+      "id": "au",
+      "name": "澳新",
+      "markets": [
+        "澳大利亚",
+        "新西兰"
+      ],
+      "days": "5-8",
+      "incoterm": [
+        "DDP"
+      ]
+    },
+    {
+      "id": "br",
+      "name": "南美",
+      "markets": [
+        "巴西",
+        "智利"
+      ],
+      "days": "7-12",
+      "incoterm": [
+        "CIF"
+      ]
+    },
+    {
+      "id": "af",
+      "name": "非洲",
+      "markets": [
+        "南非",
+        "尼日利亚"
+      ],
+      "days": "7-12",
+      "incoterm": [
+        "CIF"
+      ]
+    }
+  ]
+}

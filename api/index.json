@@ -1,0 +1,39 @@
+{
+  "name": "Straw Art Platform API",
+  "version": 1,
+  "base": "/api",
+  "type": "static JSON (GET only)",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/works.json",
+      "desc": "作品列表（14 幅含传承人/尺寸/价格）"
+    },
+    {
+      "method": "GET",
+      "path": "/api/products.json",
+      "desc": "规格与价格表（尺寸/装裱/折扣/MOQ）"
+    },
+    {
+      "method": "GET",
+      "path": "/api/quote.json",
+      "desc": "报价规则与交期"
+    },
+    {
+      "method": "GET",
+      "path": "/api/regions.json",
+      "desc": "全球市场与时效"
+    },
+    {
+      "method": "GET",
+      "path": "/api/faq.json",
+      "desc": "常见问题"
+    },
+    {
+      "method": "GET",
+      "path": "/api/order/{id}.json",
+      "desc": "订单物流（MG240612 / MG240588 / MG240731）"
+    }
+  ],
+  "note": "GitHub Pages 是静态托管，只能提供 GET；POST（询价、下单）需要 Serverless 或自建服务。"
+}

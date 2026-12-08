@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "sizes": [
+    {
+      "id": "s",
+      "label": "30 x 40 cm",
+      "price": 89
+    },
+    {
+      "id": "m",
+      "label": "40 x 60 cm",
+      "price": 159
+    },
+    {
+      "id": "l",
+      "label": "60 x 90 cm",
+      "price": 289
+    },
+    {
+      "id": "xl",
+      "label": "90 x 120 cm",
+      "price": 520
+    }
+  ],
+  "frames": [
+    {
+      "id": "none",
+      "label": "简装",
+      "price": 0
+    },
+    {
+      "id": "wood",
+      "label": "实木框",
+      "price": 35
+    },
+    {
+      "id": "float",
+      "label": "亚克力悬浮",
+      "price": 55
+    }
+  ],
+  "options": {
+    "gift": 12,
+    "ddpRate": 0.12
+  },
+  "discounts": [
+    {
+      "min": 10,
+      "rate": 0.08
+    },
+    {
+      "min": 50,
+      "rate": 0.15
+    }
+  ],
+  "moq": 1
+}

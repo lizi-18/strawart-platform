@@ -884,6 +884,9 @@ html[data-theme="gold"] .lang-btn{background:rgba(255,255,255,.05);border-color:
 html[data-theme="gold"] .lang-btn[data-lang="zh"] b[data-k="zh"],
 html[data-theme="gold"] .lang-btn[data-lang="en"] b[data-k="en"]{background:#e6bd72;color:#17110a}
 html[data-theme="gold"] .mnav{background:rgba(12,9,4,.9);border-bottom-color:rgba(228,181,95,.18)}
+.lang-sel{max-width:118px;padding:7px 26px 7px 12px;font-weight:600}
+html[data-theme="gold"] .lang-sel{color:#f0d6a4;border-color:rgba(228,181,95,.34)}
+@media(max-width:760px){ .nav-acts #curSel{display:none} .lang-sel{max-width:104px;padding:6px 20px 6px 9px;font-size:12px} }
 html[data-theme="gold"] .mnav a{background:rgba(255,255,255,.05);border-color:rgba(228,181,95,.25);color:#e3d2b0}
 html[data-theme="gold"] .mnav a[aria-current="true"]{background:#e6bd72;border-color:#e6bd72;color:#17110a}
 
@@ -1139,9 +1142,14 @@ html[data-theme="gold"] .wall-grid,html[data-theme="gold"] .works-grid{position:
       <a href="#service">客服</a>
     </nav>
     <div class="nav-acts">
-      <button class="lang-btn" type="button" id="langBtn" data-lang-btn data-lang="zh" aria-pressed="false" aria-label="切换语言 / Switch language">
-        <b data-k="zh">中</b><b data-k="en">EN</b>
-      </button>
+      <select class="cur lang-sel" id="langSel" aria-label="Language / 语言">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+      </select>
       <label class="sr-only" for="curSel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">结算货币</label>
       <select class="cur" id="curSel" aria-label="结算货币">
         <option value="USD">USD $</option>
@@ -1702,9 +1710,10 @@ html[data-theme="gold"] .wall-grid,html[data-theme="gold"] .works-grid{position:
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/i18n-extra.js"></script>
 <script>
 /* ============================================================
-   国际化 · 中英切换
+   国际化 · 多语言（中/英/日/韩/西/法）
    EN 的键 = 中文原文（空白归一化后比较），值 = 英文
    ============================================================ */
 window.I18N = (function(){
@@ -2023,8 +2032,25 @@ window.I18N = (function(){
   var hooks = [];
   var norm = function(s){ return String(s).replace(/\s+/g,' ').trim(); };
 
+  var PACKS = window.LANG_PACKS || {};
+  if (window.LANG_HTML) {
+    Object.keys(window.LANG_HTML).forEach(function(k){
+      if (!PACKS[k]) PACKS[k] = {};
+      PACKS[k].__html = window.LANG_HTML[k];
+    });
+  }
+  var ENKEYS = {};
+  Object.keys(EN).forEach(function(k){ ENKEYS[norm(k)] = EN[k]; });
   var KEYS = {};
-  Object.keys(EN).forEach(function(k){ KEYS[norm(k)] = EN[k]; });
+  var HTML_LANG = { zh:'zh-CN', en:'en', ja:'ja', ko:'ko', es:'es', fr:'fr' };
+  function rebuildKeys(){
+    KEYS = {};
+    Object.keys(ENKEYS).forEach(function(k){ KEYS[k] = ENKEYS[k]; });
+    var pack = (lang !== 'en' && PACKS[lang]) ? PACKS[lang] : null;
+    if (pack) {
+      Object.keys(pack).forEach(function(k){ KEYS[norm(k)] = pack[k]; });
+    }
+  }
 
   function applyLeaves(root){
     var scope = root || document.body;
@@ -2037,12 +2063,16 @@ window.I18N = (function(){
       if (el.children.length !== 0) continue;
       var raw = el.textContent;
       if (!raw || !raw.trim()) continue;
+      var src = origText.has(el) ? origText.get(el) : raw;
       if (lang === 'zh') {
-        if (origText.has(el)) el.textContent = origText.get(el);
+        if (origText.has(el)) el.textContent = src;
         continue;
       }
-      var target = KEYS[norm(raw)];
-      if (!target) continue;
+      var target = KEYS[norm(src)];
+      if (!target) {
+        if (origText.has(el) && el.textContent !== src) el.textContent = src;
+        continue;
+      }
       if (!origText.has(el)) origText.set(el, raw);
       el.textContent = target;
     }
@@ -2053,7 +2083,11 @@ window.I18N = (function(){
       var key = el.getAttribute('data-i18n-html');
       if (!origHtml.has(el)) origHtml.set(el, el.innerHTML);
       var src = origHtml.get(el);
-      el.innerHTML = (lang === 'en' && HTML[key]) ? HTML[key] : src;
+      var pack = PACKS[lang];
+      if (lang === 'zh') el.innerHTML = src;
+      else if (pack && pack.__html && pack.__html[key]) el.innerHTML = pack.__html[key];
+      else if (HTML[key]) el.innerHTML = HTML[key];
+      else el.innerHTML = src;
     });
   }
 
@@ -2068,15 +2102,19 @@ window.I18N = (function(){
       }
       if (nodes.length !== 1) return;
       var node = nodes[0];
+      var src = origText.has(node) ? origText.get(node) : node.nodeValue;
       if (lang === 'zh') {
-        if (origText.has(node)) node.nodeValue = origText.get(node);
+        if (origText.has(node)) node.nodeValue = src;
         return;
       }
-      var target = KEYS[norm(node.nodeValue)];
-      if (!target) return;
+      var target = KEYS[norm(src)];
+      if (!target) {
+        if (origText.has(node) && node.nodeValue !== src) node.nodeValue = src;
+        return;
+      }
       if (!origText.has(node)) origText.set(node, node.nodeValue);
-      var lead = (node.nodeValue.match(/^\s*/) || [''])[0];
-      var tail = (node.nodeValue.match(/\s*$/) || [''])[0];
+      var lead = (src.match(/^\s*/) || [''])[0];
+      var tail = (src.match(/\s*$/) || [''])[0];
       node.nodeValue = lead + target + tail;
     });
   }
@@ -2090,32 +2128,37 @@ window.I18N = (function(){
         var src = store[attr];
         var target = KEYS[norm(src)];
         if (!target) return;
-        el.setAttribute(attr, lang === 'en' ? target : src);
+        el.setAttribute(attr, lang === 'zh' ? src : target);
       });
     });
   }
 
   function apply(next){
     if (next) lang = next;
-    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+    rebuildKeys();
+    document.documentElement.setAttribute('lang', HTML_LANG[lang] || 'en');
     document.documentElement.setAttribute('data-lang', lang);
     applyHtml();
     hooks.forEach(function(fn){ try { fn(lang); } catch (e) {} });
     applyFragments();
     applyLeaves();
     applyAttrs();
-    document.title = lang === 'en'
-      ? 'Straw Art Atelier — heritage straw art, made to order'
-      : '麦秆画 · 跨境定制平台 | STRAW ART ATELIER';
-    document.querySelectorAll('[data-lang-btn]').forEach(function(b){
-      b.setAttribute('data-lang', lang);
-      b.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
-    });
+    var TITLES = {
+      zh: '麦秆画 · 跨境定制平台 | STRAW ART ATELIER',
+      en: 'Straw Art Atelier — heritage straw art, made to order',
+      ja: '麦わら画アトリエ — 中国の無形文化遺産を、オーダーメイドで',
+      ko: '밀짚 그림 아틀리에 — 중국 무형문화유산 맞춤 제작',
+      es: 'Straw Art Atelier — arte en paja a medida',
+      fr: 'Straw Art Atelier — art de la paille sur mesure'
+    };
+    document.title = TITLES[lang] || TITLES.en;
+    var sel = document.getElementById('langSel');
+    if (sel && sel.value !== lang) sel.value = lang;
     try { localStorage.setItem('sa-lang', lang); } catch (e) {}
   }
 
   function t(zh){
-    if (lang !== 'en') return zh;
+    if (lang === 'zh') return zh;
     return KEYS[norm(zh)] || zh;
   }
 
@@ -2130,6 +2173,7 @@ window.I18N = (function(){
     apply: apply,
     init: init,
     on: function(fn){ hooks.push(fn); },
+    en: function(zh){ return ENKEYS[norm(zh)] || zh; },
     refresh: function(root){
       if (lang !== 'en') return;
       applyFragments(root || null);
@@ -2846,10 +2890,40 @@ window.I18N = (function(){
   }
   function pushUser(text){
     bubble(text.replace(/[<>]/g,''), 'user');
-    const hit = RULES.find(function(r){
-      return r.k.some(function(k){ return text.toLowerCase().indexOf(k.toLowerCase()) > -1; });
+    var low = text.toLowerCase();
+    var KW = window.LANG_KEYWORDS || {};
+    var CHAT = window.LANG_CHAT || {};
+    var uiLang = window.I18N.lang;
+    // 识别提问语言：日/韩/中 看字符，西/法 看特征词，其余按英文
+    function detectLang(v){
+      if(/[\u3040-\u30ff]/.test(v)) return 'ja';
+      if(/[\uac00-\ud7af]/.test(v)) return 'ko';
+      if(/[\u4e00-\u9fff]/.test(v)) return 'zh';
+      var q = v.toLowerCase();
+      if(/[ñ¿¡]|precio|cu[aá]nto|m[ií]nimo|gracias|env[ií]o|plazo|muestra/.test(q)) return 'es';
+      if(/[çœ]|[éèêà]|combien|prix|d[ée]lai|merci|sur mesure|[ée]chantillon/.test(q)) return 'fr';
+      return 'en';
+    }
+    var askLang = detectLang(text);
+    var pack = CHAT[askLang] || CHAT[uiLang] || null;
+    var intent = null;
+    Object.keys(KW).forEach(function(id){
+      if(intent) return;
+      if(KW[id].some(function(k){ return low.indexOf(String(k).toLowerCase()) > -1; })) intent = id;
     });
-    botReply(tr(hit ? hit.a : '收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。'));
+    if(intent && pack && pack[intent]){ botReply(pack[intent]); return; }
+    if(intent){
+      var zhId = { price:['价格','报价','多少钱','费用','折扣','便宜'], time:['交期','多久','几天','时间','加急'],
+                   moq:['起订','MOQ','最低','一件','少量'], ship:['物流','快递','到哪','追踪','运单','发货','签收'],
+                   custom:['定制','来图','logo','联名','OEM','ODM','改稿'], sample:['样品','打样','样稿'] }[intent] || [];
+      var rule = RULES.find(function(r){ return zhId.some(function(k){ return r.k.indexOf(k) > -1; }); });
+      var zhAns = rule ? rule.a : '收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。';
+      if(askLang === 'zh'){ botReply(zhAns); }
+      else { botReply(window.I18N.en(zhAns)); }
+      return;
+    }
+    if(pack){ botReply(pack.fallback); return; }
+    botReply(tr('收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。'));
   }
   function openChat(){
     chatPanel.classList.add('open');
@@ -2857,7 +2931,8 @@ window.I18N = (function(){
     if(chatBadge) chatBadge.style.display = 'none';
     if(!greeted){
       greeted = true;
-      botReply(tr('你好，我是麦秆画工坊的跟单顾问阿禾 🌾 价格、交期、起订量、清关、定制打样都可以问我，也能帮你查订单走到哪了。'));
+      var gp = (window.LANG_CHAT || {})[window.I18N.lang];
+      botReply(gp ? gp.greeting : tr('你好，我是麦秆画工坊的跟单顾问阿禾 🌾 价格、交期、起订量、清关、定制打样都可以问我，也能帮你查订单走到哪了。'));
     }
     setTimeout(function(){ document.getElementById('chatText').focus({preventScroll:true}); }, 260);
   }
@@ -2881,10 +2956,12 @@ window.I18N = (function(){
   const quick = document.getElementById('chatQuick');
   function renderQuick(){
     quick.innerHTML = '';
-    QUICK.forEach(function(q){
+    var lp = (window.LANG_CHAT || {})[window.I18N.lang];
+    var list = (lp && lp.quick) ? lp.quick : QUICK;
+    list.forEach(function(q){
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = tr(q);
+      b.textContent = q;
       b.addEventListener('click', function(){ pushUser(q); });
       quick.appendChild(b);
     });
@@ -3016,10 +3093,10 @@ window.I18N = (function(){
   })();
 
   /* 语言切换 */
-  const langBtn = document.getElementById('langBtn');
-  if(langBtn){
-    langBtn.addEventListener('click', function(){
-      window.I18N.apply(EN() ? 'zh' : 'en');
+  const langSel = document.getElementById('langSel');
+  if(langSel){
+    langSel.addEventListener('change', function(){
+      window.I18N.apply(this.value);
     });
   }
   window.I18N.on(function(){

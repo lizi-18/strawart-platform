@@ -74,3 +74,15 @@
 
 当前为**金黑主题**：`<html data-theme="gold">` + 全屏 `.bg-gold`（`assets/anim/gold-bg.gif`，黑→金双色调动图）。
 文字块的底衬在样式表末尾「金黑主题」段，改 `--ink` 或面板 rgba 即可整体调深浅。
+## 多语言
+
+支持 6 种语言：中文 / English / 日本語 / 한국어 / Español / Français（右上角下拉切换，选择记在 localStorage）。
+
+- `index.html` 内 `window.I18N`：中文→英文词典 + 渲染引擎（叶子节点、文字片段、属性、整段 HTML 四路处理）
+- `assets/i18n-extra.js`：
+  - `LANG_PACKS` 短文案词典
+  - `LANG_HTML` 首屏/故事等整段翻译
+  - `LANG_CHAT` 客服各语言话术
+  - `LANG_KEYWORDS` 多语言意图关键词
+- 客服会按**提问语言**回复：识别日/韩/中字符与西/法特征词，未识别时回退到界面语言。
+- 新增语言：在 `LANG_PACKS` / `LANG_HTML` / `LANG_CHAT` 里各加一份对象，再在 `#langSel` 加一个 option。

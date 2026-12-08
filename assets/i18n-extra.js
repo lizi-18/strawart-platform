@@ -1,0 +1,441 @@
+﻿/* ============================================================
+   语言包：日本語 / 한국어 / Español / Français
+   键 = 中文原文（与 EN 词典同键）；值 = 对应语言
+   ============================================================ */
+window.LANG_PACKS = {
+
+  /* ---------------- 日本語 ---------------- */
+  ja: {
+    '品牌背景':'私たちの物語', '工艺价值':'工芸の価値', '作品':'作品', '设计流程':'制作工程',
+    '在线定制':'オーダーメイド', '查物流':'配送追跡', '客服':'サポート', '开始定制':'制作を依頼する',
+    '结算货币':'表示通貨', '主导航':'メインナビ', '在线客服':'チャット', '输入消息':'メッセージを入力',
+    '发送':'送信', '订单号':'注文番号',
+    '中国非遗 · 麦秆画 · 跨境定制':'中国の無形文化遺産 · 麦わら画 · 海外向けオーダーメイド',
+    '在线定制报价':'見積もりを依頼', '看制作流程':'制作工程を見る',
+    '国家与地区直发':'発送可能な国・地域', '跨境定制订单':'受注実績（海外）',
+    '出样 / 打样周期':'サンプル納期', '复购与转介绍':'リピート・紹介率',
+    '非遗工坊直做':'直営工房で制作', '含全程物流追跡':'全行程を追跡', '含全程物流追踪':'全行程を追跡',
+    '一束麦秆，十二道工':'ひと束の麦わら、十二の工程',
+    '2 大':'2', '非遗工坊基地':'工房拠点', '12 位':'12 名', '传承人驻场':'伝承者が在籍',
+    '48h':'48時間', '报价响应':'見積回答', '5 年':'5年', '作品质保':'品質保証',
+    '为什么麦秆画值得被卖到海外':'麦わら画が海外で売れる理由',
+    '材料几乎免费，价值来自手艺与叙事。这是我们为客户算过的六笔账。':'材料費はほぼゼロ。価値は技術と物語にあります。お客様と検討する六つの数字です。',
+    '非遗手工 · 一物一版':'手仕事・一点物', '稀缺性':'希少性',
+    '低成本 · 高溢价':'低コスト・高付加価値', '利润模型':'収益モデル',
+    '轻小易运 · 破损率低':'軽量・薄型・低破損', '跨境友好':'海外発送に最適',
+    '环保叙事 · 可讲故事':'環境ストーリー', 'ESG 友好':'ESG対応',
+    '1 件起订 · 支持 OEM':'1点から・OEM対応', '低门槛':'低ハードル',
+    '全链路托管 · DDP 可选':'一括手配・DDP可', '省心交付':'安心納品',
+    '精选系列 / FEATURED':'特選シリーズ', '小批量现货，即刻可发':'小ロット在庫、すぐ発送',
+    '工坊常备三款版式，现货 7 天内出货；也可按你的尺寸、配色与包装重新制作。':'定番3型を在庫し7日以内に発送。サイズ・配色・包装はご指定どおりに制作します。',
+    '查看全部作品':'すべての作品を見る', '加入询价车':'見積リストに追加',
+    '花卉':'花卉', '飞禽':'鳥', '水族':'魚', '更多可定制题材':'その他の題材',
+    '作品图为工坊实拍。麦秆天然色差与拼贴纹理属正常现象，可先索取实物样再下单。':'写真は工房での実撮です。麦わらの自然な色差は正常です。量産前に実物サンプルをご依頼ください。',
+    '从一张参考图，到一件能上架的商品':'参考画像から、店頭に並ぶ作品まで',
+    '六个阶段、每一阶段都有交付物与验收标准。点击左侧阶段查看该环节做什么。':'6つの工程。各工程に成果物と検査基準があります。左の工程をクリックしてください。',
+    '工期':'納期', '选稿与打样':'構図決めと試作', '麦秆处理':'麦わらの処理', '描图与裁片':'図案と裁断',
+    '烫色与拼贴':'焼き色と貼り込み', '装裱与保护':'額装と保護', '质检与跨境发货':'検品と海外発送',
+    '三分钟，拿到一份可执行的报价':'3分で実行可能な見積もり',
+    '选择规格与数量，右侧实时生成 FOB 参考价与交期。正式报价以确认打样稿后为准。':'仕様と数量を選ぶと、右側にFOB参考価格と納期が表示されます。正式見積は試作確認後です。',
+    '选择主题与规格':'題材と仕様を選ぶ', '所有规格均支持横竖构图互换；更大尺寸可单独核价。':'縦横はどのサイズでも変更可。大型は個別見積です。',
+    '作品主题':'題材', '成品尺寸':'サイズ', '装裱方式':'額装', '定制数量':'数量',
+    '简装':'簡易包装', '实木框':'無垢材フレーム', '亚克力悬浮':'アクリルフロート',
+    '定制报价单':'お見積書', '实时估算':'リアルタイム概算', '小计':'小計',
+    '合计（到门）':'合計（お届け渡し）', '合计（离岸）':'合計（FOB）',
+    '提交询价 · 24h 内出正式报价':'問い合わせる（24時間以内に正式見積）',
+    '报价基于 FOB 上海/宁波港；DDP 与空运价按目的国另计。':'上海/寧波港FOB基準。DDP・航空便は仕向国別に見積します。',
+    '你的麦秆画，走到哪一步了':'いま、どこまで進んでいる？',
+    '输入订单号即可查看制作进度与国际段轨迹。制作中的订单会显示工坊实时工序状态。':'注文番号を入力すると制作状況と国際配送の状況が表示されます。',
+    '订单查询':'注文検索', '查询':'検索', '演示单号：':'デモ番号：',
+    '目的国 / 城市':'仕向国', '承运商':'配送業者', '运单号':'追跡番号', '预计到达':'到着予定',
+    '录入订单号后，这里会显示完整的制作与运输节点。':'注文番号を入力すると、制作と輸送の各工程が表示されます。',
+    '中英双语，真人跟单':'多言語対応・専任担当',
+    '每个订单配 1 名跟单顾问，微信 / WhatsApp / 邮件三通道，工作日 2 小时内响应。':'ご注文ごとに専任担当が付き、WeChat・WhatsApp・メールで平日2時間以内に返信します。',
+    '最小起订量（MOQ）是多少？可以只买一件吗？':'最小ロット（MOQ）は？1点から買えますか？',
+    '可以。1 件即可下单，适合终端零售与样品测试。样品单 1–3 件走国际小包或快递到付；批量定制建议 20 件以上，能显著摊薄头程与关税成本。':'はい、1点から承ります。サンプル1〜3点は国際小包かコレクト便。20点以上で輸送費と関税が大きく下がります。',
+    '从确认设计到收到货需要多久？':'デザイン確定から到着までどのくらい？',
+    '标准交期 7–15 天：打样 2 天、手工制作 3–6 天、装裱与质检 1 天、国际运输 3–7 天。旺季（10 月至次年 1 月）建议预留额外 5 天；加急单可申请工坊插单，最快 4 天出货。':'標準7〜15日：試作2日、制作3〜6日、額装・検品1日、国際輸送3〜7日。繁忙期（10月〜1月）は+5日。特急は最短4日出荷。',
+    '运费和关税怎么算？能做 DDP 吗？':'送料と関税は？DDPは可能？',
+    '空运按实际重量计费，单幅 1.2–3.5kg；海运拼箱适合 100 件以上。我们可提供 DDP 双清包税到门，也可按 FOB/CIF 由你的货代承接。艺术品类目在多数国家适用较低税率，原产地证与商业发票我们会随货提供。':'航空便は実重量制（1点1.2〜3.5kg）、LCL海上便は100点以上向け。DDP（通関・関税込み）もFOB/CIFも対応。原産地証明と商業インボイスを同梱します。',
+    '能否按我们的品牌做联名与定制包装？':'ブランド別注や独自パッケージは可能？',
+    '支持 OEM/ODM：来图打样、指定配色与尺寸、定制礼盒、品牌卡片、吊牌、独立条码与说明书。联名最小量 50 件，含 2 版构图方案与 1 次免费改稿。':'OEM/ODM対応：図案からの試作、配色・サイズ指定、化粧箱、ブランドカード、下げ札、バーコード。共同ブランドは50点から、構図2案と1回の無料修正を含みます。',
+    '麦秆画会褪色、生虫或受潮吗？':'色あせ・虫害・湿気は大丈夫？',
+    '麦秆经蒸煮防蛀、熨烫定型与水性保护涂层处理，正常室内避直射光可保存数十年。我们提供 5 年质保：非人为受潮、开胶、褪色可免费修复一次。运输采用防潮纸 + 蜂窝板 + 四角护角，破损率稳定在 0.6% 以下。':'蒸煮防虫・アイロン整形・水性コーティング済み。直射日光を避ければ数十年保ちます。5年保証（1回無償修理）。防湿紙＋ハニカムボード＋コーナーガードで破損率0.6%以下。',
+    '在线客服 · 中文 / English':'チャット（多言語）', '立即对话 →':'チャットを開始 →',
+    '商务邮箱':'メール', '写信 →':'メールする →', '预约视频验厂':'オンライン工房見学',
+    '看窑、看秆、看匠人现场':'材料・作業台・職人をライブで', '预约 →':'予約 →',
+    '此刻有 3 位跟单顾问在线':'いま3名の担当者がオンライン',
+    '在线 · 平均 42 秒回复':'オンライン・平均42秒で返信',
+    '选购':'購入', '服务':'サポート', '交付':'納品',
+    '全部作品':'すべての作品', '制作流程':'制作工程', '常见问题':'よくある質問',
+    '非遗麦秆画跨境定制平台。连接中国工坊与全球买家：一件起订、全程可追踪、双语跟单。':'中国の工房と世界のバイヤーをつなぐ、麦わら画の海外オーダーメイド。1点から、全行程追跡、多言語サポート。',
+    '隐私政策 · 服务条款 · 知识产权声明':'プライバシー・利用規約・知財表記'
+  },
+
+  /* ---------------- 한국어 ---------------- */
+  ko: {
+    '品牌背景':'브랜드 이야기', '工艺价值':'공예 가치', '作品':'작품', '设计流程':'제작 과정',
+    '在线定制':'맞춤 주문', '查物流':'배송 조회', '客服':'고객센터', '开始定制':'제작 의뢰',
+    '结算货币':'결제 통화', '主导航':'주요 메뉴', '在线客服':'실시간 상담', '输入消息':'메시지 입력',
+    '发送':'보내기', '订单号':'주문번호',
+    '中国非遗 · 麦秆画 · 跨境定制':'중국 무형문화유산 · 밀짚 그림 · 해외 맞춤 제작',
+    '在线定制报价':'견적 받기', '看制作流程':'제작 과정 보기',
+    '国家与地区直发':'배송 가능 국가', '跨境定制订单':'해외 주문 실적',
+    '出样 / 打样周期':'샘플 소요 기간', '复购与转介绍':'재구매·추천율',
+    '非遗工坊直做':'직영 공방 제작', '含全程物流追踪':'전 구간 추적', '含全程物流追跡':'전 구간 추적',
+    '一束麦秆，十二道工':'한 줌의 밀짚, 열두 공정',
+    '2 大':'2', '非遗工坊基地':'공방 거점', '12 位':'12명', '传承人驻场':'전승자 상주',
+    '48h':'48시간', '报价响应':'견적 회신', '5 年':'5년', '作品质保':'품질 보증',
+    '为什么麦秆画值得被卖到海外':'밀짚 그림이 해외에서 팔리는 이유',
+    '材料几乎免费，价值来自手艺与叙事。这是我们为客户算过的六笔账。':'재료비는 거의 없습니다. 가치는 기술과 이야기에서 나옵니다. 고객과 함께 보는 여섯 가지 숫자입니다.',
+    '非遗手工 · 一物一版':'수작업·단 하나', '稀缺性':'희소성',
+    '低成本 · 高溢价':'낮은 원가·높은 부가가치', '利润模型':'수익 모델',
+    '轻小易运 · 破损率低':'가볍고 얇아 파손 적음', '跨境友好':'해외 배송 최적',
+    '环保叙事 · 可讲故事':'친환경 스토리', 'ESG 友好':'ESG 대응',
+    '1 件起订 · 支持 OEM':'1개부터·OEM 가능', '低门槛':'낮은 진입장벽',
+    '全链路托管 · DDP 可选':'일괄 대행·DDP 선택', '省心交付':'안심 배송',
+    '精选系列 / FEATURED':'추천 시리즈', '小批量现货，即刻可发':'소량 재고, 즉시 발송',
+    '工坊常备三款版式，现货 7 天内出货；也可按你的尺寸、配色与包装重新制作。':'기본 3종을 재고로 보유해 7일 내 발송합니다. 크기·색상·포장은 원하는 대로 제작합니다.',
+    '查看全部作品':'전체 작품 보기', '加入询价车':'견적 목록에 추가',
+    '花卉':'꽃', '飞禽':'새', '水族':'물고기', '更多可定制题材':'다른 소재',
+    '作品图为工坊实拍。麦秆天然色差与拼贴纹理属正常现象，可先索取实物样再下单。':'사진은 공방 실사입니다. 밀짚의 자연스러운 색차는 정상입니다. 대량 주문 전 실물 샘플을 받아보세요.',
+    '从一张参考图，到一件能上架的商品':'참고 이미지에서 매장에 걸리는 작품까지',
+    '六个阶段、每一阶段都有交付物与验收标准。点击左侧阶段查看该环节做什么。':'여섯 단계, 각 단계마다 결과물과 검수 기준이 있습니다. 왼쪽 단계를 눌러 보세요.',
+    '工期':'소요 기간', '选稿与打样':'시안과 샘플', '麦秆处理':'밀짚 처리', '描图与裁片':'도안과 재단',
+    '烫色与拼贴':'색 태우기와 부착', '装裱与保护':'액자와 보호', '质检与跨境发货':'검수와 해외 발송',
+    '三分钟，拿到一份可执行的报价':'3분이면 실행 가능한 견적',
+    '选择规格与数量，右侧实时生成 FOB 参考价与交期。正式报价以确认打样稿后为准。':'사양과 수량을 고르면 FOB 참고가와 납기가 바로 표시됩니다. 정식 견적은 샘플 확인 후 확정됩니다.',
+    '选择主题与规格':'소재와 사양 선택', '所有规格均支持横竖构图互换；更大尺寸可单独核价。':'모든 사이즈에서 가로·세로 변경 가능. 대형은 별도 견적입니다.',
+    '作品主题':'소재', '成品尺寸':'사이즈', '装裱方式':'액자', '定制数量':'수량',
+    '简装':'간이 포장', '实木框':'원목 액자', '亚克力悬浮':'아크릴 플로팅',
+    '定制报价单':'견적서', '实时估算':'실시간 예상', '小计':'소계',
+    '合计（到门）':'합계(도어 배송)', '合计（离岸）':'합계(FOB)',
+    '提交询价 · 24h 内出正式报价':'문의하기 · 24시간 내 정식 견적',
+    '报价基于 FOB 上海/宁波港；DDP 与空运价按目的国另计。':'상하이/닝보항 FOB 기준. DDP와 항공 운임은 목적국별로 산정합니다.',
+    '你的麦秆画，走到哪一步了':'지금 어디까지 진행됐을까요?',
+    '输入订单号即可查看制作进度与国际段轨迹。制作中的订单会显示工坊实时工序状态。':'주문번호를 입력하면 제작 진행과 국제 배송 상황을 볼 수 있습니다.',
+    '订单查询':'주문 조회', '查询':'조회', '演示单号：':'데모 번호:',
+    '目的国 / 城市':'목적지', '承运商':'운송사', '运单号':'운송장', '预计到达':'도착 예정',
+    '录入订单号后，这里会显示完整的制作与运输节点。':'주문번호를 입력하면 제작과 운송 단계가 표시됩니다.',
+    '中英双语，真人跟单':'다국어 지원·전담 담당',
+    '每个订单配 1 名跟单顾问，微信 / WhatsApp / 邮件三通道，工作日 2 小时内响应。':'주문마다 전담 매니저가 배정되며 WeChat·WhatsApp·이메일로 평일 2시간 내 답변합니다.',
+    '最小起订量（MOQ）是多少？可以只买一件吗？':'최소 주문 수량(MOQ)은? 1개만 살 수 있나요?',
+    '可以。1 件即可下单，适合终端零售与样品测试。样品单 1–3 件走国际小包或快递到付；批量定制建议 20 件以上，能显著摊薄头程与关税成本。':'네, 1개부터 가능합니다. 샘플 1~3개는 소형 국제 택배나 착불로 보냅니다. 20개 이상이면 운임과 관세가 크게 낮아집니다.',
+    '从确认设计到收到货需要多久？':'디자인 확정부터 수령까지 얼마나 걸리나요?',
+    '标准交期 7–15 天：打样 2 天、手工制作 3–6 天、装裱与质检 1 天、国际运输 3–7 天。旺季（10 月至次年 1 月）建议预留额外 5 天；加急单可申请工坊插单，最快 4 天出货。':'기본 7~15일: 샘플 2일, 제작 3~6일, 액자·검수 1일, 국제 운송 3~7일. 성수기(10월~1월)는 5일 추가. 급행은 최단 4일 출고.',
+    '运费和关税怎么算？能做 DDP 吗？':'운임과 관세는? DDP 가능한가요?',
+    '空运按实际重量计费，单幅 1.2–3.5kg；海运拼箱适合 100 件以上。我们可提供 DDP 双清包税到门，也可按 FOB/CIF 由你的货代承接。艺术品类目在多数国家适用较低税率，原产地证与商业发票我们会随货提供。':'항공은 실중량 기준(1점 1.2~3.5kg), LCL 해상은 100개 이상에 적합합니다. DDP(통관·세금 포함) 또는 FOB/CIF 모두 가능하며 원산지증명과 상업송장을 동봉합니다.',
+    '能否按我们的品牌做联名与定制包装？':'브랜드 협업과 맞춤 포장이 가능한가요?',
+    '支持 OEM/ODM：来图打样、指定配色与尺寸、定制礼盒、品牌卡片、吊牌、独立条码与说明书。联名最小量 50 件，含 2 版构图方案与 1 次免费改稿。':'OEM/ODM 지원: 도안 샘플, 색상·사이즈 지정, 선물박스, 브랜드 카드, 행택, 바코드. 협업은 50개부터, 시안 2종과 무료 수정 1회 포함.',
+    '麦秆画会褪色、生虫或受潮吗？':'색이 바래거나 벌레·습기에 약하지 않나요?',
+    '麦秆经蒸煮防蛀、熨烫定型与水性保护涂层处理，正常室内避直射光可保存数十年。我们提供 5 年质保：非人为受潮、开胶、褪色可免费修复一次。运输采用防潮纸 + 蜂窝板 + 四角护角，破损率稳定在 0.6% 以下。':'증기 처리·다림질·수성 코팅으로 가공해 직사광선만 피하면 수십 년 유지됩니다. 5년 보증(1회 무상 수리). 방습지+허니컴 보드+모서리 보호로 파손률 0.6% 이하.',
+    '在线客服 · 中文 / English':'실시간 상담(다국어)', '立即对话 →':'상담 시작 →',
+    '商务邮箱':'이메일', '写信 →':'메일 보내기 →', '预约视频验厂':'온라인 공방 투어',
+    '看窑、看秆、看匠人现场':'재료·작업대·장인을 실시간으로', '预约 →':'예약 →',
+    '此刻有 3 位跟单顾问在线':'지금 3명의 매니저가 온라인',
+    '在线 · 平均 42 秒回复':'온라인·평균 42초 응답',
+    '选购':'구매', '服务':'서비스', '交付':'배송',
+    '全部作品':'전체 작품', '制作流程':'제작 과정', '常见问题':'자주 묻는 질문',
+    '非遗麦秆画跨境定制平台。连接中国工坊与全球买家：一件起订、全程可追踪、双语跟单。':'중국 공방과 세계 바이어를 잇는 밀짚 그림 맞춤 제작. 1개부터, 전 구간 추적, 다국어 지원.',
+    '隐私政策 · 服务条款 · 知识产权声明':'개인정보·이용약관·지식재산권 고지'
+  },
+
+  /* ---------------- Español ---------------- */
+  es: {
+    '品牌背景':'Nuestra historia', '工艺价值':'Valor artesanal', '作品':'Obras', '设计流程':'Proceso',
+    '在线定制':'A medida', '查物流':'Seguimiento', '客服':'Atención', '开始定制':'Empezar proyecto',
+    '结算货币':'Moneda', '主导航':'Navegación', '在线客服':'Chat en vivo', '输入消息':'Escribe un mensaje',
+    '发送':'Enviar', '订单号':'Nº de pedido',
+    '中国非遗 · 麦秆画 · 跨境定制':'Patrimonio chino · arte en paja · a medida',
+    '在线定制报价':'Pedir presupuesto', '看制作流程':'Ver el proceso',
+    '国家与地区直发':'Países con envío', '跨境定制订单':'Pedidos internacionales',
+    '出样 / 打样周期':'Plazo de muestra', '复购与转介绍':'Recompra y referidos',
+    '非遗工坊直做':'Hecho en nuestro taller', '含全程物流追踪':'Seguimiento completo', '含全程物流追跡':'Seguimiento completo',
+    '一束麦秆，十二道工':'Un manojo de paja, doce pasos',
+    '2 大':'2', '非遗工坊基地':'talleres', '12 位':'12', '传承人驻场':'artesanos',
+    '48h':'48 h', '报价响应':'respuesta', '5 年':'5 años', '作品质保':'garantía',
+    '为什么麦秆画值得被卖到海外':'Por qué el arte en paja se vende fuera',
+    '材料几乎免费，价值来自手艺与叙事。这是我们为客户算过的六笔账。':'La materia prima casi no cuesta; el valor está en la técnica y la historia. Seis cifras que repasamos con cada cliente.',
+    '非遗手工 · 一物一版':'Hecho a mano · pieza única', '稀缺性':'Escasez',
+    '低成本 · 高溢价':'Coste bajo · margen alto', '利润模型':'Modelo de margen',
+    '轻小易运 · 破损率低':'Ligero y plano · poca rotura', '跨境友好':'Apto para exportar',
+    '环保叙事 · 可讲故事':'Relato sostenible', 'ESG 友好':'Apto ESG',
+    '1 件起订 · 支持 OEM':'Desde 1 unidad · OEM', '低门槛':'Barrera baja',
+    '全链路托管 · DDP 可选':'Servicio integral · DDP opcional', '省心交付':'Entrega sin fricción',
+    '精选系列 / FEATURED':'Selección', '小批量现货，即刻可发':'Series cortas en stock, envío inmediato',
+    '工坊常备三款版式，现货 7 天内出货；也可按你的尺寸、配色与包装重新制作。':'Tres diseños siempre en stock y enviados en 7 días; también a tu medida, color y embalaje.',
+    '查看全部作品':'Ver todas las obras', '加入询价车':'Añadir a la solicitud',
+    '花卉':'Floral', '飞禽':'Aves', '水族':'Acuático', '更多可定制题材':'Más temas',
+    '作品图为工坊实拍。麦秆天然色差与拼贴纹理属正常现象，可先索取实物样再下单。':'Fotos tomadas en el taller. La variación natural de la paja es normal; pide una muestra física antes de comprar.',
+    '从一张参考图，到一件能上架的商品':'De una imagen de referencia a una pieza lista para vender',
+    '六个阶段、每一阶段都有交付物与验收标准。点击左侧阶段查看该环节做什么。':'Seis etapas, cada una con entregable y control de calidad. Pulsa una etapa para ver qué ocurre.',
+    '工期':'Plazo', '选稿与打样':'Dirección de arte y muestra', '麦秆处理':'Preparación de la paja',
+    '描图与裁片':'Dibujo y corte', '烫色与拼贴':'Tostado e incrustación', '装裱与保护':'Enmarcado y protección',
+    '质检与跨境发货':'Control y envío', '三分钟，拿到一份可执行的报价':'Un presupuesto real en tres minutos',
+    '选择规格与数量，右侧实时生成 FOB 参考价与交期。正式报价以确认打样稿后为准。':'Elige formato y cantidad para ver precio FOB y plazo. La oferta final se confirma con la muestra.',
+    '选择主题与规格':'Elige tema y formato', '所有规格均支持横竖构图互换；更大尺寸可单独核价。':'Horizontal o vertical en cualquier tamaño; formatos mayores se cotizan aparte.',
+    '作品主题':'Tema', '成品尺寸':'Tamaño', '装裱方式':'Marco', '定制数量':'Cantidad',
+    '简装':'Embalaje simple', '实木框':'Marco de madera', '亚克力悬浮':'Flotante de acrílico',
+    '定制报价单':'Presupuesto', '实时估算':'Estimación en vivo', '小计':'Subtotal',
+    '合计（到门）':'Total (entregado)', '合计（离岸）':'Total (FOB)',
+    '提交询价 · 24h 内出正式报价':'Enviar consulta · oferta en 24 h',
+    '报价基于 FOB 上海/宁波港；DDP 与空运价按目的国另计。':'Base FOB Shanghái/Ningbo; DDP y aéreo según destino.',
+    '你的麦秆画，走到哪一步了':'¿Dónde está tu pieza ahora?',
+    '输入订单号即可查看制作进度与国际段轨迹。制作中的订单会显示工坊实时工序状态。':'Introduce el número de pedido para ver el avance del taller y el envío internacional.',
+    '订单查询':'Seguir pedido', '查询':'Buscar', '演示单号：':'Pedidos demo:',
+    '目的国 / 城市':'Destino', '承运商':'Transportista', '运单号':'Nº de envío', '预计到达':'Llegada',
+    '录入订单号后，这里会显示完整的制作与运输节点。':'Introduce un número de pedido para ver las etapas de producción y envío.',
+    '中英双语，真人跟单':'Multilingüe, gestión humana',
+    '每个订单配 1 名跟单顾问，微信 / WhatsApp / 邮件三通道，工作日 2 小时内响应。':'Cada pedido tiene un gestor en WeChat, WhatsApp o email, con respuesta en 2 horas laborables.',
+    '最小起订量（MOQ）是多少？可以只买一件吗？':'¿Cuál es el mínimo? ¿Puedo comprar una sola pieza?',
+    '可以。1 件即可下单，适合终端零售与样品测试。样品单 1–3 件走国际小包或快递到付；批量定制建议 20 件以上，能显著摊薄头程与关税成本。':'Sí, desde una pieza. Muestras de 1 a 3 por paquete o mensajería a portes debidos. Desde 20 piezas el flete y los aranceles bajan mucho.',
+    '从确认设计到收到货需要多久？':'¿Cuánto tarda desde el diseño hasta la entrega?',
+    '标准交期 7–15 天：打样 2 天、手工制作 3–6 天、装裱与质检 1 天、国际运输 3–7 天。旺季（10 月至次年 1 月）建议预留额外 5 天；加急单可申请工坊插单，最快 4 天出货。':'7–15 días: muestra 2, producción 3–6, marco y control 1, transporte 3–7. En temporada alta añade 5 días; urgente en 4 días.',
+    '运费和关税怎么算？能做 DDP 吗？':'¿Cómo se calculan flete y aranceles? ¿Hacen DDP?',
+    '空运按实际重量计费，单幅 1.2–3.5kg；海运拼箱适合 100 件以上。我们可提供 DDP 双清包税到门，也可按 FOB/CIF 由你的货代承接。艺术品类目在多数国家适用较低税率，原产地证与商业发票我们会随货提供。':'Aéreo por peso real (1,2–3,5 kg por pieza); LCL desde 100 piezas. DDP puerta a puerta o FOB/CIF para tu transitario. Certificado de origen y factura incluidos.',
+    '能否按我们的品牌做联名与定制包装？':'¿Hacen marca blanca y embalaje personalizado?',
+    '支持 OEM/ODM：来图打样、指定配色与尺寸、定制礼盒、品牌卡片、吊牌、独立条码与说明书。联名最小量 50 件，含 2 版构图方案与 1 次免费改稿。':'Sí: OEM/ODM con muestra desde tu arte, colores y tamaños, cajas, tarjetas, etiquetas y códigos. Marca propia desde 50 piezas, con dos propuestas y una revisión gratis.',
+    '麦秆画会褪色、生虫或受潮吗？':'¿Se decolora, se apolilla o se humedece?',
+    '麦秆经蒸煮防蛀、熨烫定型与水性保护涂层处理，正常室内避直射光可保存数十年。我们提供 5 年质保：非人为受潮、开胶、褪色可免费修复一次。运输采用防潮纸 + 蜂窝板 + 四角护角，破损率稳定在 0.6% 以下。':'Tratada al vapor, planchada y sellada: dura décadas lejos del sol directo. Garantía de 5 años con una reparación gratuita. Rotura por debajo del 0,6 %.',
+    '在线客服 · 中文 / English':'Chat (varios idiomas)', '立即对话 →':'Iniciar chat →',
+    '商务邮箱':'Email', '写信 →':'Escribir →', '预约视频验厂':'Visita virtual al taller',
+    '看窑、看秆、看匠人现场':'Mira la paja, el banco y los artesanos', '预约 →':'Reservar →',
+    '此刻有 3 位跟单顾问在线':'3 gestores en línea ahora',
+    '在线 · 平均 42 秒回复':'En línea · respuesta en 42 s',
+    '选购':'Comprar', '服务':'Servicio', '交付':'Entrega',
+    '全部作品':'Todas las obras', '制作流程':'Cómo se hace', '常见问题':'Preguntas frecuentes',
+    '非遗麦秆画跨境定制平台。连接中国工坊与全球买家：一件起订、全程可追踪、双语跟单。':'Plataforma de arte en paja a medida que conecta talleres chinos con compradores de todo el mundo.',
+    '隐私政策 · 服务条款 · 知识产权声明':'Privacidad · Términos · Propiedad intelectual'
+  },
+
+  /* ---------------- Français ---------------- */
+  fr: {
+    '品牌背景':'Notre histoire', '工艺价值':'Valeur artisanale', '作品':'Œuvres', '设计流程':'Procédé',
+    '在线定制':'Sur mesure', '查物流':'Suivi', '客服':'Assistance', '开始定制':'Lancer un projet',
+    '结算货币':'Devise', '主导航':'Navigation', '在线客服':'Chat en direct', '输入消息':'Écrivez un message',
+    '发送':'Envoyer', '订单号':'N° de commande',
+    '中国非遗 · 麦秆画 · 跨境定制':'Patrimoine chinois · art de la paille · sur mesure',
+    '在线定制报价':'Demander un devis', '看制作流程':'Voir le procédé',
+    '国家与地区直发':'Pays livrés', '跨境定制订单':'Commandes internationales',
+    '出样 / 打样周期':'Délai d’échantillon', '复购与转介绍':'Réachat et recommandation',
+    '非遗工坊直做':'Fabriqué à l’atelier', '含全程物流追踪':'Suivi complet', '含全程物流追跡':'Suivi complet',
+    '一束麦秆，十二道工':'Une botte de paille, douze étapes',
+    '2 大':'2', '非遗工坊基地':'ateliers', '12 位':'12', '传承人驻场':'artisans',
+    '48h':'48 h', '报价响应':'réponse', '5 年':'5 ans', '作品质保':'garantie',
+    '为什么麦秆画值得被卖到海外':'Pourquoi l’art de la paille se vend à l’export',
+    '材料几乎免费，价值来自手艺与叙事。这是我们为客户算过的六笔账。':'La matière ne coûte presque rien ; la valeur tient au geste et au récit. Six chiffres que nous détaillons avec chaque client.',
+    '非遗手工 · 一物一版':'Fait main · pièce unique', '稀缺性':'Rareté',
+    '低成本 · 高溢价':'Coût faible · marge élevée', '利润模型':'Modèle de marge',
+    '轻小易运 · 破损率低':'Léger et plat · peu de casse', '跨境友好':'Prêt à l’export',
+    '环保叙事 · 可讲故事':'Récit écologique', 'ESG 友好':'Compatible ESG',
+    '1 件起订 · 支持 OEM':'Dès 1 pièce · OEM', '低门槛':'Seuil d’entrée bas',
+    '全链路托管 · DDP 可选':'Prise en charge totale · DDP', '省心交付':'Livraison sereine',
+    '精选系列 / FEATURED':'Sélection', '小批量现货，即刻可发':'Petites séries en stock, expédition immédiate',
+    '工坊常备三款版式，现货 7 天内出货；也可按你的尺寸、配色与包装重新制作。':'Trois modèles toujours en stock, expédiés sous 7 jours ; aussi réalisés à vos dimensions, couleurs et emballage.',
+    '查看全部作品':'Voir toutes les œuvres', '加入询价车':'Ajouter à la demande',
+    '花卉':'Floral', '飞禽':'Oiseaux', '水族':'Aquatique', '更多可定制题材':'Autres thèmes',
+    '作品图为工坊实拍。麦秆天然色差与拼贴纹理属正常现象，可先索取实物样再下单。':'Photos prises à l’atelier. Les variations naturelles de la paille sont normales ; demandez un échantillon avant commande.',
+    '从一张参考图，到一件能上架的商品':'D’une image de référence à une pièce prête à vendre',
+    '六个阶段、每一阶段都有交付物与验收标准。点击左侧阶段查看该环节做什么。':'Six étapes, chacune avec un livrable et un contrôle. Cliquez une étape pour voir le détail.',
+    '工期':'Délai', '选稿与打样':'Direction artistique', '麦秆处理':'Préparation de la paille',
+    '描图与裁片':'Tracé et découpe', '烫色与拼贴':'Brunissage et incrustation', '装裱与保护':'Encadrement',
+    '质检与跨境发货':'Contrôle et expédition', '三分钟，拿到一份可执行的报价':'Un devis réalisable en trois minutes',
+    '选择规格与数量，右侧实时生成 FOB 参考价与交期。正式报价以确认打样稿后为准。':'Choisissez format et quantité pour un prix FOB et un délai en direct. Le devis final suit la validation de l’échantillon.',
+    '选择主题与规格':'Choisir thème et format', '所有规格均支持横竖构图互换；更大尺寸可单独核价。':'Portrait ou paysage à toutes les tailles ; grands formats sur devis.',
+    '作品主题':'Thème', '成品尺寸':'Format', '装裱方式':'Encadrement', '定制数量':'Quantité',
+    '简装':'Emballage simple', '实木框':'Cadre en bois massif', '亚克力悬浮':'Plexiglas flottant',
+    '定制报价单':'Devis', '实时估算':'Estimation en direct', '小计':'Sous-total',
+    '合计（到门）':'Total (livré)', '合计（离岸）':'Total (FOB)',
+    '提交询价 · 24h 内出正式报价':'Envoyer la demande · devis sous 24 h',
+    '报价基于 FOB 上海/宁波港；DDP 与空运价按目的国另计。':'Base FOB Shanghai/Ningbo ; DDP et fret aérien selon la destination.',
+    '你的麦秆画，走到哪一步了':'Où en est votre pièce ?',
+    '输入订单号即可查看制作进度与国际段轨迹。制作中的订单会显示工坊实时工序状态。':'Saisissez votre numéro de commande pour suivre l’atelier et le transport international.',
+    '订单查询':'Suivre une commande', '查询':'Rechercher', '演示单号：':'Commandes démo :',
+    '目的国 / 城市':'Destination', '承运商':'Transporteur', '运单号':'N° de suivi', '预计到达':'Arrivée',
+    '录入订单号后，这里会显示完整的制作与运输节点。':'Saisissez un numéro pour voir les étapes de production et d’expédition.',
+    '中英双语，真人跟单':'Multilingue, suivi humain',
+    '每个订单配 1 名跟单顾问，微信 / WhatsApp / 邮件三通道，工作日 2 小时内响应。':'Un gestionnaire par commande sur WeChat, WhatsApp ou e-mail, réponse sous 2 heures ouvrées.',
+    '最小起订量（MOQ）是多少？可以只买一件吗？':'Quel est le minimum ? Peut-on acheter une seule pièce ?',
+    '可以。1 件即可下单，适合终端零售与样品测试。样品单 1–3 件走国际小包或快递到付；批量定制建议 20 件以上，能显著摊薄头程与关税成本。':'Oui, dès 1 pièce. Les échantillons (1 à 3) partent en petit paquet ou express port dû. Dès 20 pièces, fret et douane baissent nettement.',
+    '从确认设计到收到货需要多久？':'Quel délai entre la validation et la réception ?',
+    '标准交期 7–15 天：打样 2 天、手工制作 3–6 天、装裱与质检 1 天、国际运输 3–7 天。旺季（10 月至次年 1 月）建议预留额外 5 天；加急单可申请工坊插单，最快 4 天出货。':'7–15 jours : échantillon 2, production 3–6, cadre et contrôle 1, transport 3–7. En haute saison, prévoyez 5 jours de plus ; urgence en 4 jours.',
+    '运费和关税怎么算？能做 DDP 吗？':'Comment sont calculés fret et douanes ? Faites-vous du DDP ?',
+    '空运按实际重量计费，单幅 1.2–3.5kg；海运拼箱适合 100 件以上。我们可提供 DDP 双清包税到门，也可按 FOB/CIF 由你的货代承接。艺术品类目在多数国家适用较低税率，原产地证与商业发票我们会随货提供。':'Aérien au poids réel (1,2–3,5 kg la pièce) ; LCL dès 100 pièces. DDP porte-à-porte ou FOB/CIF pour votre transitaire. Certificat d’origine et facture inclus.',
+    '能否按我们的品牌做联名与定制包装？':'Faites-vous de la marque blanche et du packaging sur mesure ?',
+    '支持 OEM/ODM：来图打样、指定配色与尺寸、定制礼盒、品牌卡片、吊牌、独立条码与说明书。联名最小量 50 件，含 2 版构图方案与 1 次免费改稿。':'Oui : OEM/ODM avec échantillon d’après votre visuel, couleurs et formats, coffrets, cartes, étiquettes et codes-barres. Marque blanche dès 50 pièces, deux propositions et une retouche offerte.',
+    '麦秆画会褪色、生虫或受潮吗？':'La paille se décolore-t-elle ou craint-elle l’humidité ?',
+    '麦秆经蒸煮防蛀、熨烫定型与水性保护涂层处理，正常室内避直射光可保存数十年。我们提供 5 年质保：非人为受潮、开胶、褪色可免费修复一次。运输采用防潮纸 + 蜂窝板 + 四角护角，破损率稳定在 0.6% 以下。':'Paille traitée à la vapeur, pressée et vernie à l’eau : des décennies à l’abri du soleil direct. Garantie 5 ans, une réparation offerte. Casse sous 0,6 %.',
+    '在线客服 · 中文 / English':'Chat (plusieurs langues)', '立即对话 →':'Démarrer le chat →',
+    '商务邮箱':'E-mail', '写信 →':'Écrire →', '预约视频验厂':'Visite virtuelle de l’atelier',
+    '看窑、看秆、看匠人现场':'La paille, l’établi, les artisans', '预约 →':'Réserver →',
+    '此刻有 3 位跟单顾问在线':'3 gestionnaires en ligne',
+    '在线 · 平均 42 秒回复':'En ligne · réponse en 42 s',
+    '选购':'Boutique', '服务':'Service', '交付':'Livraison',
+    '全部作品':'Toutes les œuvres', '制作流程':'Fabrication', '常见问题':'Questions fréquentes',
+    '非遗麦秆画跨境定制平台。连接中国工坊与全球买家：一件起订、全程可追踪、双语跟单。':'Plateforme d’art de la paille sur mesure, reliant les ateliers chinois aux acheteurs du monde entier.',
+    '隐私政策 · 服务条款 · 知识产权声明':'Confidentialité · Conditions · Propriété intellectuelle'
+  }
+};
+
+/* ============================================================
+   客服：多语言意图关键词 + 各语言回复
+   ============================================================ */
+window.LANG_CHAT = {
+  ja: {
+    greeting: 'こんにちは、工房の担当・阿禾です 🌾 価格・納期・MOQ・通関・試作など、何でも聞いてください。注文の状況も確認できます。',
+    quick: ['MOQは？', '納期は？', '追跡できる？', '化粧箱の価格は？'],
+    fallback: '承知しました。用途・数量・仕向国をお知らせいただければ、そのままご提案します。平日2時間以内に担当者からもご連絡します。',
+    price: '参考価格：30×40cm $89、40×60cm $159、60×90cm $289、90×120cm $520（簡易包装込）。無垢材枠 +$35、アクリルフロート +$55。10点以上8%オフ、50点以上15%オフ。上の「オーダーメイド」で即時計算できます。',
+    time: '標準7〜15日でお届け：試作2日＋制作3〜6日＋額装・検品1日＋国際輸送3〜7日。繁忙期は+5日、特急は最短4日出荷。',
+    moq: '1点から承ります。サンプル1〜3点は国際小包かコレクト便。20点以上で輸送費と関税が大きく下がります。',
+    ship: '国際便はDHL/UPS、発送後24時間以内に追跡番号をお送りします。本ページの「配送追跡」に注文番号を入れると全工程が見られます（デモ：MG240612 / MG240588 / MG240731）。',
+    custom: '図案からのオーダーメイドとブランド別注に対応。参考画像かVIをいただければ構図2案＋色見本をご提案します。共同ブランドは50点から。',
+    sample: '試作は1型$45（20×30cm実物サンプル1点）、量産時に全額充当。デジタル校正は無料、実物は5〜7日、DHLコレクトです。'
+  },
+  ko: {
+    greeting: '안녕하세요, 공방 담당 아헤입니다 🌾 가격·납기·MOQ·통관·샘플 등 무엇이든 물어보세요. 주문 진행 상황도 확인해 드립니다.',
+    quick: ['MOQ는?', '납기는?', '배송 조회?', '선물박스 가격?'],
+    fallback: '알겠습니다. 용도·수량·목적국을 알려주시면 바로 제안드리겠습니다. 영업일 기준 2시간 내 담당자가 연락드립니다.',
+    price: '참고가: 30×40cm $89, 40×60cm $159, 60×90cm $289, 90×120cm $520(간이 포장 포함). 원목 액자 +$35, 아크릴 플로팅 +$55. 10개 이상 8% 할인, 50개 이상 15% 할인. 위 맞춤 주문에서 바로 계산됩니다.',
+    time: '기본 7~15일: 샘플 2일 + 제작 3~6일 + 액자·검수 1일 + 국제 운송 3~7일. 성수기에는 5일 추가, 급행은 최단 4일 출고.',
+    moq: '1개부터 가능합니다. 샘플 1~3개는 소형 국제 택배나 착불로 보냅니다. 20개 이상이면 운임과 관세가 크게 낮아집니다.',
+    ship: '국제 배송은 DHL/UPS이며 발송 후 24시간 내 운송장 번호를 보내드립니다. 이 페이지의 배송 조회에 주문번호를 입력하면 전 과정을 볼 수 있습니다(데모: MG240612 / MG240588 / MG240731).',
+    custom: '도안 맞춤 제작과 브랜드 협업이 가능합니다. 참고 이미지나 VI를 주시면 시안 2종과 색견본을 제안합니다. 협업은 50개부터.',
+    sample: '샘플은 1종 $45(20×30cm 실물 1점)이며 양산 시 전액 차감됩니다. 디지털 시안은 무료, 실물은 5~7일, DHL 착불입니다.'
+  },
+  es: {
+    greeting: 'Hola, soy Ahe, gestora del taller 🌾 Pregúntame por precio, plazos, mínimo, aduanas o muestras. También puedo ver el estado de tu pedido.',
+    quick: ['¿Mínimo?', '¿Plazos?', '¿Seguimiento?', '¿Caja regalo?'],
+    fallback: 'Entendido. Dime uso, cantidad y país de destino y te preparo una propuesta. Un gestor te responde en 2 horas laborables.',
+    price: 'Precios: 30×40 cm $89, 40×60 cm $159, 60×90 cm $289, 90×120 cm $520 (embalaje simple). Marco de madera +$35, flotante +$55. Desde 10 uds. 8 % y desde 50 uds. 15 %. Se calcula en «A medida».',
+    time: '7–15 días: muestra 2, producción 3–6, marco y control 1, transporte 3–7. En temporada alta añade 5 días; urgente en 4 días.',
+    moq: 'Desde 1 pieza. Muestras de 1 a 3 por paquete o mensajería a portes debidos. Desde 20 piezas el flete y los aranceles bajan mucho.',
+    ship: 'DHL/UPS con número de seguimiento en 24 h. Introduce el número de pedido en «Seguimiento» para ver todas las etapas (demo: MG240612 / MG240588 / MG240731).',
+    custom: 'Hacemos piezas desde tu imagen y marca blanca: envíanos una referencia o tu manual y te damos dos propuestas más carta de colores. Marca propia desde 50 piezas.',
+    sample: 'Muestra a $45 por diseño (una pieza de 20×30 cm), descontable en el pedido. Pruebas digitales gratis; muestra física en 5–7 días, portes debidos.'
+  },
+  fr: {
+    greeting: 'Bonjour, je suis Ahe, gestionnaire de l’atelier 🌾 Prix, délais, minimum, douane ou échantillons : demandez. Je peux aussi suivre votre commande.',
+    quick: ['Minimum ?', 'Délais ?', 'Suivi ?', 'Coffret cadeau ?'],
+    fallback: 'Entendu. Indiquez l’usage, la quantité et le pays de destination et je prépare une proposition. Un gestionnaire répond sous 2 heures ouvrées.',
+    price: 'Tarifs : 30×40 cm 89 $, 40×60 cm 159 $, 60×90 cm 289 $, 90×120 cm 520 $ (emballage simple). Cadre bois +35 $, plexiglas +55 $. −8 % dès 10 pièces, −15 % dès 50. Calcul direct dans « Sur mesure ».',
+    time: '7–15 jours : échantillon 2, production 3–6, cadre et contrôle 1, transport 3–7. En haute saison, ajoutez 5 jours ; urgence en 4 jours.',
+    moq: 'Dès 1 pièce. Les échantillons (1 à 3) partent en petit paquet ou express port dû. Dès 20 pièces, fret et douane baissent nettement.',
+    ship: 'DHL/UPS avec numéro de suivi sous 24 h. Saisissez votre commande dans « Suivi » pour voir toutes les étapes (démo : MG240612 / MG240588 / MG240731).',
+    custom: 'Sur mesure à partir de votre visuel et marque blanche : envoyez une référence ou votre charte, nous proposons deux compositions et une palette. Marque blanche dès 50 pièces.',
+    sample: 'Échantillon à 45 $ par modèle (une pièce 20×30 cm), déduit de la commande. Bons numériques gratuits ; échantillon physique en 5–7 jours, port dû.'
+  }
+};
+
+/* 关键词：任何语言输入都能命中（与界面语言无关） */
+window.LANG_KEYWORDS = {
+  price:  ['价格','价钱','多少钱','报价','费用','折扣','price','cost','quote','discount','precio','precio?','cuánto','tarif','prix','coût','combien','価格','値段','いくら','見積','가격','얼마','견적','цена','стоимость','сколько'],
+  time:   ['交期','多久','几天','时间','加急','lead','days','delivery time','plazo','cuánto tarda','entrega','délai','combien de temps','納期','何日','いつ','납기','며칠','срок','доставка'],
+  moq:    ['起订','最小','一件','少量','moq','minimum','mínimo','mín','quantité','minimum order','moqは','最小ロット','최소','최소주문','минимум','минимальный'],
+  ship:   ['物流','快递','运单','发货','track','shipping','courier','envío','seguimiento','transporteur','expédition','suivi','配送','追跡','発送','배송','추적','доставка','отслеживание'],
+  custom: ['定制','来图','联名','logo','oem','odm','改稿','custom','bespoke','personaliz','sur mesure','personnalis','オーダー','別注','図案','맞춤','주문 제작','на заказ','логотип'],
+  sample: ['样品','打样','样稿','sample','proof','muestra','échantillon','サンプル','試作','샘플','образец','образцы']
+};
+/* 首屏与故事标题的整段翻译（保留 <b>/<br>/<em>） */
+window.LANG_HTML = {
+  ja: {
+    'hero.title': '一本の<em>麦わら</em>から<br>世界が求める芸術へ',
+    'hero.sub': '華北の麦畑からニューヨークのリビングまで。<b>構図決め → 手仕事 → 額装・検品 → 海外発送</b>まで一貫対応し、<b>1点から、試作7日、28か国へ</b>お届けします。OEM/ODMも承ります。',
+    'story.title': '麦畑を出て、<br>世界のリビングへ',
+    'works.more': 'すべての作品を見る<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    'track.empty': '注文番号を入力すると、制作と輸送の各工程が表示されます。<br>まだ注文がない場合は、右のチャットでご相談ください。'
+  },
+  ko: {
+    'hero.title': '한 줌의 <em>밀짚</em>에서<br>세계가 모으는 예술로',
+    'hero.sub': '화북의 밀밭에서 뉴욕의 거실까지. <b>시안 → 수작업 → 액자·검수 → 해외 발송</b>을 한곳에서 처리하며, <b>1개부터, 샘플 7일, 28개국 배송</b>이 가능합니다. OEM/ODM도 지원합니다.',
+    'story.title': '밀밭을 떠나,<br>세계의 거실로',
+    'works.more': '전체 작품 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    'track.empty': '주문번호를 입력하면 제작과 운송 단계가 표시됩니다.<br>주문이 없으시면 오른쪽 상담으로 문의해 주세요.'
+  },
+  es: {
+    'hero.title': 'De una <em>brizna de paja</em><br>al arte que el mundo colecciona',
+    'hero.sub': 'Del trigal del norte de China al salón de Nueva York. Cubrimos <b>dirección de arte → trabajo manual → marco y control → envío mundial</b>, con <b>desde 1 pieza, muestras en 7 días y entrega en 28 países</b>, además de OEM/ODM.',
+    'story.title': 'Del trigal<br>a los salones del mundo',
+    'works.more': 'Ver todas las obras<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    'track.empty': 'Introduce un número de pedido para ver las etapas de producción y envío.<br>¿Aún no hay pedido? Escríbenos en el chat.'
+  },
+  fr: {
+    'hero.title': 'D’un simple <em>brin de paille</em><br>à l’art que le monde collectionne',
+    'hero.sub': 'Des champs du nord de la Chine aux salons new-yorkais. Nous couvrons toute la chaîne — <b>direction artistique → travail manuel → encadrement et contrôle → expédition mondiale</b> — avec <b>dès 1 pièce, échantillons en 7 jours et livraison dans 28 pays</b>, OEM/ODM inclus.',
+    'story.title': 'Sortir du champ,<br>entrer dans les salons du monde',
+    'works.more': 'Voir toutes les œuvres<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    'track.empty': 'Saisissez un numéro de commande pour voir les étapes de production et d’expédition.<br>Pas encore de commande ? Écrivez-nous dans le chat.'
+  }
+};
+/* 补充：故事正文与价值卡段落（整段） */
+(function(){
+  var MORE = {
+    ja: {
+      html: {
+        'story.p1': '麦わら画は隋・唐の時代に生まれ、小麦の茎だけを素材にします。割いた茎は天然の蝋のような光沢を持ち、<b>軟化・蒸煮・プレス・色分け</b>を経て、職人が一枚ずつ貼り重ねて絵にします。農作物の残渣が、<b>数十年残る収蔵品</b>になるのです。',
+        'story.p2': '工房は河南・濮陽と広東・潮州にあり、40名余りの職人と制作しています。うち12名は省・市級の無形文化遺産伝承者です。この十年で、私たちはこの技を<b>土産物</b>から<b>オーダーメイドの芸術品</b>へと作り変えてきました。色見本の統一、額装の標準化、再現できる工程管理により、海外のお客様が安心して発注し、継続して発注できるようにしています。',
+        'story.quote': '「海外のお客様が買うのは一枚の絵ではなく、語れる物語です。だから私たちは、麦わらの産地・職人の名前・制作日を証明書に記しています。」<small>— 主宰・王硯秋</small>'
+      },
+      text: {
+        '每幅作品由匠人手工剖秆拼贴，麦秆天然色差让两幅画永不重复，天然具备“限量”属性。': 'すべて職人の手作業。麦わらの自然な色差により同じ作品は二つとなく、希少性が自然に生まれます。',
+        '主材为农业秸秆，成本集中在人工。终端零售价 $89–$2,900，毛利率通常可达 55%–70%。': '素材は農業残渣で、原価はほぼ人件費。小売価格は $89〜$2,900、粗利率は通常55〜70%です。',
+        '单幅 1.2kg 起，可平装纸箱+蜂窝板，空运成本可控；标准化包装让破损率稳定在 0.6% 以下。': '1点1.2kgから。段ボール＋ハニカムボードで平らに梱包でき、航空便でもコストを抑えられます。破損率は0.6%以下。',
+        '秸秆再利用 + 天然可降解材料，契合 ESG、绿色消费与非塑料礼赠趋势，营销素材自带话题。': '残渣の再利用と生分解素材は、ESG・グリーン消費・脱プラギフトの流れに合い、語りやすい素材になります。',
+        '样品单 1–3 件即可下单，批量可做品牌联名：定制礼盒、品牌卡片、独立条码与吊牌。': '1〜3点のサンプルから発注可能。量産では化粧箱・ブランドカード・バーコード・下げ札まで対応します。',
+        '报关资料、原产地证、HS 归类、干线运输、目的国清关与末端派送一站式，可做双清包税到门。': '通関書類・原産地証明・HS分類・国際輸送・現地通関・最終配送まで一括。DDP（通関・関税込み）も可能です。'
+      }
+    },
+    ko: {
+      html: {
+        'story.p1': '밀짚 그림은 수·당대에 시작되어 밀짚만을 재료로 씁니다. 쪼갠 줄기는 천연 왁스 같은 광택을 지니고, <b>연화·증숙·다림질·색 분류</b>를 거쳐 장인이 한 조각씩 붙여 그림을 완성합니다. 농작물 부산물이 <b>수십 년 가는 소장품</b>이 되는 것입니다.',
+        'story.p2': '공방은 허난 푸양과 광둥 차오저우에 있으며 40여 명의 장인과 작업합니다. 그중 12명은 성·시급 무형문화유산 전승자입니다. 지난 10년간 이 기술을 <b>기념품</b>에서 <b>맞춤 예술품</b>으로 다시 설계해, 색 기준·표준 액자·재현 가능한 공정으로 해외 바이어가 안심하고 발주하고 재주문할 수 있게 했습니다.',
+        'story.quote': '“해외 고객이 사는 것은 그림 한 장이 아니라 이야기할 수 있는 출처입니다. 그래서 우리는 밀짚의 산지, 장인의 이름, 제작일을 증서에 적습니다.”<small>— 대표 · 왕옌치우</small>'
+      },
+      text: {
+        '每幅作品由匠人手工剖秆拼贴，麦秆天然色差让两幅画永不重复，天然具备“限量”属性。': '모두 장인의 수작업입니다. 밀짚의 자연스러운 색차 덕분에 같은 작품은 둘도 없어 희소성이 생깁니다.',
+        '主材为农业秸秆，成本集中在人工。终端零售价 $89–$2,900，毛利率通常可达 55%–70%。': '재료는 농업 부산물이라 원가의 대부분이 인건비입니다. 소매가는 $89~$2,900, 매출총이익률은 보통 55~70%입니다.',
+        '单幅 1.2kg 起，可平装纸箱+蜂窝板，空运成本可控；标准化包装让破损率稳定在 0.6% 以下。': '1점 1.2kg부터. 골판지+허니컴 보드로 납작하게 포장해 항공 운임을 낮출 수 있고 파손률은 0.6% 이하입니다.',
+        '秸秆再利用 + 天然可降解材料，契合 ESG、绿色消费与非塑料礼赠趋势，营销素材自带话题。': '부산물 재활용과 생분해 소재는 ESG·친환경 소비·탈플라스틱 선물 흐름에 맞아 이야깃거리가 됩니다.',
+        '样品单 1–3 件即可下单，批量可做品牌联名：定制礼盒、品牌卡片、独立条码与吊牌。': '1~3개 샘플부터 주문 가능합니다. 양산 시 선물박스·브랜드 카드·바코드·행택까지 맞춤 제작합니다.',
+        '报关资料、原产地证、HS 归类、干线运输、目的国清关与末端派送一站式，可做双清包税到门。': '통관 서류·원산지증명·HS 분류·국제 운송·현지 통관·최종 배송까지 일괄 처리하며 DDP도 가능합니다.'
+      }
+    },
+    es: {
+      html: {
+        'story.p1': 'El arte en paja nace en la era Sui–Tang y usa la caña de trigo como único material. La paja partida tiene un brillo ceroso natural; tras <b>ablandarla, cocerla al vapor, plancharla y separarla por tonos</b>, los artesanos la incrustan pieza a pieza: residuo agrícola convertido en <b>una pieza de colección que dura décadas</b>.',
+        'story.p2': 'Nuestros talleres están en Puyang (Henan) y Chaozhou (Guangdong), con más de 40 artesanos, 12 de ellos reconocidos como portadores provinciales o municipales. En la última década rediseñamos el oficio: de <b>recuerdo turístico</b> a <b>arte a medida</b>, con una carta de color única, enmarcado estándar y procesos reproducibles, para que el comprador internacional pueda pedir y repetir con confianza.',
+        'story.quote': '«El cliente extranjero no compra un cuadro, compra una historia que puede contar. Por eso cada certificado indica de dónde viene la paja, quién la trabajó y cuándo.»<small>— Fundador, Wang Yanqiu</small>'
+      },
+      text: {
+        '每幅作品由匠人手工剖秆拼贴，麦秆天然色差让两幅画永不重复，天然具备“限量”属性。': 'Todo se corta e incrusta a mano; la variación natural de la paja hace que no haya dos piezas iguales, así que la escasez viene de serie.',
+        '主材为农业秸秆，成本集中在人工。终端零售价 $89–$2,900，毛利率通常可达 55%–70%。': 'La materia prima es residuo agrícola, así que el coste está en la mano de obra. Precio de venta $89–$2,900 con margen del 55–70%.',
+        '单幅 1.2kg 起，可平装纸箱+蜂窝板，空运成本可控；标准化包装让破损率稳定在 0.6% 以下。': 'Desde 1,2 kg por pieza, envío plano con cartón y panel de nido de abeja; la rotura se mantiene por debajo del 0,6 %.',
+        '秸秆再利用 + 天然可降解材料，契合 ESG、绿色消费与非塑料礼赠趋势，营销素材自带话题。': 'Paja reutilizada y materiales biodegradables: encaja con ESG, consumo verde y regalo sin plástico, y da tema de comunicación.',
+        '样品单 1–3 件即可下单，批量可做品牌联名：定制礼盒、品牌卡片、独立条码与吊牌。': 'Desde 1–3 piezas de muestra; en volumen, marca blanca con cajas, tarjetas, códigos de barras y etiquetas.',
+        '报关资料、原产地证、HS 归类、干线运输、目的国清关与末端派送一站式，可做双清包税到门。': 'Documentos de aduana, certificado de origen, clasificación HS, transporte, despacho y reparto final: un solo proveedor, con DDP si lo prefieres.'
+      }
+    },
+    fr: {
+      html: {
+        'story.p1': 'L’art de la paille naît sous les Sui–Tang et n’utilise que la tige de blé. La paille fendue garde un éclat cireux naturel ; après <b>trempage, cuisson vapeur, repassage et tri par teintes</b>, les artisans l’incrustent pièce par pièce : un résidu agricole devient <b>une pièce de collection qui traverse les décennies</b>.',
+        'story.p2': 'Nos ateliers sont à Puyang (Henan) et Chaozhou (Guangdong) avec plus de 40 artisans, dont 12 reconnus porteurs de patrimoine provincial ou municipal. En dix ans, nous avons transformé le métier : de <b>souvenir touristique</b> à <b>œuvre sur mesure</b>, avec une palette unique, un encadrement standard et des procédés reproductibles, pour que l’acheteur étranger commande et recommande sereinement.',
+        'story.quote': '« Le client étranger n’achète pas une image, il achète une histoire à raconter. C’est pourquoi chaque certificat indique l’origine de la paille, le nom de l’artisan et la date. »<small>— Fondateur, Wang Yanqiu</small>'
+      },
+      text: {
+        '每幅作品由匠人手工剖秆拼贴，麦秆天然色差让两幅画永不重复，天然具备“限量”属性。': 'Tout est fendu et incrusté à la main ; les variations naturelles de la paille font qu’aucune pièce n’est identique — la rareté est intégrée.',
+        '主材为农业秸秆，成本集中在人工。终端零售价 $89–$2,900，毛利率通常可达 55%–70%。': 'La matière est un résidu agricole : le coût tient à la main-d’œuvre. Vente entre 89 $ et 2 900 $, marge de 55 à 70 %.',
+        '单幅 1.2kg 起，可平装纸箱+蜂窝板，空运成本可控；标准化包装让破损率稳定在 0.6% 以下。': 'Dès 1,2 kg la pièce, expédition à plat en carton et nid d’abeille ; la casse reste sous 0,6 %.',
+        '秸秆再利用 + 天然可降解材料，契合 ESG、绿色消费与非塑料礼赠趋势，营销素材自带话题。': 'Paille réutilisée et matériaux biodégradables : un discours aligné avec l’ESG, la consommation verte et le cadeau sans plastique.',
+        '样品单 1–3 件即可下单，批量可做品牌联名：定制礼盒、品牌卡片、独立条码与吊牌。': 'Commande possible dès 1 à 3 pièces ; en volume, marque blanche avec coffrets, cartes, codes-barres et étiquettes.',
+        '报关资料、原产地证、HS 归类、干线运输、目的国清关与末端派送一站式，可做双清包税到门。': 'Documents douaniers, certificat d’origine, classement HS, fret, dédouanement et livraison finale : un seul interlocuteur, DDP possible.'
+      }
+    }
+  };
+  Object.keys(MORE).forEach(function(l){
+    if(!window.LANG_PACKS[l]) window.LANG_PACKS[l] = {};
+    if(!window.LANG_HTML[l]) window.LANG_HTML[l] = {};
+    var t = MORE[l].text || {}, h = MORE[l].html || {};
+    Object.keys(t).forEach(function(k){ window.LANG_PACKS[l][k] = t[k]; });
+    Object.keys(h).forEach(function(k){ window.LANG_HTML[l][k] = h[k]; });
+  });
+})();

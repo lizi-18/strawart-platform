@@ -103,13 +103,22 @@
   ];
 
   var state = { i:0, stalks:0, cuts:0, sorted:0, temp:50, placed:0, frame:'wood', name:'' };
+  var maxStep = 0;
 
   /* ---------- 顶部步骤 ---------- */
   function paintSteps(){
     stepsEl.innerHTML = STEPS.map(function(s, i){
       var cls = i === state.i ? 'on' : (i < state.i ? 'done' : '');
-      return '<span class="' + cls + '">' + s.k + ' ' + s.t + '</span>';
+      if (i > maxStep) cls += ' locked';
+      return '<span class="' + cls + '" data-i="' + i + '" title="' + (i > maxStep ? '完成前面的步骤后可回到这里' : '点击跳到这一步') + '">' + s.k + ' ' + s.t + '</span>';
     }).join('');
+    stepsEl.querySelectorAll('span').forEach(function(el){
+      el.addEventListener('click', function(){
+        var i = +el.dataset.i;
+        if (i > maxStep) { toast('先把前面的步骤做完'); return; }
+        state.i = i; render();
+      });
+    });
     prog.style.width = ((state.i) / (STEPS.length - 1) * 100) + '%';
     var s = STEPS[state.i];
     $('#stageK').textContent = 'STEP ' + s.k + ' · ' + s.t;
@@ -119,7 +128,7 @@
     $('#sideFact').textContent = s.fact;
     $('#counter').textContent = (state.i + 1) + ' / ' + STEPS.length;
   }
-  function next(){ if(state.i < STEPS.length - 1){ state.i++; render(); } }
+  function next(){ if(state.i < STEPS.length - 1){ state.i++; if(state.i > maxStep) maxStep = state.i; render(); } }
   function render(){ paintSteps(); (RENDER[state.i] || function(){})(); }
 
   /* ---------- 各步交互 ---------- */

@@ -356,6 +356,14 @@
     });
   }
 
+  /* 全站动图背景层（柔和流动光） */
+  if (!document.querySelector('.bg-anim')) {
+    var anim = document.createElement('div');
+    anim.className = 'bg-anim';
+    anim.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(anim, document.body.firstChild);
+  }
+
   /* ---------------- 客户实景：挂墙预览 ---------------- */
   var roomStage = document.getElementById('roomStage');
   if (roomStage) {

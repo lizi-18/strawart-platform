@@ -440,3 +440,38 @@ window.LANG_HTML = {
     Object.keys(h).forEach(function(k){ window.LANG_HTML[l][k] = h[k]; });
   });
 })();
+/* 新增「价值账本」区块的英文 */
+window.EXTRA_EN = {
+  '价值拆解 / WHAT IT IS WORTH':'What it is worth',
+  '一幅麦秆画，价值到底在哪':'Where the value of a straw painting really sits',
+  '不是材料贵——麦秆几乎免费。贵在手艺、稀缺，和一段能讲清楚的来源。拆开是四笔账。':
+    'The straw costs almost nothing. What you pay for is craft, scarcity and a provenance you can explain. Four accounts, itemised.',
+  '工艺账 · 十二道工序':'Craft · twelve steps',
+  '选秆、蒸煮、熨平、剖切、分色、描图、剪片、烫色、拼贴、装裱、质检、溯源。单幅 300–1200 片，精度 0.5–2mm，工时 96 小时起。':
+    'Selecting, steaming, pressing, splitting, sorting, tracing, cutting, singeing, inlaying, framing, inspection, traceability. 300–1,200 pieces per work, 0.5–2 mm accuracy, from 96 work hours.',
+  '300–1200 片':'300–1,200 pieces', '96 工时起':'from 96 h',
+  '稀缺账 · 一物一版':'Scarcity · one of a kind',
+  '麦秆天然色差，同一构图两幅也不可能完全一样；工坊不做批量复制，每幅附编号证书，写清产地、匠人与制作日期。':
+    'Natural colour variation means no two works are identical, even from one layout. We do not mass-replicate: every piece ships with a numbered certificate naming origin, artisan and date.',
+  '唯一性':'Uniqueness', '编号证书':'Numbered certificate', '可溯源':'Traceable',
+  '时间账 · 存得住':'Time · built to last',
+  '防蛀、定型与水性涂层处理，避直射光的室内可保存数十年；提供 5 年质保，含一次免费修复。':
+    'Treated against insects, stabilised and sealed with a water-based coating: decades indoors, away from direct sun. Five-year warranty with one free repair.',
+  '数十年':'decades', '5 年质保':'5-year warranty', '防蛀防潮':'insect & moisture resistant',
+  '价格账 · 从 $89 到 $2,900':'Price · $89 to $2,900',
+  '材料几乎免费，成本在人工。零售毛利通常 55%–70%；我们的客户复购与转介率 96%，这也是它敢卖高价的原因。':
+    'Materials are nearly free; cost sits in labour. Gross margin typically 55–70%, with a 96% repeat-and-referral rate among our clients — which is why the price holds.',
+  '$89–2,900':'$89–2,900', '毛利 55–70%':'55–70% margin', '复购 96%':'96% repeat',
+  '对比项':'Compared with', '麦秆画':'Straw painting', '印刷装饰画':'Printed wall art', '油画复制品':'Reproduction oil painting',
+  '每幅都不同':'Every piece differs', '完全一致':'Identical copies',
+  '天然麦秆拼贴':'Natural straw inlay', '纸 + 油墨':'Paper + ink', '画布 + 化学颜料':'Canvas + synthetic paint',
+  '层次与触感':'Texture', '可触摸的立体拼贴':'Tactile, layered inlay', '平面印刷':'Flat print', '假笔触':'Painted-on texture',
+  '参考零售价':'Indicative retail', '交付周期':'Lead time', '现货':'From stock',
+  '环保属性':'Sustainability', '农业秸秆再利用':'Upcycled farm straw', '油墨与覆膜':'Ink and lamination', '化学颜料':'Synthetic paint',
+  '价格区间取自我们 2024–2025 年的跨境订单样本，仅作参考；正式报价以打样确认后为准。':
+    'Price ranges come from our 2024–2025 export orders and are indicative only; final pricing follows sample approval.',
+  '以下为公开报道与图库中的麦秆画实物：花鸟、山水、书法、人物、走兽、建筑等题材都有，用来展示材质、色阶与装裱差异。你要的题材都能按图复刻。':
+    'Real straw-art pieces from public media and galleries: flowers and birds, landscapes, calligraphy, portraits, animals and architecture — shown to illustrate material, tone steps and framing. Any subject can be reproduced to order.',
+  '书法 · 实拍':'Calligraphy · photo', '人物 · 实拍':'Portrait · photo',
+  '走兽 · 实拍':'Animals · photo', '建筑 · 实拍':'Architecture · photo', '山水 · 实拍':'Landscape · photo'
+};

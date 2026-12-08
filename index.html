@@ -412,6 +412,35 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
   .scene > .scene-bg{filter:blur(2px) saturate(1.05)}
 }
 
+/* ============ 价值账本 ============ */
+.val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.vcard2{
+  position:relative;border:1px solid rgba(228,181,95,.24);border-radius:18px;padding:24px 20px 22px;
+  background:linear-gradient(165deg,rgba(26,19,9,.8),rgba(14,10,5,.86));
+  box-shadow:0 18px 40px -26px rgba(0,0,0,.9);overflow:hidden;
+}
+.vcard2 .no{
+  font-family:var(--serif);font-size:34px;line-height:1;color:rgba(228,181,95,.32);letter-spacing:.02em;
+}
+.vcard2 h3{font-size:16px;color:#f8eeda;margin:10px 0 8px}
+.vcard2 p{font-size:12.5px;color:rgba(240,226,199,.66);line-height:1.7}
+.vcard2 .kv{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.vcard2 .kv span{
+  font-size:10.5px;padding:3px 9px;border-radius:999px;color:#f0c778;
+  background:rgba(228,181,95,.14);border:1px solid rgba(228,181,95,.26);
+}
+.cmp-wrap{margin-top:26px;border:1px solid rgba(228,181,95,.22);border-radius:18px;overflow:hidden;background:rgba(14,10,5,.6)}
+.cmp{width:100%;border-collapse:collapse;font-size:12.5px}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(228,181,95,.14)}
+.cmp thead th{font-size:11px;letter-spacing:.08em;color:rgba(240,226,199,.55);font-weight:600;background:rgba(228,181,95,.07)}
+.cmp tbody th{font-weight:600;color:#f3e3c6;width:22%}
+.cmp td{color:rgba(240,226,199,.72)}
+.cmp td:first-of-type{color:#f2ce8b}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.val-foot{margin-top:16px;font-size:11px;color:rgba(240,226,199,.42)}
+@media(max-width:980px){ .val-grid{grid-template-columns:1fr 1fr} }
+@media(max-width:620px){ .val-grid{grid-template-columns:1fr} .cmp{font-size:11.5px} .cmp th,.cmp td{padding:9px 10px} }
+
 /* ============ 作品墙（网络实拍） ============ */
 .wall{
   background:
@@ -1412,6 +1441,60 @@ html[data-theme="gold"] .wall-grid,html[data-theme="gold"] .works-grid{position:
     </div>
   </section>
 
+  <!-- ================= 价值账本 ================= -->
+  <section class="sec" id="value2">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">价值拆解 / WHAT IT IS WORTH</div>
+        <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 12px">一幅麦秆画，价值到底在哪</h2>
+        <p>不是材料贵——麦秆几乎免费。贵在手艺、稀缺，和一段能讲清楚的来源。拆开是四笔账。</p>
+      </div>
+      <div class="val-grid">
+        <article class="vcard2 reveal">
+          <div class="no">01</div>
+          <h3>工艺账 · 十二道工序</h3>
+          <p>选秆、蒸煮、熨平、剖切、分色、描图、剪片、烫色、拼贴、装裱、质检、溯源。单幅 300–1200 片，精度 0.5–2mm，工时 96 小时起。</p>
+          <div class="kv"><span>300–1200 片</span><span>0.5–2mm</span><span>96 工时起</span></div>
+        </article>
+        <article class="vcard2 reveal">
+          <div class="no">02</div>
+          <h3>稀缺账 · 一物一版</h3>
+          <p>麦秆天然色差，同一构图两幅也不可能完全一样；工坊不做批量复制，每幅附编号证书，写清产地、匠人与制作日期。</p>
+          <div class="kv"><span>唯一性</span><span>编号证书</span><span>可溯源</span></div>
+        </article>
+        <article class="vcard2 reveal">
+          <div class="no">03</div>
+          <h3>时间账 · 存得住</h3>
+          <p>防蛀、定型与水性涂层处理，避直射光的室内可保存数十年；提供 5 年质保，含一次免费修复。</p>
+          <div class="kv"><span>数十年</span><span>5 年质保</span><span>防蛀防潮</span></div>
+        </article>
+        <article class="vcard2 reveal">
+          <div class="no">04</div>
+          <h3>价格账 · 从 $89 到 $2,900</h3>
+          <p>材料几乎免费，成本在人工。零售毛利通常 55%–70%；我们的客户复购与转介率 96%，这也是它敢卖高价的原因。</p>
+          <div class="kv"><span>$89–2,900</span><span>毛利 55–70%</span><span>复购 96%</span></div>
+        </article>
+      </div>
+
+      <div class="cmp-wrap reveal">
+        <table class="cmp">
+          <thead>
+            <tr><th>对比项</th><th>麦秆画</th><th>印刷装饰画</th><th>油画复制品</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>唯一性</th><td>每幅都不同</td><td>完全一致</td><td>完全一致</td></tr>
+            <tr><th>材质</th><td>天然麦秆拼贴</td><td>纸 + 油墨</td><td>画布 + 化学颜料</td></tr>
+            <tr><th>层次与触感</th><td>可触摸的立体拼贴</td><td>平面印刷</td><td>假笔触</td></tr>
+            <tr><th>参考零售价</th><td>$89–2,900</td><td>$15–60</td><td>$80–400</td></tr>
+            <tr><th>交付周期</th><td>7–15 天</td><td>现货</td><td>7–20 天</td></tr>
+            <tr><th>环保属性</th><td>农业秸秆再利用</td><td>油墨与覆膜</td><td>化学颜料</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="val-foot reveal">价格区间取自我们 2024–2025 年的跨境订单样本，仅作参考；正式报价以打样确认后为准。</div>
+    </div>
+  </section>
+
   <!-- ================= 作品墙（网络实拍） ================= -->
   <section class="sec wall" id="archive">
     <div class="wrap">
@@ -1419,7 +1502,7 @@ html[data-theme="gold"] .wall-grid,html[data-theme="gold"] .works-grid{position:
         <div class="sec-head reveal" style="max-width:660px">
           <div class="eyebrow">作品墙 / ARCHIVE</div>
           <h2 style="font-size:clamp(25px,3.2vw,36px);margin:14px 0 12px">真实的麦秆画，长这样</h2>
-          <p>以下为公开报道与图库中出现过的麦秆画实物照，用来展示材质、色阶与装裱差异；具体题材都能按你的需求复刻。</p>
+          <p>以下为公开报道与图库中的麦秆画实物：花鸟、山水、书法、人物、走兽、建筑等题材都有，用来展示材质、色阶与装裱差异。你要的题材都能按图复刻。</p>
         </div>
       </div>
       <div class="wall-grid">
@@ -1446,6 +1529,38 @@ html[data-theme="gold"] .wall-grid,html[data-theme="gold"] .works-grid{position:
         <figure class="wtile reveal">
           <img src="assets/web/n4.jpg" width="900" height="880" alt="麦秆画实物照 06" loading="lazy">
           <figcaption><span>No.06</span>麦秆拼贴 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web2/shufa-1.jpg" width="900" height="678" alt="麦秆画书法题材实拍" loading="lazy">
+          <figcaption><span>No.07</span>书法 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web2/shufa-2.jpg" width="900" height="600" alt="麦秆画书法题材实拍 2" loading="lazy">
+          <figcaption><span>No.08</span>书法 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web2/renwu-1.jpg" width="900" height="600" alt="麦秆画人物题材实拍" loading="lazy">
+          <figcaption><span>No.09</span>人物 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web2/renwu-2.jpg" width="900" height="600" alt="麦秆画人物题材实拍 2" loading="lazy">
+          <figcaption><span>No.10</span>人物 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web2/zoushou-1.jpg" width="900" height="600" alt="麦秆画走兽题材实拍" loading="lazy">
+          <figcaption><span>No.11</span>走兽 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web2/zoushou-2.jpg" width="676" height="900" alt="麦秆画走兽题材实拍 2" loading="lazy">
+          <figcaption><span>No.12</span>走兽 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web2/changcheng-1.jpg" width="900" height="900" alt="麦秆画建筑题材实拍" loading="lazy">
+          <figcaption><span>No.13</span>建筑 · 实拍</figcaption>
+        </figure>
+        <figure class="wtile reveal">
+          <img src="assets/web2/changcheng-2.jpg" width="900" height="721" alt="麦秆画山水建筑题材实拍" loading="lazy">
+          <figcaption><span>No.14</span>山水 · 实拍</figcaption>
         </figure>
       </div>
       <div class="wall-foot reveal">
@@ -2021,7 +2136,7 @@ window.I18N = (function(){
     '能查物流吗':'Can I track my order?', '定制礼盒怎么报价':'How are gift boxes priced?',
 
     '作品墙 / ARCHIVE':'Archive', '真实的麦秆画，长这样':'What straw art really looks like',
-    '以下为公开报道与图库中出现过的麦秆画实物照，用来展示材质、色阶与装裱差异；具体题材都能按你的需求复刻。':
+    '以下为公开报道与图库中的麦秆画实物：花鸟、山水、书法、人物、走兽、建筑等题材都有，用来展示材质、色阶与装裱差异。你要的题材都能按图复刻。':
       'Photographs of straw art published in Chinese media and stock galleries, shown to illustrate material, tone steps and framing — any subject can be reproduced to order.',
     '麦秆拼贴 · 实拍':'Straw marquetry · photo',
     '图片来自公开网络报道与图库，仅作材质与工艺示意；商用请替换为你自己的作品实拍。':
@@ -2067,6 +2182,9 @@ window.I18N = (function(){
   var norm = function(s){ return String(s).replace(/\s+/g,' ').trim(); };
 
   var PACKS = window.LANG_PACKS || {};
+  if (window.EXTRA_EN) {
+    Object.keys(window.EXTRA_EN).forEach(function(k){ if (!EN[k]) EN[k] = window.EXTRA_EN[k]; });
+  }
   var MT_PACK = {};
   var MT_BUSY = {};
   if (window.LANG_HTML) {

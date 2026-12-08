@@ -241,3 +241,92 @@ section.sec:nth-of-type(3n+3){background:linear-gradient(180deg,rgba(160,190,180
 body[data-page="index"]{--tex:.075}
 body[data-page="experience"]{--tex:.026}
 
+
+/* ================= 统一黑金 · 动图背景回归 ================= */
+:root{
+  --paper:#0c0906;
+  --card:rgba(26,20,12,.82);
+  --gold:#d3a761; --gold-2:#e7c287; --gold-pale:#f7e6c3;
+  --ink:#f4ead6; --ink-2:#e0d3b8; --mute:#b3a68d; --mute-2:#8f8571;
+  --line:rgba(211,167,97,.18); --line-2:rgba(211,167,97,.34);
+}
+body{background:#0c0906}
+
+/* 动图铺满整屏：不再重度模糊，让金黑流动看得见 */
+.bg-anim{
+  opacity:.92;
+  filter:saturate(1.05) contrast(1.02);
+  background-size:cover;background-position:center;
+}
+.bg-anim::after{
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(10,7,3,.55), rgba(10,7,3,.74) 60%, rgba(10,7,3,.86)),
+    linear-gradient(180deg, rgba(10,7,3,.5), rgba(10,7,3,.72));
+}
+/* 纹理层降到很轻，避免盖住动图 */
+body::before{opacity:calc(var(--tex) * .7);filter:saturate(.4) brightness(.9)}
+body::after{
+  background:
+    radial-gradient(620px 460px at 94% -6%, rgba(216,170,98,.16), transparent 66%),
+    radial-gradient(520px 400px at -8% 12%, rgba(190,150,92,.1), transparent 70%),
+    repeating-linear-gradient(99deg, rgba(236,220,180,.03) 0 1px, transparent 1px 9px);
+}
+
+/* 证书也改黑金，别再出现白块 */
+.cert{
+  background:linear-gradient(170deg,rgba(34,26,15,.96),rgba(18,13,8,.98));
+  border-color:var(--line-2);color:var(--ink);
+}
+.cert h4,.cert .big{color:var(--gold-pale)}
+.cert p{color:var(--mute)}
+.cert .k{color:var(--gold-2)}
+/* 表单成功条 */
+.ok-banner{background:rgba(120,160,110,.14);border-color:rgba(143,206,126,.3);color:#b6e2a4}
+/* 体验页输入框 */
+#nm{background:rgba(0,0,0,.45)!important;color:var(--ink)!important;border-color:var(--line-2)!important}
+/* 房间/画框选择器等浅色残留 */
+.room-picker button{background:#171309}
+.art-picker button{background:#171309}
+.frame-opt{background:rgba(255,255,255,.04);border-color:var(--line)}
+.frame-opt .prev{background:#1b160e}
+.stalk{background:rgba(255,255,255,.04)}
+.bin{border-color:var(--line-2)}
+.piece{border-color:rgba(255,255,255,.18)}
+.chips2 button,.chip{background:rgba(255,255,255,.05);border-color:var(--line-2);color:var(--ink-2)}
+.chip[aria-pressed="true"]{background:linear-gradient(150deg,#e7c287,#b3863e);color:#1b1308;border-color:transparent}
+.opt{background:rgba(255,255,255,.05);border-color:var(--line-2);color:var(--ink-2)}
+.opt[aria-pressed="true"],.opt.on{background:linear-gradient(150deg,#e7c287,#b3863e);color:#1b1308}
+input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
+.track-box{background:rgba(16,12,8,.8);border-color:var(--line)}
+.acc details,.acc summary{border-color:rgba(211,167,97,.14)}
+.acc summary{color:var(--ink-2)}
+.acc .ans{color:var(--mute)}
+.chan{background:rgba(26,20,12,.72);border-color:var(--line)}
+.chan b{color:var(--ink-2)}
+.vcr .chapters button{background:rgba(255,255,255,.05);border-color:var(--line-2);color:var(--ink-2)}
+.vcr .chapters button.on{background:linear-gradient(150deg,#e7c287,#b3863e);color:#1b1308;border-color:transparent}
+.room-stage{background:#151009}
+.lang-list,.lang-panel input{background:transparent}
+.lang-panel{background:#161109}
+.qty-val,.pcard-price,.work-meta .price{color:var(--gold-2)}
+.works-foot,.wall-foot,.val-foot{color:var(--mute-2)}
+.mini-facts b{color:var(--gold-2)}
+.mini-facts div{color:var(--mute-2)}
+.story-quote{background:linear-gradient(90deg,rgba(211,167,97,.14),transparent);color:var(--ink-2);border-color:rgba(211,167,97,.5)}
+.story-quote small{color:var(--mute-2)}
+.story-note{background:rgba(24,18,10,.92);border-color:var(--line-2)}
+.story-note b{color:var(--gold-2)}
+.story-note span{color:var(--mute)}
+.story-text p{color:var(--mute)}
+.story-text p b{color:var(--ink-2)}
+
+/* 体验页：选中步骤不能是白底 */
+.xh-steps span.on{background:linear-gradient(150deg,#e7c287,#b3863e);border-color:transparent;color:#1b1308;font-weight:600}
+.xh-steps span.done{background:rgba(211,167,97,.18);border-color:rgba(211,167,97,.42);color:var(--gold-2)}
+.xh-top{border-color:var(--line)}
+.xh-prog{background:rgba(255,255,255,.1)}
+.stage-card{background:linear-gradient(165deg,rgba(30,23,13,.9),rgba(16,12,8,.94));border-color:var(--line)}
+.hintbar,#stageSub{color:var(--mute)}
+#stageTitle{color:var(--ink)}
+.hold-btn{background:linear-gradient(145deg,#e7c287,#a97b34);color:#1b1308}
+.cert .seal{background:linear-gradient(145deg,#b04a3a,#7e2419)}

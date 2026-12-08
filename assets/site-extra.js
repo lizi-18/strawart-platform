@@ -1,0 +1,264 @@
+/* ============================================================
+   增强交互：视差 / 灯箱 / 表单校验 / 智能客服提示 / 全球地图 / 文生图
+   ============================================================ */
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- 滚动视差（轻量，rAF 节流） ---------------- */
+  var heroBg = $('.page-hero .bg');
+  var paras = $$('[data-parallax]');
+  var ticking = false;
+  function parallax(){
+    var y = scrollY;
+    if (heroBg && !reduce) heroBg.style.transform = 'translate3d(0,' + Math.min(y * 0.12, 90) + 'px,0) scale(1.06)';
+    paras.forEach(function(el){
+      var sp = parseFloat(el.dataset.parallax) || 0.06;
+      var r = el.getBoundingClientRect();
+      if (r.bottom > -200 && r.top < innerHeight + 200) {
+        el.style.transform = 'translate3d(0,' + ((r.top + r.height / 2 - innerHeight / 2) * -sp).toFixed(1) + 'px,0)';
+      }
+    });
+    ticking = false;
+  }
+  addEventListener('scroll', function(){
+    if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+  }, { passive: true });
+  parallax();
+
+  /* ---------------- 灯箱 ---------------- */
+  var items = $$('[data-lb]');
+  if (items.length) {
+    var lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.innerHTML = '<button class="x" type="button" aria-label="关闭">×</button>'
+      + '<button class="nav-lb prev" type="button" aria-label="上一张">‹</button>'
+      + '<button class="nav-lb next" type="button" aria-label="下一张">›</button>'
+      + '<figure><img alt=""><figcaption></figcaption></figure>';
+    document.body.appendChild(lb);
+    var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), idx = 0;
+    function show(i){
+      idx = (i + items.length) % items.length;
+      var el = items[idx];
+      img.src = el.dataset.lb;
+      img.alt = el.dataset.title || '';
+      cap.innerHTML = '<b style="font-family:var(--serif);color:#f7dfae">' + (el.dataset.title || '') + '</b><span>' + (el.dataset.sub || '') + '</span>';
+    }
+    function open(i){ show(i); lb.classList.add('open'); document.documentElement.style.overflow = 'hidden'; }
+    function close(){ lb.classList.remove('open'); document.documentElement.style.overflow = ''; }
+    items.forEach(function(el, i){
+      el.style.cursor = 'zoom-in';
+      el.addEventListener('click', function(e){ e.preventDefault(); open(i); });
+    });
+    lb.querySelector('.x').addEventListener('click', close);
+    lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
+    lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
+    lb.addEventListener('click', function(e){ if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+    addEventListener('keydown', function(e){
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  }
+
+  /* ---------------- 表单校验 ---------------- */
+  function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+  $$('form[data-validate]').forEach(function(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var ok = true;
+      $$('.field2', f).forEach(function(w){
+        var input = w.querySelector('input,textarea,select');
+        if (!input) return;
+        var v = (input.value || '').trim();
+        var rule = input.dataset.rule || '';
+        var bad = false;
+        if (input.required && !v) bad = true;
+        if (!bad && v && rule === 'email' && !validEmail(v)) bad = true;
+        if (!bad && v && rule === 'num' && !/^\d{1,6}$/.test(v)) bad = true;
+        w.classList.toggle('bad', bad);
+        if (bad && ok) { input.focus(); ok = false; }
+      });
+      if (!ok) return;
+      var okEl = $('.ok-banner', f.parentNode) || $('.ok-banner', f);
+      if (okEl) { okEl.classList.add('show'); }
+      f.reset();
+    });
+    $$('input,textarea', f).forEach(function(i){
+      i.addEventListener('input', function(){ i.closest('.field2').classList.remove('bad'); });
+    });
+  });
+
+  /* ---------------- 智能客服提示 ---------------- */
+  var chatBtn = $('.chat-btn'), chatPanel = $('.chat-panel');
+  if (chatBtn && chatPanel && !$('.chat-tip')) {
+    var tip = document.createElement('div');
+    tip.className = 'chat-tip';
+    tip.innerHTML = '<b>需要报价吗？</b>告诉我用途 + 数量 + 目的国，30 秒给方案 <span style="color:#e6bd72">→</span>';
+    document.body.appendChild(tip);
+    var shown = false;
+    function maybeTip(){
+      if (shown || chatPanel.classList.contains('open')) return;
+      if (scrollY > innerHeight * 0.55) { shown = true; tip.classList.add('show'); setTimeout(function(){ tip.classList.remove('show'); }, 9000); }
+    }
+    addEventListener('scroll', maybeTip, { passive: true });
+    setTimeout(function(){ if (!shown && !chatPanel.classList.contains('open')) { shown = true; tip.classList.add('show'); } }, 18000);
+    tip.addEventListener('click', function(){ tip.classList.remove('show'); chatBtn.click(); });
+    var bd = chatPanel.querySelector('.chat-bd');
+    var qr = document.createElement('div');
+    qr.className = 'quick-row';
+    ['起订量', '交期多久', '运费怎么算', '能做联名吗'].forEach(function(q){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = q;
+      b.addEventListener('click', function(){
+        var f = chatPanel.querySelector('form');
+        f.querySelector('input').value = q;
+        f.dispatchEvent(new Event('submit', { cancelable: true }));
+      });
+      qr.appendChild(b);
+    });
+    chatPanel.insertBefore(qr, chatPanel.querySelector('.chat-in'));
+  }
+
+  /* ---------------- 全球地图 ---------------- */
+  var map = $('#worldMap');
+  if (map) {
+    var R = [
+      { id: 'us', x: 175, y: 168, t: '北美', pages: 'custom.html', info: '美国 / 加拿大：DHL 3–5 天，DDP 可选' },
+      { id: 'eu', x: 452, y: 138, t: '欧洲', pages: 'custom.html', info: '欧盟：DHL 4–7 天，含 VAT 递延方案' },
+      { id: 'uk', x: 418, y: 128, t: '英国', pages: 'custom.html', info: '英国：4–6 天，艺术品低税率' },
+      { id: 'me', x: 512, y: 190, t: '中东', pages: 'custom.html', info: '阿联酋 / 沙特：5–8 天，可做门到门' },
+      { id: 'in', x: 566, y: 214, t: '南亚', pages: 'custom.html', info: '印度 / 巴基斯坦：5–8 天' },
+      { id: 'sea', x: 640, y: 250, t: '东南亚', pages: 'custom.html', info: '新马泰越：3–5 天，专线小包' },
+      { id: 'jp', x: 712, y: 168, t: '日韩', pages: 'custom.html', info: '日本 / 韩国：2–4 天' },
+      { id: 'au', x: 706, y: 296, t: '澳新', pages: 'custom.html', info: '澳洲 / 新西兰：5–8 天' },
+      { id: 'br', x: 268, y: 268, t: '南美', pages: 'custom.html', info: '巴西 / 智利：7–12 天，可拼箱' },
+      { id: 'af', x: 470, y: 236, t: '非洲', pages: 'custom.html', info: '南非 / 尼日利亚：7–12 天' }
+    ];
+    map.innerHTML = '<svg class="map-svg" viewBox="0 0 800 400" role="img" aria-label="全球交付地图">'
+      + '<g class="land">'
+      + '<path d="M120 96l46-26 62-8 54 18 30 30-14 34-34 16-26 34-40 6-30-22-30-30z"/>'
+      + '<path d="M212 214l30 12 18 34-12 42-22 30-20-26 4-46z"/>'
+      + '<path d="M392 92l52-14 44 8 24 22-16 24-38 6-30 20-28-14-12-26z"/>'
+      + '<path d="M414 176l52-8 36 20 8 40-26 44-36 10-26-30-14-44z"/>'
+      + '<path d="M520 96l90-16 90 16 46 34-16 34-58 10-40 26-46-6-38-30-30-38z"/>'
+      + '<path d="M690 268l40-8 26 18-10 26-34 8-26-16z"/>'
+      + '</g>'
+      + '<g class="route">'
+      + '<path d="M600 150 C 480 90, 320 80, 200 150"/>'
+      + '<path d="M600 150 C 560 110, 470 100, 430 128"/>'
+      + '<path d="M600 150 C 560 180, 520 190, 500 196"/>'
+      + '<path d="M600 150 C 620 200, 640 230, 636 246"/>'
+      + '<path d="M600 150 C 660 140, 700 150, 706 164"/>'
+      + '<path d="M600 150 C 660 220, 690 270, 700 292"/>'
+      + '<path d="M600 150 C 480 220, 330 260, 272 266"/>'
+      + '<path d="M600 150 C 560 200, 520 230, 486 234"/>'
+      + '</g>'
+      + R.map(function(p){
+          return '<g class="pin" data-info="' + p.info + '" data-t="' + p.t + '">'
+            + '<circle class="halo" cx="' + p.x + '" cy="' + p.y + '" r="8"/>'
+            + '<circle class="dot" cx="' + p.x + '" cy="' + p.y + '" r="3.2"/>'
+            + '<text x="' + (p.x + 10) + '" y="' + (p.y + 4) + '">' + p.t + '</text></g>';
+        }).join('')
+      + '<g class="pin" data-info="中国工坊：上海 / 宁波出港" data-t="中国">'
+      + '<circle class="halo" cx="600" cy="150" r="12"/><circle class="dot" cx="600" cy="150" r="4.6"/>'
+      + '<text x="612" y="154" style="fill:#f7dfae">中国</text></g>'
+      + '</svg>';
+    var info = document.createElement('div');
+    info.className = 'map-legend';
+    info.innerHTML = '<span><i></i>点击任一节点查看该地区时效</span><span id="mapInfo" style="color:#f0c778"></span>';
+    map.parentNode.appendChild(info);
+    $$('.pin', map).forEach(function(g){
+      g.addEventListener('click', function(){
+        var el = document.getElementById('mapInfo');
+        el.textContent = g.dataset.t + ' · ' + g.dataset.info;
+      });
+    });
+  }
+
+  /* ---------------- 文生图（本地构图草案） ---------------- */
+  var tb = $('#t2iBtn');
+  if (tb) {
+    var modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.innerHTML = '<div class="box">'
+      + '<h3>文生图 · 构图草案</h3>'
+      + '<p class="hint">输入一句描述，生成一张麦秆画风格的构图草案（本地生成，不走大模型；用于和客户对齐构图，不是成品）。</p>'
+      + '<div class="prompt-row"><input id="t2iPrompt" placeholder="例如：两只白鹤立在芦苇边，浅金背景，横向构图">'
+      + '<button class="btn btn-gold" id="t2iGo" type="button">生成</button></div>'
+      + '<div class="chips2">' + ['花鸟小品', '双鹤朝阳', '锦鲤静水', '书法条幅', '山水长卷', '人物肖像']
+          .map(function(t){ return '<button type="button" data-t="' + t + '">' + t + '</button>'; }).join('') + '</div>'
+      + '<div class="draft"><div class="canvas" id="t2iCanvas"></div>'
+      + '<div class="meta2" id="t2iMeta"><b>草案说明</b><span>输入描述后生成</span></div></div>'
+      + '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">'
+      + '<a class="btn btn-ghost" href="gallery.html">看成品画廊</a>'
+      + '<button class="btn btn-ghost" type="button" id="t2iClose">关闭</button></div>'
+      + '</div>';
+    document.body.appendChild(modal);
+    var promptEl = modal.querySelector('#t2iPrompt');
+    var canvas = modal.querySelector('#t2iCanvas');
+    var meta = modal.querySelector('#t2iMeta');
+
+    function compose(text){
+      var t = (text || '').toLowerCase();
+      var theme = /鹤|crane/.test(t) ? 'crane' : /鱼|锦鲤|koi|fish/.test(t) ? 'koi'
+        : /书法|字|callig/.test(t) ? 'calli' : /山|水|landscape/.test(t) ? 'land'
+        : /人|肖像|portrait/.test(t) ? 'figure' : 'flower';
+      var horiz = /横|长卷|横向|wide/.test(t);
+      var pale = /浅|淡|白底|light/.test(t);
+      var w = horiz ? 900 : 640, h = horiz ? 520 : 800;
+      var bg = pale ? '#f6ead0' : '#1a1209';
+      var ink = pale ? '#7a4a12' : '#e6bd72';
+      var seed = 0; for (var i = 0; i < text.length; i++) seed += text.charCodeAt(i);
+      var rnd = function(n){ return (seed * 9301 + 49297) % 233280 / 233280 * n; };
+      var shapes = '';
+      if (theme === 'crane') {
+        shapes = '<path d="M' + (w * .2) + ' ' + (h * .62) + 'q' + (w * .22) + ' -' + (h * .2) + ' ' + (w * .42) + ' -' + (h * .1)
+          + 'q' + (w * .16) + ' ' + (h * .06) + ' ' + (w * .28) + ' ' + (h * .22) + 'q-' + (w * .2) + ' -' + (h * .1) + ' -' + (w * .42) + ' ' + (h * .02) + 'z" fill="' + ink + '" opacity=".85"/>'
+          + '<path d="M' + (w * .64) + ' ' + (h * .3) + 'q' + (w * .12) + ' -' + (h * .12) + ' ' + (w * .22) + ' -' + (h * .06) + '" stroke="' + ink + '" stroke-width="3" fill="none"/>'
+          + '<circle cx="' + (w * .87) + '" cy="' + (h * .16) + '" r="' + (w * .07) + '" fill="' + ink + '" opacity=".3"/>';
+      } else if (theme === 'koi') {
+        shapes = '<ellipse cx="' + (w * .5) + '" cy="' + (h * .5) + '" rx="' + (w * .26) + '" ry="' + (h * .1) + '" fill="' + ink + '" opacity=".8" transform="rotate(-12 ' + w / 2 + ' ' + h / 2 + ')"/>'
+          + '<path d="M' + (w * .24) + ' ' + (h * .5) + 'l-' + (w * .1) + ' -' + (h * .08) + 'l0 ' + (h * .16) + 'z" fill="' + ink + '" opacity=".55"/>';
+      } else if (theme === 'calli') {
+        for (var k = 0; k < 4; k++) {
+          shapes += '<rect x="' + (w * .18 + k * w * .16) + '" y="' + (h * .22) + '" width="' + (w * .035) + '" height="' + (h * (.3 + rnd(.25))) + '" rx="2" fill="' + ink + '" opacity="' + (.45 + k * .12) + '"/>';
+        }
+        shapes += '<rect x="' + (w * .16) + '" y="' + (h * .76) + '" width="' + (w * .1) + '" height="' + (h * .1) + '" fill="#a63a2c" opacity=".8"/>';
+      } else if (theme === 'land') {
+        shapes = '<path d="M0 ' + (h * .78) + 'l' + (w * .3) + ' -' + (h * .3) + 'l' + (w * .22) + ' ' + (h * .16) + 'l' + (w * .2) + ' -' + (h * .24)
+          + 'l' + (w * .28) + ' ' + (h * .38) + 'l0 ' + (h * .2) + 'l-' + w + ' 0z" fill="' + ink + '" opacity=".55"/>'
+          + '<circle cx="' + (w * .74) + '" cy="' + (h * .26) + '" r="' + (w * .08) + '" fill="' + ink + '" opacity=".35"/>';
+      } else if (theme === 'figure') {
+        shapes = '<circle cx="' + (w * .5) + '" cy="' + (h * .44) + '" r="' + (w * .11) + '" fill="' + ink + '" opacity=".7"/>'
+          + '<path d="M' + (w * .3) + ' ' + (h * .82) + 'q' + (w * .2) + ' -' + (h * .26) + ' ' + (w * .4) + ' 0z" fill="' + ink + '" opacity=".55"/>';
+      } else {
+        for (var f = 0; f < 7; f++) {
+          var cx = w * (.3 + rnd(.4)), cy = h * (.3 + rnd(.4));
+          shapes += '<circle cx="' + cx.toFixed(0) + '" cy="' + cy.toFixed(0) + '" r="' + (w * .05).toFixed(0) + '" fill="' + ink + '" opacity="' + (.35 + rnd(.5)).toFixed(2) + '"/>';
+        }
+      }
+      var label = { crane: '双鹤', koi: '锦鲤', calli: '书法', land: '山水', figure: '人物', flower: '花鸟' }[theme];
+      canvas.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;display:block">'
+        + '<rect width="' + w + '" height="' + h + '" fill="' + bg + '"/>'
+        + shapes
+        + '<rect x="10" y="10" width="' + (w - 20) + '" height="' + (h - 20) + '" fill="none" stroke="' + ink + '" stroke-opacity=".45"/>'
+        + '<rect x="18" y="18" width="' + (w - 36) + '" height="' + (h - 36) + '" fill="none" stroke="' + ink + '" stroke-opacity=".18"/>'
+        + '<text x="' + (w * .5) + '" y="' + (h - 34) + '" text-anchor="middle" font-size="14" fill="' + ink + '" opacity=".75" font-family="serif">' + label + ' · 草案</text>'
+        + '</svg>';
+      meta.innerHTML = '<b>草案说明</b><span>题材：' + label + '</span><span>画幅：' + (horiz ? '横向' : '竖向') + ' · ' + w + '×' + h + '</span>'
+        + '<span>色调：' + (pale ? '浅金底' : '深色底') + '</span><span>生成方式：本地构图引擎</span>';
+    }
+    tb.addEventListener('click', function(){ modal.classList.add('open'); setTimeout(function(){ promptEl.focus(); }, 80); });
+    modal.querySelector('#t2iClose').addEventListener('click', function(){ modal.classList.remove('open'); });
+    modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });
+    modal.querySelector('#t2iGo').addEventListener('click', function(){ compose(promptEl.value); });
+    promptEl.addEventListener('keydown', function(e){ if (e.key === 'Enter') compose(promptEl.value); });
+    $$('.chips2 button', modal).forEach(function(b){
+      b.addEventListener('click', function(){ promptEl.value = b.dataset.t; compose(b.dataset.t); });
+    });
+  }
+})();

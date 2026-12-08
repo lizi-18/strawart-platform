@@ -1,4 +1,4 @@
-﻿/* 机器翻译模块：MyMemory（无需密钥，浏览器直连）
+/* 机器翻译模块：MyMemory（无需密钥，浏览器直连）
    - 只在没有人工语言包的语言上使用
    - 结果按语言缓存在 localStorage，避免重复请求
    - 失败则回退英文，不影响页面可用性 */
@@ -44,7 +44,7 @@ window.MT = (function(){
     if (FAILED[lang]) return Promise.resolve(dict);
 
     var idx = 0, done = 0, failed = 0;
-    var LIMIT = 5;
+    var LIMIT = 8;
 
     function worker(){
       if (idx >= todo.length) return Promise.resolve();
@@ -91,6 +91,7 @@ window.MT = (function(){
   }
 
   return {
+    peek: function(l){ return load(l); },
     reverse: reverse,
     packed: function(lang){ return Object.keys(load(lang)).length > 0; },
     failed: function(lang){ return !!FAILED[lang]; },

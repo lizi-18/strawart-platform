@@ -46,8 +46,12 @@ function hero(p) {
   <div class="bg" style="background-image:url('${p.img}')"></div>
   <div class="veil"></div>
   <div class="wrap">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <span class="seal">麦</span><span class="vtext" style="font-size:11px">非 遗 手 作</span>
+    </div>
     <div class="kicker">${p.kicker}</div>
     <h1>${p.title}</h1>
+    <div class="rui" style="max-width:220px;margin:6px 0 16px"></div>
     <p>${p.sub}</p>
     ${p.meta ? `<div class="hero-meta">${p.meta.map(([b, s]) => `<div><b>${b}</b>${s}</div>`).join('')}</div>` : ''}
   </div>
@@ -124,6 +128,7 @@ function scripts() {
 <script src="assets/i18n-extra.js"></script>
 <script src="assets/mt.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/site-extra.js"></script>
 </body></html>`;
 }
 
@@ -173,6 +178,13 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
       ])}<div style="height:26px"></div>
       <div class="wrap reveal" style="text-align:center"><a class="btn btn-gold" href="value.html">看价值怎么算
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>`
+  + `<section class="sec"><div class="wrap">
+      <div class="sec-head reveal"><div class="eyebrow">全球交付 / GLOBAL MAP</div>
+        <h2>一张地图，看我们能发到哪</h2>
+        <p>从上海 / 宁波出港，10 个主要市场常走；点节点看时效。</p></div>
+      <div style="height:26px"></div>
+      <div class="map-wrap reveal" id="worldMap"></div>
+    </div></section>`
   + cta('从一张参考图，到一件能上架的商品', '给我们参考图或品牌 VI，48 小时内出构图方案与报价，2 天出样、7 天出货。', 'custom.html', '开始定制')
   + footer() + scripts();
 
@@ -314,10 +326,11 @@ const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山
         </div>
       </div>
       <div class="masonry" id="wall">
-        ${WORKS.map(([img, zh, sub, size, price, theme, cat], i) => `<a class="pic reveal" href="custom.html?theme=${theme}" data-cat="${cat}">
+        ${WORKS.map(([img, zh, sub, size, price, theme, cat], i) => `<figure class="pic reveal" data-cat="${cat}"
+            data-lb="${img}" data-title="${zh}" data-sub="${size} · $${price} · 点击右下角进入定制">
           <img src="${img}" alt="${zh}" loading="lazy"><div class="shade"></div>
-          <figcaption><b>${zh}</b><span>${size} · $${price}</span></figcaption>
-        </a>`).join('')}
+          <figcaption><b>${zh}</b><a href="custom.html?theme=${theme}" style="color:#f0c778;text-decoration:none;white-space:nowrap" onclick="event.stopPropagation()">定制 →</a></figcaption>
+        </figure>`).join('')}
       </div>
       <p style="margin-top:20px;font-size:11.5px;color:rgba(240,226,199,.45)">
         标「来源：公开报道 / 图库」的是网络实拍，仅作材质与题材示意；带作品名的是工坊在制版式。点击任意一幅可进入定制并自动选中对应题材。</p>
@@ -403,6 +416,12 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
           ${[['peony', '金牡丹'], ['crane', '双鹤朝阳'], ['koi', '锦鲤静水'], ['moon', '山月']]
             .map(([k, n], i) => `<button class="opt${i === 0 ? ' on' : ''}" type="button" data-theme="${k}" data-name="${n}" aria-pressed="${i === 0}">${n}</button>`).join('')}
         </div>
+        <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost" type="button" id="t2iBtn" style="padding:8px 14px;font-size:12.5px">
+            <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.4"/></svg>
+            用一句话生成构图草案</button>
+          <span style="font-size:11px;color:rgba(240,226,199,.42)">本地生成，仅用于对齐构图</span>
+        </div>
 
         <div style="font-size:12px;font-weight:600;color:rgba(240,226,199,.75);margin:18px 0 9px">尺寸</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -486,6 +505,33 @@ const support = head('服务与物流 · 麦秆画 | STRAW ART ATELIER', '常见
          ['预约验厂', '看选秆、剖切与拼贴现场', '预约视频时间']]
         .map(([t, s, a]) => `<div class="card reveal"><div class="pad"><h3>${t}</h3><p>${s}</p>
           <span class="tagline">${a}</span></div></div>`).join('')}
+    </div></section>`
+  + `<section class="sec-tight"><div class="wrap grid g2" style="align-items:start;gap:26px">
+      <div class="card reveal" style="padding:24px">
+        <div class="eyebrow">询价 / ENQUIRY</div>
+        <h2 style="font-family:var(--serif);font-size:24px;margin:12px 0 6px;color:#fdf3dd">留个需求，24h 内报价</h2>
+        <p style="font-size:12px;color:rgba(240,226,199,.55);margin-bottom:18px">带 * 为必填；邮箱会用来回传正式报价单。</p>
+        <form data-validate novalidate>
+          <div class="field2"><label>称呼 *</label><input name="name" required placeholder="怎么称呼你"><div class="err">请填写称呼</div></div>
+          <div class="field2"><label>邮箱 *</label><input name="email" required data-rule="email" placeholder="you@company.com"><div class="err">邮箱格式看起来不对</div></div>
+          <div class="field2"><label>数量 *</label><input name="qty" required data-rule="num" placeholder="例如 50"><div class="err">请填数字（1–999999）</div></div>
+          <div class="field2"><label>用途 / 目的国</label><textarea name="note" rows="3" placeholder="例如：企业年礼，美国，需要 DDP"></textarea></div>
+          <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">提交询价</button>
+        </form>
+        <div class="ok-banner" style="margin-top:12px">已收到 ✅ 我们会在 24 小时内把报价单发到你的邮箱（演示站点不会真的发送）。</div>
+      </div>
+      <div class="card reveal" style="padding:24px">
+        <div class="eyebrow">常见问题 / FAQ</div>
+        <h2 style="font-family:var(--serif);font-size:24px;margin:12px 0 6px;color:#fdf3dd">先看这几条</h2>
+        <div class="acc">
+          ${[['最小起订量是多少？可以只买一件吗？', '可以。1 件即可下单；样品 1–3 件走国际小包或快递到付。批量建议 20 件以上，能明显摊薄头程与关税。'],
+             ['从确认设计到收到货要多久？', '标准 7–15 天：打样 2 天、制作 3–6 天、装裱质检 1 天、国际运输 3–7 天。旺季建议多留 5 天。'],
+             ['运费和关税怎么算？能做 DDP 吗？', '空运按实际重量计；我们可做 DDP 双清包税到门，也可按 FOB/CIF 交给你的货代。'],
+             ['能按我们的品牌做联名与包装吗？', '支持 OEM/ODM：定制礼盒、品牌卡、吊牌、条码与说明书，联名最小量 50 件。'],
+             ['会褪色、生虫或受潮吗？', '经蒸煮防蛀、定型与水性涂层，避直射光可存数十年；5 年质保，含一次免费修复。']]
+            .map(([q, a]) => `<details><summary>${q}</summary><div class="ans">${a}</div></details>`).join('')}
+        </div>
+      </div>
     </div></section>`
   + split('assets/web/n4.jpg', '包装与运输 / PACKING', '轻、薄、抗摔，才好发国际',
       '<p>单幅 1.2kg 起，平装纸箱 + 蜂窝板 + 四角护角；玻璃类画框会换亚克力，避免运输破损。</p>'

@@ -73,6 +73,7 @@
 
   function collect(){
     var out = [];
+    var order = [];
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, null, false);
     var el;
     while ((el = walker.nextNode())) {
@@ -82,9 +83,11 @@
       if (t.length < 2) continue;
       if (!/[\u4e00-\u9fff]/.test(t)) continue;
       el.__zh = el.__zh || t;
-      if (out.indexOf(t) === -1) out.push(t);
+      if (out.indexOf(t) === -1) { out.push(t); order.push({ t: t, y: el.getBoundingClientRect().top }); }
     }
-    return out;
+    // 视口内的先译，滚动到哪译到哪
+    order.sort(function(a, b){ return a.y - b.y; });
+    return order.map(function(o){ return o.t; }).slice(0, 90);
   }
 
   function applyDict(lang){
@@ -107,16 +110,29 @@
     if (lab) lab.textContent = label();
     var note = $('#langNote');
     if (lang === 'zh') { applyDict('zh'); if (note) note.textContent = ''; return; }
-    if (PAGE_DICT[lang]) { applyDict(lang); if (note) note.textContent = '已使用缓存译文'; return; }
     if (!window.MT) return;
-    var list = collect();
-    if (note) note.textContent = '机器翻译中 0/' + list.length;
-    window.MT.translate(list, lang, function(done, total){
-      if (note) note.textContent = '机器翻译中 ' + done + '/' + total + ' …';
-    }).then(function(dict){
-      PAGE_DICT[lang] = dict;
+    // 先把已有缓存立刻铺上去（毫秒级），再后台补缺
+    var cached = window.MT.peek ? window.MT.peek(lang) : {};
+    if (Object.keys(cached).length) {
+      PAGE_DICT[lang] = Object.assign({}, cached, PAGE_DICT[lang] || {});
       applyDict(lang);
-      if (note) note.textContent = window.MT.failed(lang) ? '翻译服务不可用，已保留中文' : '机器翻译完成 · 可再次切换即时生效';
+      if (note) note.textContent = '已应用本地缓存 · 后台补齐中';
+    }
+    var list = collect();
+    var missing = list.filter(function(k){ return !(PAGE_DICT[lang] && PAGE_DICT[lang][k]); });
+    if (!missing.length) { if (note) note.textContent = '已全部命中缓存'; return; }
+    if (note) note.textContent = '翻译中 0/' + missing.length;
+    window.MT.translate(missing, lang, function(done, total){
+      // 边翻边上屏
+      var c2 = window.MT.peek ? window.MT.peek(lang) : {};
+      PAGE_DICT[lang] = Object.assign({}, c2, PAGE_DICT[lang] || {});
+      applyDict(lang);
+      if (note) note.textContent = '翻译中 ' + done + '/' + total + ' …';
+    }).then(function(){
+      var c3 = window.MT.peek ? window.MT.peek(lang) : {};
+      PAGE_DICT[lang] = Object.assign({}, c3, PAGE_DICT[lang] || {});
+      applyDict(lang);
+      if (note) note.textContent = window.MT.failed(lang) ? '翻译服务不可用，已保留中文' : '翻译完成 · 下次切换秒开';
     });
   }
 

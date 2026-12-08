@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 
 const NAV = [
   ['index.html', '首页'], ['story.html', '品牌'], ['craft.html', '工艺'],
-  ['gallery.html', '作品'], ['value.html', '价值'], ['custom.html', '定制'], ['support.html', '服务']
+  ['gallery.html', '作品'], ['value.html', '价值'], ['experience.html', '体验'], ['custom.html', '定制'], ['support.html', '服务']
 ];
 
 const BRAND_SVG = `<svg viewBox="0 0 44 44" aria-hidden="true">
@@ -190,6 +190,8 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
           <p style="color:var(--mute);font-size:14px;line-height:1.95">
             六段实拍：选秆、剖切、分色、烫色、拼贴、装裱。慢看一遍，就明白它为什么快不起来。</p>
           <div class="vcr chapters" id="vcrChapters" style="margin-top:20px"></div>
+          <div style="margin-top:18px"><a class="btn btn-ink" href="experience.html">亲手做一幅
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
           <p style="margin-top:18px;font-size:11px;color:var(--mute-2)">由工坊实拍序列合成 · 无配音，可循环播放</p>
         </div>
         <div class="vcr reveal">

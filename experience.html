@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>亲手做一幅 · 麦秆画体验工坊</title>
+<meta name="description" content="跟着匠人做一幅麦秆画：选秆、剖切、分色、烫色、拼贴、装裱，六步亲手完成，最后生成你的编号证书。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/workshop.css">
+</head>
+<body>
+
+<header class="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="11" fill="#1a1309" stroke="#c08a2c" stroke-opacity=".6"/><path d="M22 35V13" stroke="#e6bd72" stroke-width="1.8" stroke-linecap="round"/><path d="M22 20c-4.4-.6-7-3.2-7.6-7.2 4.4.4 7 3 7.6 7.2Z" fill="#e6bd72"/><path d="M22 20c4.4-.6 7-3.2 7.6-7.2-4.4.4-7 3-7.6 7.2Z" fill="#f2ce8b"/><circle cx="22" cy="11.4" r="1.5" fill="#f7dfae"/></svg>
+    <span><b>麦秆画</b><span>STRAW ART ATELIER</span></span>
+  </a>
+  <nav class="nav" aria-label="主导航">
+    <a href="index.html">首页</a>
+    <a href="story.html">品牌</a>
+    <a href="craft.html">工艺</a>
+    <a href="gallery.html">作品</a>
+    <a href="value.html">价值</a>
+    <a href="experience.html" aria-current="page">体验</a>
+    <a href="custom.html">定制</a>
+    <a href="support.html">服务</a>
+  </nav>
+  <div class="hdr-acts">
+    <button class="pill-btn" type="button" onclick="document.querySelector('.chat-btn')&&document.querySelector('.chat-btn').click()">客服</button>
+    <a class="pill-btn dark" href="custom.html">在线定制</a>
+    <button class="burger" type="button" aria-label="菜单"><i></i><i></i><i></i></button>
+  </div>
+</div></header>
+
+<div class="xh">
+  <div class="xh-top">
+    <div>
+      <div class="kicker">体验工坊 / HANDS-ON</div>
+      <h1 style="font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);font-weight:500;margin:10px 0 6px">亲手做一幅麦秆画</h1>
+      <p style="font-size:13.5px;color:var(--mute)">六步，跟着匠人做一遍。做完会生成一张属于你的编号证书。</p>
+    </div>
+    <div class="xh-steps" id="steps"></div>
+  </div>
+  <div class="xh-prog"><i id="prog"></i></div>
+
+  <div class="xh-body">
+    <div class="stage-card">
+      <div class="k" id="stageK">STEP 01 · 选材</div>
+      <h2 id="stageTitle">挑两根能用的麦秆</h2>
+      <p class="sub" id="stageSub">只取麦秆中段：笔直、无节疤、颜色均匀。点选两根合格的。</p>
+      <div class="work" id="work"></div>
+      <div class="hintbar"><span id="hint">提示：弯曲或有黑节的那几根要淘汰</span><span id="counter"></span></div>
+    </div>
+
+    <aside class="xh-side">
+      <h3>这一步在做什么</h3>
+      <p id="sideText">麦收后的秸秆不能直接用。要选当年新麦秆的中段，剖开才有均匀的光泽。</p>
+      <div class="fact"><b>真实工序</b><span id="sideFact">300–1200 片 / 幅</span></div>
+      <div class="fact"><b>匠人</b><span>王砚秋 · 省级传承人</span></div>
+      <div class="fact" style="border-top:0;padding-top:0"><a href="craft.html" style="color:var(--gold)">看完整工艺 →</a></div>
+    </aside>
+  </div>
+</div>
+
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-btm" style="margin-top:0;border-top:0;padding-top:0">
+    <span>© 2025 STRAW ART ATELIER · 体验工坊（演示）</span>
+    <span><a href="index.html" style="display:inline">返回首页</a></span>
+  </div>
+</div></footer>
+
+<div class="toast2" id="toast"></div>
+
+<script src="assets/languages.js"></script>
+<script src="assets/i18n-extra.js"></script>
+<script src="assets/mt.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/site-extra.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var work = $('#work'), stepsEl = $('#steps'), prog = $('#prog');
+  var toastEl = $('#toast');
+  var toastTimer;
+  function toast(t){ toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200); }
+
+  var STEPS = [
+    { k:'01', t:'选材', title:'挑两根能用的麦秆', sub:'只取麦秆中段：笔直、无节疤、颜色均匀。点选两根合格的。',
+      side:'麦收后的秸秆不能直接用。要选当年新麦秆的中段，剖开才有均匀的光泽。', fact:'每幅需 300–1200 片' },
+    { k:'02', t:'剖秆', title:'把麦秆剖成 0.2mm 的条', sub:'按住按钮，让刀口顺着纤维走。剖三刀，得到一束条。',
+      side:'剖歪就废。匠人一刀要剖 4–6 条，厚度约 0.2mm，手指要稳。', fact:'1 根 ≈ 5 条' },
+    { k:'03', t:'分色', title:'按深浅把它们分开', sub:'先点一片，再点相应的色阶槽。六片都要放对。',
+      side:'麦秆天然有色差。匠人按 12 级色阶分拣，同一片花瓣可能用到三种深浅。', fact:'12 级色阶' },
+    { k:'04', t:'烫色', title:'用烙铁烫出明暗', sub:'拖动温度到绿色区间（62–74），再确认。温度过高会焦，过低不上色。',
+      side:'控温是关键。烫出的深浅不是颜料，是麦秆表层被烤出的层次。', fact:'温度 62–74' },
+    { k:'05', t:'拼贴', title:'把花瓣一片片贴上去', sub:'点虚线圆圈，从暗部往亮部逐片贴上六片花瓣。',
+      side:'暗部先贴、亮部后压。每贴一层都要压平定型，否则日后会起翘。', fact:'压平定形' },
+    { k:'06', t:'装裱', title:'选一个框', sub:'简装 / 实木 / 亚克力悬浮，三种观感不同。选一个完成。',
+      side:'无酸卡纸隔离、防潮背板，出口前四角加固——装裱决定它能存多久。', fact:'5 年质保' },
+    { k:'07', t:'证书', title:'生成你的编号证书', sub:'写上名字，工坊会为这幅作品出一张证书：产地、匠人、日期。',
+      side:'每幅作品都有编号与证书，这是它能被收藏、被复述的原因。', fact:'一物一版' }
+  ];
+
+  var state = { i:0, stalks:0, cuts:0, sorted:0, temp:50, placed:0, frame:'wood', name:'' };
+
+  /* ---------- 顶部步骤 ---------- */
+  function paintSteps(){
+    stepsEl.innerHTML = STEPS.map(function(s, i){
+      var cls = i === state.i ? 'on' : (i < state.i ? 'done' : '');
+      return '<span class="' + cls + '">' + s.k + ' ' + s.t + '</span>';
+    }).join('');
+    prog.style.width = ((state.i) / (STEPS.length - 1) * 100) + '%';
+    var s = STEPS[state.i];
+    $('#stageK').textContent = 'STEP ' + s.k + ' · ' + s.t;
+    $('#stageTitle').textContent = s.title;
+    $('#stageSub').textContent = s.sub;
+    $('#sideText').textContent = s.side;
+    $('#sideFact').textContent = s.fact;
+    $('#counter').textContent = (state.i + 1) + ' / ' + STEPS.length;
+  }
+  function next(){ if(state.i < STEPS.length - 1){ state.i++; render(); } }
+  function render(){ paintSteps(); (RENDER[state.i] || function(){})(); }
+
+  /* ---------- 各步交互 ---------- */
+  var RENDER = [];
+
+  RENDER[0] = function(){
+    var stalks = [
+      { ok:true,  label:'中段 · 笔直', lean:0,  knot:false },
+      { ok:false, label:'弯曲', lean:22, knot:false },
+      { ok:true,  label:'中段 · 均匀', lean:3,  knot:false },
+      { ok:false, label:'有节疤', lean:6,  knot:true }
+    ];
+    work.innerHTML = '<div class="stalks">' + stalks.map(function(s, i){
+      return '<div class="stalk" data-i="' + i + '" data-ok="' + (s.ok ? 1 : 0) + '">'
+        + '<svg viewBox="0 0 60 100" aria-hidden="true">'
+        + '<g transform="rotate(' + s.lean + ' 30 95)">'
+        + '<rect x="27" y="8" width="6" height="86" rx="3" fill="#dfbb7a"/>'
+        + '<rect x="28.6" y="8" width="1.6" height="86" fill="#fff6dd" opacity=".7"/>'
+        + (s.knot ? '<circle cx="30" cy="46" r="4.2" fill="#7a4a12"/>' : '')
+        + '</g></svg><b>' + s.label + '</b></div>';
+    }).join('') + '</div>';
+    var picked = 0;
+    work.querySelectorAll('.stalk').forEach(function(el){
+      el.addEventListener('click', function(){
+        if(el.dataset.ok === '1'){
+          el.classList.add('right');
+          picked++;
+          if(picked >= 2){ toast('选好了：中段笔直的两根'); setTimeout(next, 500); }
+        } else {
+          el.classList.add('wrong');
+          setTimeout(function(){ el.classList.remove('wrong'); }, 420);
+          toast(el.textContent.indexOf('弯曲') > -1 ? '弯曲的剖出来厚度不均' : '有节疤的地方会断');
+        }
+      });
+    });
+  };
+
+  RENDER[1] = function(){
+    work.innerHTML = '<div class="split-wrap"><div class="blade"><div class="cut" id="cut"></div></div>'
+      + '<button class="hold-btn" id="hold">按住剖开（0 / 3）</button></div>';
+    var hold = $('#hold'), cut = $('#cut'), t = null, p = 0, done = 0;
+    function start(e){
+      e.preventDefault();
+      if(done >= 3) return;
+      t = setInterval(function(){
+        p = Math.min(100, p + 6);
+        cut.style.width = (p * 0.9) + '%';
+        if(p >= 100){
+          clearInterval(t); p = 0; done++;
+          cut.style.width = (done * 30) + '%';
+          hold.textContent = '按住剖开（' + done + ' / 3）';
+          if(done >= 3){ hold.disabled = true; toast('三刀剖完，条厚均匀'); setTimeout(next, 600); }
+        }
+      }, 40);
+    }
+    function stop(){ clearInterval(t); if(done < 3 && p > 0){ p = 0; cut.style.width = (done * 30) + '%'; } }
+    hold.addEventListener('mousedown', start);
+    hold.addEventListener('touchstart', start, { passive:false });
+    ['mouseup','mouseleave','touchend'].forEach(function(ev){ hold.addEventListener(ev, stop); });
+  };
+
+  RENDER[2] = function(){
+    var pieces = [
+      { v:'浅', bg:'#f3e2bb' }, { v:'中', bg:'#d9b977' }, { v:'深', bg:'#8a5a12' },
+      { v:'浅', bg:'#efd9ab' }, { v:'中', bg:'#cfa863' }, { v:'深', bg:'#6b4210' }
+    ];
+    var bins = [ { v:'浅', want:'浅' }, { v:'中', want:'中' }, { v:'深', want:'深' } ];
+    work.innerHTML = '<div class="sort-row">' + pieces.map(function(p, i){
+      return '<div class="piece" data-i="' + i + '" data-v="' + p.v + '" style="background:' + p.bg + '"></div>';
+    }).join('') + '</div><div class="bins">' + bins.map(function(b){
+      return '<div class="bin" data-want="' + b.want + '"><b>' + b.v + ' 色阶</b><div class="count">0</div></div>';
+    }).join('') + '</div>';
+    var sel = null, placed = 0, counts = { '浅':0,'中':0,'深':0 };
+    work.querySelectorAll('.piece').forEach(function(el){
+      el.addEventListener('click', function(){
+        work.querySelectorAll('.piece').forEach(function(x){ x.classList.remove('sel'); });
+        el.classList.add('sel'); sel = el;
+      });
+    });
+    work.querySelectorAll('.bin').forEach(function(bin){
+      bin.addEventListener('click', function(){
+        if(!sel){ toast('先点一片麦秆，再点色阶槽'); return; }
+        if(sel.dataset.v === bin.dataset.want){
+          sel.classList.add('gone'); sel.classList.remove('sel');
+          counts[bin.dataset.want]++;
+          bin.querySelector('.count').textContent = counts[bin.dataset.want];
+          bin.classList.add('ok');
+          setTimeout(function(){ bin.classList.remove('ok'); }, 400);
+          sel = null; placed++;
+          if(placed >= 6){ toast('分色完成：浅 2 / 中 2 / 深 2'); setTimeout(next, 500); }
+        } else {
+          bin.classList.add('err');
+          setTimeout(function(){ bin.classList.remove('err'); }, 400);
+          toast('这片比这一档' + (sel.dataset.v === '浅' ? '更浅' : '更深'));
+        }
+      });
+    });
+  };
+
+  RENDER[3] = function(){
+    work.innerHTML = '<div class="iron"><div><div class="iron-bar">'
+      + '<div class="zone" style="left:62%;width:12%"></div><div class="knob" id="knob" style="left:50%"></div></div>'
+      + '<input type="range" id="temp" min="0" max="100" value="50" aria-label="温度">'
+      + '<div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--mute-2);margin-top:6px"><span>常温</span><span>焦</span></div></div>'
+      + '<div class="swatch" id="sw"></div></div>'
+      + '<div style="margin-top:18px"><button class="btn btn-ink" id="confirm">确认温度</button></div>';
+    var temp = $('#temp'), kn = $('#knob'), sw = $('#sw');
+    function paint(){
+      var v = +temp.value;
+      kn.style.left = v + '%';
+      var t = v / 100;
+      var r = Math.round(243 - t * 130), g = Math.round(230 - t * 150), b = Math.round(210 - t * 170);
+      sw.style.background = 'rgb(' + r + ',' + g + ',' + b + ')';
+      state.temp = v;
+    }
+    temp.addEventListener('input', paint); paint();
+    $('#confirm').addEventListener('click', function(){
+      if(state.temp >= 62 && state.temp <= 74){ toast('温度正好，烫出第 4 级明暗'); setTimeout(next, 400); }
+      else toast(state.temp < 62 ? '温度太低，烫不上色' : '温度太高，边缘会焦');
+    });
+  };
+
+  RENDER[4] = function(){
+    var pos = [[50,38],[38,46],[62,46],[42,58],[58,58],[50,50]];
+    var sizes = [26,24,24,22,22,18];
+    work.innerHTML = '<div class="canvas" id="cv"></div>';
+    var cv = $('#cv');
+    cv.innerHTML = pos.map(function(p, i){
+      return '<div class="ghost" data-i="' + i + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + sizes[i] + '%;aspect-ratio:1;margin-left:-' + (sizes[i] / 2) + '%;margin-top:-' + (sizes[i] / 2) + '%"><span>' + (i + 1) + '</span></div>';
+    }).join('');
+    var placed = 0;
+    cv.querySelectorAll('.ghost').forEach(function(g){
+      g.addEventListener('click', function(){
+        if(g.classList.contains('placed')) return;
+        g.classList.add('placed');
+        g.style.transform = 'translate(-50%,-50%) scale(.9)';
+        setTimeout(function(){ g.style.transform = 'translate(-50%,-50%) scale(1)'; }, 180);
+        placed++;
+        if(placed >= 6){ toast('六片贴完，压平定形'); setTimeout(next, 600); }
+      });
+    });
+  };
+
+  RENDER[5] = function(){
+    var frames = [
+      { id:'none', t:'简装 · 无框', pad:'6%', shadow:'0 8px 18px -10px rgba(60,40,15,.55)' },
+      { id:'wood', t:'实木框', pad:'12%', shadow:'0 14px 26px -12px rgba(60,40,15,.7)' },
+      { id:'float', t:'亚克力悬浮', pad:'16%', shadow:'0 18px 34px -14px rgba(60,40,15,.75)' }
+    ];
+    work.innerHTML = '<div class="frames-row">' + frames.map(function(f, i){
+      return '<div class="frame-opt" data-id="' + f.id + '" aria-pressed="' + (i === 1) + '">'
+        + '<div class="prev" style="padding:' + f.pad + '"><img src="assets/works/mudan.jpg" alt="装裱预览" style="box-shadow:' + f.shadow + '"></div>'
+        + '<b>' + f.t + '</b></div>';
+    }).join('') + '</div>';
+    work.querySelectorAll('.frame-opt').forEach(function(el){
+      el.addEventListener('click', function(){
+        work.querySelectorAll('.frame-opt').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+        el.setAttribute('aria-pressed','true');
+        state.frame = el.dataset.id;
+        toast('已选：' + el.querySelector('b').textContent);
+        setTimeout(next, 500);
+      });
+    });
+  };
+
+  RENDER[6] = function(){
+    var no = 'MG' + String(Math.floor(Math.random() * 9000) + 1000);
+    var d = new Date();
+    var date = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    var frameName = { none:'简装', wood:'实木框', float:'亚克力悬浮' }[state.frame];
+    work.innerHTML = '<div class="cert" id="cert" style="display:none">'
+      + '<div class="k" style="color:var(--gold);letter-spacing:.2em">CERTIFICATE OF ORIGIN</div>'
+      + '<h4 style="margin-top:10px">麦秆画作品证书</h4>'
+      + '<div class="big" id="certName">—</div>'
+      + '<p>作品：《向日葵 · 体验版》<br>工艺：手工剖秆 · 12 级分色 · 烫色拼贴<br>装裱：' + frameName + ' ｜ 编号：' + no + '</p>'
+      + '<p style="margin-top:10px">制作：体验者本人 · 指导：王砚秋（省级传承人）<br>产地：河南 濮阳 ｜ ' + date + '</p>'
+      + '<span class="seal">麦</span></div>'
+      + '<div id="nameForm" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">'
+      + '<input id="nm" placeholder="写上你的名字" style="flex:1;min-width:180px;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--ink);background:#fff;outline:none">'
+      + '<button class="btn btn-ink" id="mk">生成证书</button></div>'
+      + '<div id="after" style="display:none;margin-top:16px;display:none;gap:10px;flex-wrap:wrap">'
+      + '<a class="btn btn-gold" href="custom.html">定制同款</a>'
+      + '<button class="btn btn-ghost" id="again" type="button">再做一次</button></div>';
+    $('#mk').addEventListener('click', function(){
+      var v = ($('#nm').value || '').trim();
+      if(v.length < 2){ toast('名字至少两个字'); return; }
+      state.name = v;
+      $('#certName').textContent = v;
+      $('#cert').style.display = 'block';
+      $('#nameForm').style.display = 'none';
+      var after = $('#after'); after.style.display = 'flex';
+      $('#again').addEventListener('click', function(){ location.reload(); });
+      toast('证书已生成：' + no);
+    });
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>

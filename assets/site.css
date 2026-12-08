@@ -543,3 +543,81 @@ body::before{
 .art-picker button img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
 .art-picker button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px rgba(36,31,22,.18)}
 @media(max-width:620px){ .room-stage .art-frame{width:38%} }
+
+/* ================= 可读性修正 + 背景层次 ================= */
+:root{
+  --ink:#1a160f;
+  --ink-2:#2b251c;
+  --mute:#453d30;
+  --mute-2:#615845;
+  --gold:#8a6524;
+  --gold-2:#a9834a;
+  --line:rgba(110,84,40,.2);
+  --line-2:rgba(110,84,40,.34);
+}
+
+/* 纸张底色：暖米 → 淡青 → 微胭脂，三色过渡不再单调 */
+body{
+  background:
+    radial-gradient(1100px 700px at 88% -10%, rgba(240,220,180,.55), transparent 62%),
+    radial-gradient(900px 640px at -8% 18%, rgba(214,228,214,.45), transparent 66%),
+    radial-gradient(760px 560px at 96% 76%, rgba(240,214,204,.4), transparent 68%),
+    linear-gradient(168deg,#f9f4e8 0%, #f3ecdc 38%, #eee6d4 62%, #f7f1e3 100%);
+}
+body::before{
+  background-image:
+    radial-gradient(880px 620px at 86% -8%, rgba(238,206,150,.55), transparent 60%),
+    radial-gradient(700px 520px at 6% 16%, rgba(206,220,206,.5), transparent 64%),
+    radial-gradient(620px 460px at 52% 108%, rgba(200,216,206,.42), transparent 66%),
+    radial-gradient(500px 380px at 98% 60%, rgba(232,198,188,.42), transparent 70%),
+    url("web/g6.jpg");
+  opacity:.11;
+}
+body::after{
+  background:
+    repeating-linear-gradient(99deg, rgba(140,104,52,.06) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(9deg, rgba(110,84,40,.045) 0 1px, transparent 1px 13px),
+    linear-gradient(180deg, rgba(252,248,240,.35), rgba(240,232,216,.55));
+}
+
+/* 首屏：文字下方更实的纸白 */
+.page-hero .veil{
+  background:
+    radial-gradient(120% 100% at 12% 4%, rgba(255,254,250,1), rgba(255,253,247,.97) 30%, rgba(251,247,238,.78) 56%, rgba(248,244,234,.4)),
+    linear-gradient(180deg, rgba(250,246,237,.8), rgba(246,240,228,.96) 70%, var(--paper));
+}
+.page-hero h1{color:#16120c}
+.page-hero p{color:#3f382a}
+.kicker{color:#7a5a20}
+
+/* 文字统一加深 */
+.sec-head h2,.card h3,.step-panel h3,.cta-band h2,.modal h3{color:#1a160f}
+.sec-head p,.card p,.step-panel p,.step-list li,.tl-item p,.modal p.hint{color:#453d30}
+.eyebrow{color:#7a5a20}
+.eyebrow::before{background:#8a6524}
+.stats span,.hero-meta div,.ftr p,.ftr a,.ftr span,.val-foot,.works-foot,.wall-foot{color:#5c5342}
+.tbl td{color:#3f382a}
+.tbl thead th{color:#5c5342}
+.pill-btn{color:#2b251c}
+.nav a{color:#3f382a}
+.nav a:hover,.nav a[aria-current="page"]{color:#14100a}
+.map-svg .pin text{fill:#3f382a}
+.room-tag{background:rgba(20,15,8,.62)}
+.pic figcaption{color:#fff8e8}
+.pic figcaption b{color:#fffdf5}
+
+/* 分区色带：让页面有呼吸，不整片一个色 */
+section.sec:nth-of-type(3n+2){
+  background:linear-gradient(180deg, rgba(226,236,226,.5), rgba(244,238,226,.25));
+  border-top:1px solid rgba(110,84,40,.1);
+  border-bottom:1px solid rgba(110,84,40,.1);
+}
+section.sec:nth-of-type(3n+3){
+  background:linear-gradient(180deg, rgba(244,232,224,.42), rgba(248,242,232,.2));
+}
+.cta-band{
+  background:
+    radial-gradient(720px 320px at 50% 0%, rgba(236,214,172,.6), transparent 62%),
+    linear-gradient(180deg,rgba(252,248,240,.9),rgba(242,234,220,.95));
+}
+.ftr{background:linear-gradient(180deg,rgba(240,232,216,.7),rgba(230,220,200,.9))}

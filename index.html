@@ -884,7 +884,36 @@ html[data-theme="gold"] .lang-btn{background:rgba(255,255,255,.05);border-color:
 html[data-theme="gold"] .lang-btn[data-lang="zh"] b[data-k="zh"],
 html[data-theme="gold"] .lang-btn[data-lang="en"] b[data-k="en"]{background:#e6bd72;color:#17110a}
 html[data-theme="gold"] .mnav{background:rgba(12,9,4,.9);border-bottom-color:rgba(228,181,95,.18)}
-.lang-sel{max-width:118px;padding:7px 26px 7px 12px;font-weight:600}
+.lang-pick{position:relative}
+.lang-cur{display:inline-flex;align-items:center;gap:5px;max-width:128px;padding:7px 10px 7px 12px;font-weight:600;white-space:nowrap}
+.lang-cur span{overflow:hidden;text-overflow:ellipsis;max-width:96px}
+.lang-cur svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7;flex:0 0 auto}
+.lang-panel{
+  position:absolute;right:0;top:calc(100% + 10px);width:min(340px,88vw);max-height:min(60vh,460px);
+  display:none;flex-direction:column;z-index:120;
+  background:rgba(16,11,5,.97);border:1px solid rgba(228,181,95,.32);border-radius:14px;
+  box-shadow:0 24px 60px -22px rgba(0,0,0,.95);overflow:hidden;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.lang-panel.open{display:flex}
+.lang-search{
+  border:0;border-bottom:1px solid rgba(228,181,95,.2);background:rgba(0,0,0,.35);
+  color:#f8eeda;padding:12px 14px;font-size:13px;outline:none;
+}
+.lang-search::placeholder{color:rgba(240,226,199,.42)}
+.lang-list{overflow-y:auto;padding:6px}
+.lang-item{
+  display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;
+  padding:8px 10px;border-radius:8px;border:0;background:transparent;
+  color:#efdcb8;font-size:13px;cursor:pointer;
+}
+.lang-item small{margin-left:auto;font-size:10.5px;color:rgba(240,226,199,.45)}
+.lang-item:hover,.lang-item:focus{background:rgba(228,181,95,.16);outline:none}
+.lang-item[aria-selected="true"]{background:rgba(228,181,95,.26);color:#ffe9c2}
+.lang-note{
+  padding:8px 12px;font-size:10.5px;color:rgba(240,226,199,.5);
+  border-top:1px solid rgba(228,181,95,.16);min-height:30px;line-height:1.5;
+}
 html[data-theme="gold"] .lang-sel{color:#f0d6a4;border-color:rgba(228,181,95,.34)}
 @media(max-width:760px){ .nav-acts #curSel{display:none} .lang-sel{max-width:104px;padding:6px 20px 6px 9px;font-size:12px} }
 html[data-theme="gold"] .mnav a{background:rgba(255,255,255,.05);border-color:rgba(228,181,95,.25);color:#e3d2b0}
@@ -1142,14 +1171,17 @@ html[data-theme="gold"] .wall-grid,html[data-theme="gold"] .works-grid{position:
       <a href="#service">客服</a>
     </nav>
     <div class="nav-acts">
-      <select class="cur lang-sel" id="langSel" aria-label="Language / 语言">
-        <option value="zh">中文</option>
-        <option value="en">English</option>
-        <option value="ja">日本語</option>
-        <option value="ko">한국어</option>
-        <option value="es">Español</option>
-        <option value="fr">Français</option>
-      </select>
+      <div class="lang-pick" id="langPick">
+        <button class="cur lang-cur" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Language / 语言">
+          <span id="langLabel">中文</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="lang-panel" id="langPanel" role="dialog" aria-label="选择语言 / Select language">
+          <input class="lang-search" id="langSearch" type="search" autocomplete="off" placeholder="搜索语言 / Search / 日本語…" aria-label="搜索语言">
+          <div class="lang-list" id="langList" role="listbox"></div>
+          <div class="lang-note" id="langNote"></div>
+        </div>
+      </div>
       <label class="sr-only" for="curSel" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">结算货币</label>
       <select class="cur" id="curSel" aria-label="结算货币">
         <option value="USD">USD $</option>
@@ -1710,7 +1742,9 @@ html[data-theme="gold"] .wall-grid,html[data-theme="gold"] .works-grid{position:
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/languages.js"></script>
 <script src="assets/i18n-extra.js"></script>
+<script src="assets/mt.js"></script>
 <script>
 /* ============================================================
    国际化 · 多语言（中/英/日/韩/西/法）
@@ -2033,6 +2067,8 @@ window.I18N = (function(){
   var norm = function(s){ return String(s).replace(/\s+/g,' ').trim(); };
 
   var PACKS = window.LANG_PACKS || {};
+  var MT_PACK = {};
+  var MT_BUSY = {};
   if (window.LANG_HTML) {
     Object.keys(window.LANG_HTML).forEach(function(k){
       if (!PACKS[k]) PACKS[k] = {};
@@ -2049,6 +2085,10 @@ window.I18N = (function(){
     var pack = (lang !== 'en' && PACKS[lang]) ? PACKS[lang] : null;
     if (pack) {
       Object.keys(pack).forEach(function(k){ KEYS[norm(k)] = pack[k]; });
+    }
+    var mt = MT_PACK[lang];
+    if (mt) {
+      Object.keys(mt).forEach(function(k){ if (mt[k]) KEYS[norm(k)] = mt[k]; });
     }
   }
 
@@ -2133,13 +2173,42 @@ window.I18N = (function(){
     });
   }
 
+  function machineTranslate(l){
+    if (MT_BUSY[l] || MT_PACK[l]) return;
+    MT_BUSY[l] = true;
+    setNote('机器翻译中… · machine translation');
+    window.MT.translate(window.MT_KEYS, l, function(done, total){
+      setNote('机器翻译中 ' + done + '/' + total + ' …');
+    }).then(function(dict){
+      MT_PACK[l] = dict;
+      if (lang === l) {
+        rebuildKeys();
+        applyHtml();
+        hooks.forEach(function(fn){ try { fn(lang); } catch (e) {} });
+        applyFragments(); applyLeaves(); applyAttrs();
+      }
+      setNote(window.MT.failed(l)
+        ? '翻译服务暂不可用，当前以英文显示 · Machine translation unavailable'
+        : '机器翻译 · 长段落仍为英文 · Machine translated');
+    }).catch(function(){
+      setNote('翻译服务暂不可用，当前以英文显示 · Machine translation unavailable');
+    }).then(function(){ MT_BUSY[l] = false; });
+  }
+  function setNote(t){
+    var n = document.getElementById('langNote');
+    if (n) n.textContent = t;
+  }
+
   function apply(next){
     if (next) lang = next;
     rebuildKeys();
-    document.documentElement.setAttribute('lang', HTML_LANG[lang] || 'en');
+    document.documentElement.setAttribute('lang', HTML_LANG[lang] || lang || 'en');
     document.documentElement.setAttribute('data-lang', lang);
     applyHtml();
     hooks.forEach(function(fn){ try { fn(lang); } catch (e) {} });
+    if (lang !== 'zh' && lang !== 'en' && !PACKS[lang] && window.MT) {
+      machineTranslate(lang);
+    }
     applyFragments();
     applyLeaves();
     applyAttrs();
@@ -2174,6 +2243,8 @@ window.I18N = (function(){
     init: init,
     on: function(fn){ hooks.push(fn); },
     en: function(zh){ return ENKEYS[norm(zh)] || zh; },
+    mt: function(text, l){ return (window.MT ? window.MT.one(text, l) : Promise.resolve(null)); },
+    mtPacked: function(l){ return !!MT_PACK[l]; },
     refresh: function(root){
       if (lang !== 'en') return;
       applyFragments(root || null);
@@ -2899,6 +2970,18 @@ window.I18N = (function(){
       if(/[\u3040-\u30ff]/.test(v)) return 'ja';
       if(/[\uac00-\ud7af]/.test(v)) return 'ko';
       if(/[\u4e00-\u9fff]/.test(v)) return 'zh';
+      var SCRIPTS = [
+        [/[\u0E00-\u0E7F]/, 'th'], [/[\u0600-\u06FF]/, 'ar'], [/[\u0400-\u04FF]/, 'ru'],
+        [/[\u0370-\u03FF]/, 'el'], [/[\u0590-\u05FF]/, 'he'], [/[\u0900-\u097F]/, 'hi'],
+        [/[\u0980-\u09FF]/, 'bn'], [/[\u0B80-\u0BFF]/, 'ta'], [/[\u0C00-\u0C7F]/, 'te'],
+        [/[\u0C80-\u0CFF]/, 'kn'], [/[\u0D00-\u0D7F]/, 'ml'], [/[\u0D80-\u0DFF]/, 'si'],
+        [/[\u1000-\u109F]/, 'my'], [/[\u1780-\u17FF]/, 'km'], [/[\u0E80-\u0EFF]/, 'lo'],
+        [/[\u10A0-\u10FF]/, 'ka'], [/[\u0530-\u058F]/, 'hy'], [/[\u1200-\u137F]/, 'am']
+      ];
+      for (var si = 0; si < SCRIPTS.length; si++) {
+        if (SCRIPTS[si][0].test(v)) return SCRIPTS[si][1];
+      }
+      if(/[^\x00-\x7F]/.test(v)) return uiLang !== 'zh' ? uiLang : 'en';
       var q = v.toLowerCase();
       if(/[ñ¿¡]|precio|cu[aá]nto|m[ií]nimo|gracias|env[ií]o|plazo|muestra/.test(q)) return 'es';
       if(/[çœ]|[éèêà]|combien|prix|d[ée]lai|merci|sur mesure|[ée]chantillon/.test(q)) return 'fr';
@@ -2918,12 +3001,40 @@ window.I18N = (function(){
                    custom:['定制','来图','logo','联名','OEM','ODM','改稿'], sample:['样品','打样','样稿'] }[intent] || [];
       var rule = RULES.find(function(r){ return zhId.some(function(k){ return r.k.indexOf(k) > -1; }); });
       var zhAns = rule ? rule.a : '收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。';
-      if(askLang === 'zh'){ botReply(zhAns); }
-      else { botReply(window.I18N.en(zhAns)); }
+      var enAns = window.I18N.en(zhAns);
+      if(askLang === 'zh'){ botReply(zhAns); return; }
+      if(askLang === 'en'){ botReply(enAns); return; }
+      window.I18N.mt(zhAns, askLang).then(function(tr){ botReply(tr || enAns); });
       return;
     }
+    // 未命中关键词的小语种：先译成中文再判断意图
+    if(!intent && askLang !== 'zh' && askLang !== 'en' && window.MT && window.MT.reverse){
+      var fb0 = '收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。';
+      window.MT.reverse(text, askLang).then(function(zhText){
+        var id2 = null;
+        if(zhText){
+          Object.keys(KW).forEach(function(id){
+            if(id2) return;
+            if(KW[id].some(function(k){ return zhText.indexOf(k) > -1; })) id2 = id;
+          });
+        }
+        var zhId2 = { price:['价格','报价','多少钱','费用','折扣','便宜'], time:['交期','多久','几天','时间','加急'],
+                      moq:['起订','MOQ','最低','一件','少量'], ship:['物流','快递','到哪','追踪','运单','发货','签收'],
+                      custom:['定制','来图','logo','联名','OEM','ODM','改稿'], sample:['样品','打样','样稿'] }[id2] || [];
+        var rule2 = zhId2.length ? RULES.find(function(r){ return zhId2.some(function(k){ return r.k.indexOf(k) > -1; }); }) : null;
+        var ansZh = rule2 ? rule2.a : fb0;
+        window.I18N.mt(ansZh, askLang).then(function(t){ botReply(t || window.I18N.en(ansZh)); });
+      });
+      return;
+    }
+
     if(pack){ botReply(pack.fallback); return; }
-    botReply(tr('收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。'));
+    var fbZh = '收到～这个我先记下来。你可以把「用途 + 数量 + 目的国」发我，我能直接给你一版方案；也可以点下方「转人工」把邮箱留下，跟单顾问 2 小时内（工作日）回复。';
+    if(askLang !== 'zh' && askLang !== 'en'){
+      window.I18N.mt(fbZh, askLang).then(function(t){ botReply(t || window.I18N.en(fbZh)); });
+      return;
+    }
+    botReply(tr(fbZh));
   }
   function openChat(){
     chatPanel.classList.add('open');
@@ -3093,12 +3204,72 @@ window.I18N = (function(){
   })();
 
   /* 语言切换 */
-  const langSel = document.getElementById('langSel');
-  if(langSel){
-    langSel.addEventListener('change', function(){
-      window.I18N.apply(this.value);
+  /* 语言选择：可搜索面板（支持 60+ 语言） */
+  (function(){
+    const LANGS = window.LANGUAGES || [];
+    const pick = document.getElementById('langPick');
+    if(!pick) return;
+    const btn = document.getElementById('langBtn');
+    const panel = document.getElementById('langPanel');
+    const list = document.getElementById('langList');
+    const search = document.getElementById('langSearch');
+    const label = document.getElementById('langLabel');
+    const CURATED = { zh:1, en:1, ja:1, ko:1, es:1, fr:1 };
+
+    function render(q){
+      const s = (q || '').toLowerCase().trim();
+      list.innerHTML = '';
+      const hits = LANGS.filter(function(l){
+        if(!s) return true;
+        return (l.n + ' ' + l.zh + ' ' + l.en + ' ' + l.c).toLowerCase().indexOf(s) > -1;
+      });
+      if(!hits.length){
+        const d = document.createElement('div');
+        d.className = 'lang-note';
+        d.textContent = '没有匹配的语言 · No match';
+        list.appendChild(d);
+        return;
+      }
+      hits.forEach(function(l){
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'lang-item';
+        b.setAttribute('role', 'option');
+        b.setAttribute('aria-selected', window.I18N.lang === l.c ? 'true' : 'false');
+        b.innerHTML = '<span>' + l.n + '</span><small>' + l.zh + (CURATED[l.c] ? '' : ' · MT') + '</small>';
+        b.addEventListener('click', function(){
+          window.I18N.apply(l.c);
+          close();
+        });
+        list.appendChild(b);
+      });
+    }
+    function open(){
+      panel.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      search.value = '';
+      render('');
+      setTimeout(function(){ search.focus(); }, 60);
+    }
+    function close(){
+      panel.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      panel.classList.contains('open') ? close() : open();
     });
-  }
+    search.addEventListener('input', function(){ render(this.value); });
+    document.addEventListener('click', function(e){ if(!pick.contains(e.target)) close(); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+
+    function syncLabel(){
+      const cur = LANGS.filter(function(x){ return x.c === window.I18N.lang; })[0];
+      if(label) label.textContent = cur ? cur.n : window.I18N.lang.toUpperCase();
+    }
+    window.I18N.on(syncLabel);
+    syncLabel();
+  })();
   window.I18N.on(function(){
     renderStep(activeStep);
     renderQuote();

@@ -329,12 +329,13 @@ window.LANG_CHAT = {
 
 /* 关键词：任何语言输入都能命中（与界面语言无关） */
 window.LANG_KEYWORDS = {
-  price:  ['价格','价钱','多少钱','报价','费用','折扣','price','cost','quote','discount','precio','precio?','cuánto','tarif','prix','coût','combien','価格','値段','いくら','見積','가격','얼마','견적','цена','стоимость','сколько'],
-  time:   ['交期','多久','几天','时间','加急','lead','days','delivery time','plazo','cuánto tarda','entrega','délai','combien de temps','納期','何日','いつ','납기','며칠','срок','доставка'],
+  price:  ['ราคา','giá','harga','preis','prezzo','preço','fiyat','цена','قیمت','سعر','कीमत','价格','价钱','多少钱','报价','费用','折扣','price','cost','quote','discount','precio','precio?','cuánto','tarif','prix','coût','combien','価格','値段','いくら','見積','가격','얼마','견적','цена','стоимость','сколько'],
+  time:   ['กำหนดส่ง','bao lâu','berapa lama','lieferzeit','tempo di consegna','prazo de entrega','teslim süresi','срок','تحویل','تسليم','交期','多久','几天','时间','加急','lead','days','delivery time','plazo','cuánto tarda','entrega','délai','combien de temps','納期','何日','いつ','납기','며칠','срок','доставка'],
   moq:    ['起订','最小','一件','少量','moq','minimum','mínimo','mín','quantité','minimum order','moqは','最小ロット','최소','최소주문','минимум','минимальный'],
-  ship:   ['物流','快递','运单','发货','track','shipping','courier','envío','seguimiento','transporteur','expédition','suivi','配送','追跡','発送','배송','추적','доставка','отслеживание'],
+  ship:   ['จัดส่ง','vận chuyển','pengiriman','versand','spedizione','envio','kargo','доставка','ارسال','شحن','物流','快递','运单','发货','track','shipping','courier','envío','seguimiento','transporteur','expédition','suivi','配送','追跡','発送','배송','추적','доставка','отслеживание'],
   custom: ['定制','来图','联名','logo','oem','odm','改稿','custom','bespoke','personaliz','sur mesure','personnalis','オーダー','別注','図案','맞춤','주문 제작','на заказ','логотип'],
-  sample: ['样品','打样','样稿','sample','proof','muestra','échantillon','サンプル','試作','샘플','образец','образцы']
+  sample: ['样品','打样','样稿','sample','proof','muestra','échantillon','サンプル','試作','샘플','образец','образцы',
+           'ตัวอย่าง','mẫu','sampel','numune','عينة','образец','probe','campione']
 };
 /* 首屏与故事标题的整段翻译（保留 <b>/<br>/<em>） */
 window.LANG_HTML = {

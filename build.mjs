@@ -132,6 +132,7 @@ function scripts() {
 <script src="assets/languages.js"></script>
 <script src="assets/i18n-extra.js"></script>
 <script src="assets/mt.js"></script>
+<script src="assets/genart.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/site-extra.js"></script>
 </body></html>`;
@@ -494,6 +495,7 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
             <button class="btn btn-gold" id="genDraft" type="button">生成效果图</button>
+            <button class="btn btn-ghost" id="genDraft2" type="button">生成构图草案</button>
             <button class="btn btn-ghost" id="askMaster" type="button">不满意？直接找传承人</button>
           </div>
           <p style="margin-top:10px;font-size:11px;color:var(--mute-2)">效果图是本地生成的构图草案，用来对齐方向；成品由传承人手工制作，颜色与纹理以实物为准。</p>
@@ -539,6 +541,17 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
           + '<div class="cmp-item"><span>工坊实拍</span><p>'+w.name+' · 由传承人手工制作</p></div>';
       }
       document.getElementById('genDraft').addEventListener('click', gen);
+      var g2 = document.getElementById('genDraft2');
+      if (g2) g2.addEventListener('click', function(){
+        var t = (brief.value || '').trim();
+        if (!t) { brief.focus(); hint.textContent = '先写一句描述'; return; }
+        if (!window.StrawGen) { hint.textContent = '生成器未加载'; return; }
+        setNode(window.StrawGen.render(t));
+        meta.innerHTML = '<b>构图草案已生成</b> · 按你的描述';
+        hint.textContent = '改描述再点一次，会出不同的一张';
+        cmp.innerHTML = '<div class="cmp-item"><span>你的描述</span><p>' + t + '</p></div>'
+          + '<div class="cmp-item"><span>说明</span><p>按描述生成的构图草案，成品由传承人手工拼贴</p></div>';
+      });
       document.querySelectorAll('#briefChips button').forEach(function(b){
         b.addEventListener('click', function(){ brief.value=b.dataset.brief; gen(); });
       });

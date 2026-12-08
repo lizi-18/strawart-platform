@@ -672,3 +672,20 @@ section.sec:nth-of-type(3n+3){
 .real-card .rc-cap b{display:block;font-family:var(--serif);font-size:13px;color:var(--gold-pale);margin-bottom:2px}
 @media(max-width:900px){.real-strip{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.real-strip{grid-template-columns:1fr}}
+
+/* 聊天内生成 */
+.chat-gen{display:flex;gap:8px;padding:10px 11px;border-top:1px solid var(--line);background:#120f0a}
+.chat-gen input{flex:1;border:1px solid var(--line-2);background:rgba(0,0,0,.45);border-radius:9px;
+  padding:9px 11px;color:var(--ink);font-size:12px;outline:none;font-family:inherit}
+.chat-gen input:focus{border-color:var(--gold)}
+.chat-gen button{padding:0 14px;border-radius:9px;border:0;background:linear-gradient(145deg,#e7c287,#a97b34);
+  color:#1b1308;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.msg-art{max-width:92%;padding:10px}
+.msg-art b{display:block;font-size:11px;letter-spacing:.1em;color:var(--gold-2);margin-bottom:6px}
+.msg-art img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;background:#0f0c08}
+.msg-art em{display:block;font-style:normal;font-size:10.5px;color:var(--mute-2);margin-top:6px;line-height:1.6}
+.art-acts{display:flex;gap:6px;margin-top:8px}
+.art-acts button{flex:1;font-size:11px;padding:6px 8px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--ink-2)}
+.art-acts button:hover{border-color:var(--gold);color:var(--gold-2)}
+.chat-bd{max-height:360px}

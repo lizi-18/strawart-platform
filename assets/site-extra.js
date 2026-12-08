@@ -193,6 +193,51 @@
     setTimeout(function(){ if (!shown && !chatPanel.classList.contains('open')) { shown = true; tip.classList.add('show'); } }, 18000);
     tip.addEventListener('click', function(){ tip.classList.remove('show'); chatBtn.click(); });
     var bd = chatPanel.querySelector('.chat-bd');
+
+    /* 聊天内直接生成麦秆画草案 */
+    function pushMsg(text, who){
+      var d = document.createElement('div');
+      d.className = 'msg ' + who;
+      d.textContent = text;
+      bd.appendChild(d);
+      bd.scrollTop = bd.scrollHeight;
+      return d;
+    }
+    var genBar = document.createElement('div');
+    genBar.className = 'chat-gen';
+    genBar.innerHTML = '<input id="genPrompt" placeholder="说说你想做的画，如：两只鹤，浅金底，横构图">'
+      + '<button type="button" id="genBtn">生成</button>';
+    chatPanel.insertBefore(genBar, chatPanel.querySelector('.chat-in'));
+    genBar.querySelector('#genBtn').addEventListener('click', function(){
+      var inp = genBar.querySelector('#genPrompt');
+      var txt = (inp.value || '').trim();
+      if (!txt) { inp.focus(); return; }
+      pushMsg(txt, 'user');
+      inp.value = '';
+      var gen = window.StrawGen;
+      if (!gen) { pushMsg('生成器没加载成功，刷新一下页面试试。', 'bot'); return; }
+      var ver = 0;
+      function draw(extra){
+        var svg = gen.render(txt + (extra || ''));
+        var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        var wrap = document.createElement('div');
+        wrap.className = 'msg bot msg-art';
+        wrap.innerHTML = '<b>构图草案</b><img src="' + url + '" alt="麦秆画构图草案">'
+          + '<em>按「' + txt.slice(0, 18) + (txt.length > 18 ? '…' : '') + '」生成 · 第 ' + (++ver) + ' 版</em>'
+          + '<div class="art-acts"><button type="button" data-a="again">换一版</button>'
+          + '<button type="button" data-a="master">找传承人改</button></div>';
+        bd.appendChild(wrap);
+        bd.scrollTop = bd.scrollHeight;
+        wrap.querySelector('[data-a="again"]').addEventListener('click', function(){ draw(' 第' + (ver + 1) + '版'); });
+        wrap.querySelector('[data-a="master"]').addEventListener('click', function(){
+          var f = chatPanel.querySelector('form');
+          f.querySelector('input').value = '我觉得这版草案不太对：' + txt + '，想请传承人再设计一版';
+          f.dispatchEvent(new Event('submit', { cancelable: true }));
+        });
+      }
+      setTimeout(function(){ draw(); }, 500);
+    });
+
     var qr = document.createElement('div');
     qr.className = 'quick-row';
     ['起订量', '交期多久', '运费怎么算', '能做联名吗'].forEach(function(q){

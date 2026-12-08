@@ -639,3 +639,21 @@ section.sec:nth-of-type(3n+3){
 .xh-steps span{cursor:pointer;transition:.2s}
 .xh-steps span:hover{border-color:var(--gold);color:var(--gold)}
 .xh-steps span.locked{opacity:.45;cursor:not-allowed}
+
+/* ================= 定制：创作台 ================= */
+.upload{
+  display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  border:1px dashed var(--line-2);border-radius:12px;padding:26px 16px;text-align:center;
+  color:var(--mute);font-size:12.5px;background:rgba(255,255,255,.03);transition:.25s;
+}
+.upload:hover{border-color:var(--gold);color:var(--gold-2);background:rgba(211,167,97,.08)}
+.upload.drag{border-color:var(--gold);background:rgba(211,167,97,.12)}
+.preview-frame{
+  position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;
+  background:radial-gradient(circle at 50% 40%, rgba(211,167,97,.12), rgba(10,8,5,.95));
+  border:1px solid var(--line);display:grid;place-items:center;
+}
+.preview-frame svg,.preview-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.preview-frame .ph{color:var(--mute-2);font-size:12px;letter-spacing:.06em;text-align:center;padding:20px}
+.preview-meta{margin-top:10px;font-size:11.5px;color:var(--mute-2);display:flex;justify-content:space-between;gap:10px}
+.preview-meta b{color:var(--gold-2);font-weight:500}

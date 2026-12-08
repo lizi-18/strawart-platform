@@ -346,6 +346,7 @@
       meta.innerHTML = '<b>草案说明</b><span>题材：' + label + '</span><span>画幅：' + (horiz ? '横向' : '竖向') + ' · ' + w + '×' + h + '</span>'
         + '<span>色调：' + (pale ? '浅金底' : '深色底') + '</span><span>生成方式：本地构图引擎</span>';
     }
+    window.composeDraft = compose;
     tb.addEventListener('click', function(){ modal.classList.add('open'); setTimeout(function(){ promptEl.focus(); }, 80); });
     modal.querySelector('#t2iClose').addEventListener('click', function(){ modal.classList.remove('open'); });
     modal.addEventListener('click', function(e){ if (e.target === modal) modal.classList.remove('open'); });

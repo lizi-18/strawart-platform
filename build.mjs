@@ -471,6 +471,88 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
           <img src="${img}" alt="${cap}" loading="lazy"><div class="shade"></div>
           <figcaption><b>${cap}</b><span>在制版式</span></figcaption></figure>`).join('')}
     </div></section>`
+  + `<section class="sec-tight" id="studio"><div class="wrap">
+      <div class="sec-head reveal"><div class="eyebrow">创作台 / STUDIO</div>
+        <h2>先看效果，再谈价格</h2>
+        <p>上传一张参考图，或者用一句话描述你要的画面，立刻生成构图效果图；不满意继续改，也可以直接找传承人。</p></div>
+      <div class="grid g2" style="margin-top:26px;align-items:start;gap:26px">
+        <div class="card reveal" style="padding:24px">
+          <div class="field2">
+            <label>参考图（可选，支持 jpg / png）</label>
+            <label class="upload" id="dropZone" for="refFile">
+              <span id="uploadText">点击上传照片，或拖进这里</span>
+              <input id="refFile" type="file" accept="image/*" hidden>
+            </label>
+          </div>
+          <div class="field2">
+            <label>描述你想要的画面</label>
+            <textarea id="brief" rows="3" placeholder="例如：两只白鹤立在芦苇边，浅金背景，横向构图，适合客厅沙发墙"></textarea>
+          </div>
+          <div class="chips2" id="briefChips">
+            ${['双鹤朝阳 · 浅金底', '金牡丹 · 深色底 · 竖幅', '锦鲤静水 · 横向', '书法条幅 · 黑金'].map(t => `<button type="button" data-brief="${t}">${t}</button>`).join('')}
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+            <button class="btn btn-gold" id="genDraft" type="button">生成效果图</button>
+            <button class="btn btn-ghost" id="askMaster" type="button">不满意？直接找传承人</button>
+          </div>
+          <p style="margin-top:10px;font-size:11px;color:var(--mute-2)">效果图是本地生成的构图草案，用来对齐方向；成品由传承人手工制作，颜色与纹理以实物为准。</p>
+        </div>
+        <div class="card reveal" style="padding:18px">
+          <div class="preview-frame" id="previewFrame">
+            <div class="ph" id="previewPh">效果图会出现在这里<br><span style="font-size:10.5px">上传参考图或生成草案</span></div>
+          </div>
+          <div class="preview-meta"><span id="previewMeta">未生成</span><span id="previewHint">点击「生成效果图」试试</span></div>
+        </div>
+      </div>
+    </div></section>
+    <script>
+    (function(){
+      var frame=document.getElementById('previewFrame');
+      var meta=document.getElementById('previewMeta'), hint=document.getElementById('previewHint');
+      var brief=document.getElementById('brief'), file=document.getElementById('refFile');
+      var uploadText=document.getElementById('uploadText');
+      function setNode(html){ frame.innerHTML=html; }
+      function gen(){
+        var t=(brief.value||'').trim();
+        if(!t){ brief.focus(); hint.textContent='先写一句描述'; return; }
+        if(!window.composeDraft){ hint.textContent='生成器未加载，请刷新'; return; }
+        window.composeDraft(t);
+        var c=document.getElementById('t2iCanvas');
+        if(c && c.innerHTML) setNode(c.innerHTML);
+        meta.innerHTML='<b>草案已生成</b> · '+t.slice(0,14)+'…';
+        hint.textContent='不满意可改描述再生成';
+      }
+      document.getElementById('genDraft').addEventListener('click', gen);
+      document.querySelectorAll('#briefChips button').forEach(function(b){
+        b.addEventListener('click', function(){ brief.value=b.dataset.brief; gen(); });
+      });
+      document.getElementById('askMaster').addEventListener('click', function(){
+        var cb=document.querySelector('.chat-btn'); if(cb) cb.click();
+        setTimeout(function(){
+          var inp=document.querySelector('.chat-in input');
+          if(inp){ inp.value='想找传承人定制：'+(brief.value||'（还没想好题材）')+'；尺寸与预算我们再聊'; inp.focus(); }
+        }, 500);
+      });
+      file.addEventListener('change', function(){
+        var f=file.files && file.files[0]; if(!f) return;
+        var r=new FileReader();
+        r.onload=function(e){
+          setNode('<img src="'+e.target.result+'" alt="参考图预览">');
+          uploadText.textContent='已选择：'+f.name;
+          meta.innerHTML='<b>参考图已上传</b> · '+Math.round(f.size/1024)+'KB';
+          hint.textContent='可再写描述生成草案';
+        };
+        r.readAsDataURL(f);
+      });
+      var dz=document.getElementById('dropZone');
+      ['dragenter','dragover'].forEach(function(ev){ dz.addEventListener(ev,function(e){e.preventDefault();this.classList.add('drag');}); });
+      ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev,function(e){e.preventDefault();this.classList.remove('drag');}); });
+      dz.addEventListener('drop', function(e){
+        var f=e.dataTransfer.files && e.dataTransfer.files[0]; if(!f) return;
+        file.files=e.dataTransfer.files; file.dispatchEvent(new Event('change'));
+      });
+    })();
+    </script>`
   + `<section class="sec" id="cfg"><div class="wrap grid g2" style="align-items:start;gap:26px">
       <div class="card reveal" style="padding:26px">
         <h3 style="font-family:var(--serif);font-size:18px;color:#fbeac9;margin-bottom:6px" id="pageTitle">定制报价</h3>

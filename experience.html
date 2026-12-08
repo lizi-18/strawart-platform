@@ -7,6 +7,7 @@
 <meta name="description" content="跟着匠人做一幅麦秆画：选秆、剖切、分色、烫色、拼贴、装裱，六步亲手完成，最后生成你的编号证书。">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/workshop.css">
+<link rel="stylesheet" href="assets/scene3d.css">
 <link rel="stylesheet" href="assets/dark.css">
 </head>
 <body data-page="experience">
@@ -44,6 +45,27 @@
   </div>
   <div class="xh-prog"><i id="prog"></i></div>
 
+  <div class="scene3d" id="scene3d" aria-label="3D 工坊场景：拖动旋转、滚轮缩放">
+    <span class="badge">3D 沉浸视角 · 拖动旋转 / 滚轮缩放</span>
+    <div class="world" id="world3d">
+      <div class="floor"></div>
+      <div class="board" id="board3d"></div>
+      <div class="bundle" id="bundle3d"></div>
+      <div class="blade3d" id="blade3d"></div>
+      <div class="iron3d" id="iron3d"></div>
+      <div class="glow" id="glow3d"></div>
+    </div>
+    <div class="ctrl">
+      <button type="button" data-r="left" title="左转">‹</button>
+      <button type="button" data-r="right" title="右转">›</button>
+      <button type="button" data-r="reset" title="复位">⊙</button>
+    </div>
+  </div>
+  <div class="s3d-bar">
+    <span>当前步骤在 3D 里的动作：</span><b id="s3dStep" style="color:var(--gold-2)">选材</b>
+    <span style="margin-left:auto">拖动可换角度</span>
+  </div>
+
   <div class="xh-body">
     <div class="stage-card">
       <div class="k" id="stageK">STEP 01 · 选材</div>
@@ -78,6 +100,118 @@
 <script src="assets/site.js"></script>
 <script src="assets/site-extra.js"></script>
 <script>
+/* ===== 3D 沉浸场景 ===== */
+(function(){
+  var scene = document.getElementById('scene3d');
+  if(!scene) return;
+  var world = document.getElementById('world3d');
+  var board = document.getElementById('board3d');
+  var bundle = document.getElementById('bundle3d');
+  var blade = document.getElementById('blade3d');
+  var iron = document.getElementById('iron3d');
+  var glow = document.getElementById('glow3d');
+
+  // 麦秆束
+  for (var i = 0; i < 7; i++) {
+    var s = document.createElement('i');
+    s.style.top = (i * 2) + 'px';
+    s.style.opacity = 0.6 + (i % 3) * 0.12;
+    bundle.appendChild(s);
+  }
+  // 花瓣片（六片，初始散落在桌面）
+  var scatter = [
+    [-180, 60, 40], [180, 80, 20], [-140, -40, 10],
+    [150, -30, -10], [-60, 120, 30], [90, 120, 0]
+  ];
+  var petals = scatter.map(function(p, i){
+    var el = document.createElement('div');
+    el.className = 'petal';
+    el.dataset.i = i;
+    el.style.transform = 'translate3d(' + p[0] + 'px,' + p[1] + 'px,' + p[2] + 'px)';
+    world.appendChild(el);
+    return el;
+  });
+
+  var rx = -16, ry = -12, zoom = 0.92, dragging = false, lx = 0, ly = 0;
+  function apply(){
+    world.style.transform = 'rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(' + zoom + ')';
+  }
+  scene.addEventListener('pointerdown', function(e){
+    dragging = true; lx = e.clientX; ly = e.clientY; scene.classList.add('dragging');
+    scene.setPointerCapture(e.pointerId);
+  });
+  scene.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    ry += (e.clientX - lx) * 0.35;
+    rx -= (e.clientY - ly) * 0.22;
+    rx = Math.max(-55, Math.min(25, rx));
+    lx = e.clientX; ly = e.clientY;
+    apply();
+  });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    scene.addEventListener(ev, function(){ dragging = false; scene.classList.remove('dragging'); });
+  });
+  scene.addEventListener('wheel', function(e){
+    e.preventDefault();
+    zoom = Math.max(0.6, Math.min(1.5, zoom - e.deltaY * 0.0008));
+    apply();
+  }, { passive: false });
+  scene.querySelectorAll('.ctrl button').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      var r = b.dataset.r;
+      if (r === 'left') ry -= 22;
+      if (r === 'right') ry += 22;
+      if (r === 'reset') { rx = -16; ry = -12; zoom = 0.92; }
+      apply();
+    });
+  });
+  apply();
+
+  function setPetal(i, on, target){
+    var el = petals[i];
+    if (on) {
+      el.style.transform = 'translate3d(' + target[0] + 'px,' + target[1] + 'px,' + (target[2]) + 'px) scale(1.02)';
+      el.style.opacity = '1';
+    } else {
+      var p = scatter[i];
+      el.style.transform = 'translate3d(' + p[0] + 'px,' + p[1] + 'px,' + p[2] + 'px)';
+    }
+  }
+  var placed = 0;
+  window.sync3D = function(step){
+    var label = ['选材','剖秆','分色','烫色','拼贴','装裱','证书'][step] || '';
+    var el = document.getElementById('s3dStep');
+    if (el) el.textContent = label;
+    board.style.boxShadow = '0 30px 60px -30px rgba(0,0,0,.95), inset 0 0 40px rgba(0,0,0,.6)';
+    blade.style.opacity = step === 1 ? '1' : '0';
+    iron.style.opacity = step === 3 ? '1' : '0';
+    glow.style.opacity = step === 3 ? '1' : '0';
+    bundle.style.opacity = step <= 1 ? '1' : '.35';
+    if (step < 4) {
+      placed = 0;
+      petals.forEach(function(p, i){ setPetal(i, false); });
+    }
+    if (step === 4) {
+      // 逐片飞上画板，做出“拼贴”的 3D 感
+      var targets = [[-40,-70,10],[0,-80,12],[40,-70,10],[-30,-30,14],[30,-30,14],[0,-50,18]];
+      var n = 0;
+      var t = setInterval(function(){
+        if (n >= 6) { clearInterval(t); return; }
+        setPetal(n, true, targets[n]);
+        n++;
+        if (n > placed) placed = n;
+      }, 260);
+      setTimeout(function(){ clearInterval(t); }, 2400);
+    }
+    if (step >= 5) {
+      var targets2 = [[-40,-70,10],[0,-80,12],[40,-70,10],[-30,-30,14],[30,-30,14],[0,-50,18]];
+      petals.forEach(function(p, i){ setPetal(i, true, targets2[i]); });
+      board.style.boxShadow = '0 0 0 6px rgba(211,167,97,.22), 0 30px 60px -26px rgba(0,0,0,.95)';
+    }
+  };
+})();
+</script><script>
 (function(){
   'use strict';
   var $ = function(s){ return document.querySelector(s); };
@@ -108,6 +242,7 @@
 
   /* ---------- 顶部步骤 ---------- */
   function paintSteps(){
+    if(window.sync3D) window.sync3D(state.i);
     stepsEl.innerHTML = STEPS.map(function(s, i){
       var cls = i === state.i ? 'on' : (i < state.i ? 'done' : '');
       if (i > maxStep) cls += ' locked';

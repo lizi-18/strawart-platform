@@ -1,0 +1,83 @@
+/* ============================================================
+   3D 沉浸工坊
+   ============================================================ */
+.scene3d{
+  position:relative;height:380px;border-radius:16px;overflow:hidden;
+  background:radial-gradient(700px 420px at 50% 10%, rgba(211,167,97,.16), rgba(10,8,5,.96));
+  border:1px solid var(--line-2);perspective:1100px;cursor:grab;
+  touch-action:none;
+}
+.scene3d.dragging{cursor:grabbing}
+.scene3d .world{
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateX(-16deg) rotateY(-12deg) scale(.92);
+  transition:transform .06s linear;
+}
+.scene3d .floor{
+  position:absolute;left:50%;top:62%;width:560px;height:360px;margin-left:-280px;
+  transform:rotateX(74deg) translateZ(-40px);
+  background:
+    repeating-linear-gradient(90deg, rgba(214,178,116,.22) 0 6px, rgba(160,120,70,.12) 6px 12px),
+    radial-gradient(circle at 50% 40%, rgba(211,167,97,.18), rgba(20,15,9,.9));
+  border-radius:12px;box-shadow:0 60px 80px -50px rgba(0,0,0,.9);
+}
+.scene3d .board{
+  position:absolute;left:50%;top:50%;width:300px;height:380px;margin:-190px 0 0 -150px;
+  transform:translateZ(-20px) rotateX(6deg);transform-style:preserve-3d;
+  background:linear-gradient(170deg,#241a0e,#120d07);
+  border:1px solid rgba(211,167,97,.5);border-radius:4px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.95),inset 0 0 40px rgba(0,0,0,.6);
+}
+.scene3d .board::before{
+  content:"";position:absolute;inset:10px;border:1px solid rgba(211,167,97,.25);border-radius:2px;
+  background:radial-gradient(circle at 50% 35%, rgba(240,220,180,.16), transparent 62%);
+}
+.scene3d .petal{
+  position:absolute;width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #f0d49b, #c08a2c 70%, #8a5a12);
+  box-shadow:0 6px 14px rgba(0,0,0,.55), inset 0 0 10px rgba(120,70,10,.4);
+  transform-style:preserve-3d;transition:transform .9s var(--ease),opacity .6s;
+  opacity:.96;
+}
+.scene3d .bundle{
+  position:absolute;left:50%;top:50%;width:180px;height:14px;margin-left:-90px;
+  transform:translate3d(0,120px,60px) rotateZ(-8deg);transform-style:preserve-3d;
+}
+.scene3d .bundle i{
+  position:absolute;left:0;right:0;height:3px;border-radius:2px;background:#dfbb7a;
+  box-shadow:0 2px 4px rgba(0,0,0,.5);
+}
+.scene3d .blade3d{
+  position:absolute;left:50%;top:50%;width:160px;height:8px;margin:-4px 0 0 -80px;
+  background:linear-gradient(90deg,#cfd4d8,#8f979c 60%,#5d6469);
+  border-radius:2px;transform:translate3d(60px,-60px,90px) rotateZ(-24deg);
+  opacity:0;transition:opacity .4s,transform .6s;box-shadow:0 4px 10px rgba(0,0,0,.6);
+}
+.scene3d .iron3d{
+  position:absolute;left:50%;top:50%;width:26px;height:90px;margin:-45px 0 0 -13px;
+  background:linear-gradient(180deg,#5a3a0c,#2a1a06);border-radius:6px;
+  transform:translate3d(-110px,-40px,80px) rotateZ(16deg);opacity:0;transition:.4s;
+}
+.scene3d .glow{
+  position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;
+  background:radial-gradient(circle, rgba(255,196,110,.5), transparent 62%);
+  filter:blur(14px);opacity:0;transition:opacity .5s;pointer-events:none;
+}
+.scene3d .badge{
+  position:absolute;left:14px;top:12px;font-size:10px;letter-spacing:.12em;color:var(--gold-2);
+  background:rgba(12,9,5,.6);border:1px solid var(--line);border-radius:999px;padding:4px 10px;
+}
+.scene3d .ctrl{
+  position:absolute;right:10px;bottom:10px;display:flex;gap:6px;
+}
+.scene3d .ctrl button{
+  width:30px;height:30px;border-radius:8px;border:1px solid var(--line-2);
+  background:rgba(14,10,6,.7);color:var(--gold-2);font-size:13px;cursor:pointer;line-height:1;
+}
+.scene3d .ctrl button:hover{background:rgba(211,167,97,.2)}
+.s3d-bar{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:11.5px;color:var(--mute-2);flex-wrap:wrap}
+.s3d-bar button{
+  font-size:11.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-2);
+  background:rgba(255,255,255,.05);color:var(--gold-2);cursor:pointer;
+}
+.s3d-bar button.on{background:linear-gradient(150deg,#e7c287,#b3863e);color:#1b1308;border-color:transparent}

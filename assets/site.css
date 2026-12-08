@@ -657,3 +657,18 @@ section.sec:nth-of-type(3n+3){
 .preview-frame .ph{color:var(--mute-2);font-size:12px;letter-spacing:.06em;text-align:center;padding:20px}
 .preview-meta{margin-top:10px;font-size:11.5px;color:var(--mute-2);display:flex;justify-content:space-between;gap:10px}
 .preview-meta b{color:var(--gold-2);font-weight:500}
+
+/* 定制：原图对照 */
+.preview-frame img{object-fit:cover}
+.cmp{margin-top:12px;display:grid;gap:8px}
+.cmp-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.cmp-item span{display:block;font-size:10px;letter-spacing:.12em;color:var(--gold-2);margin-bottom:3px}
+.cmp-item p{font-size:12px;color:var(--mute);line-height:1.7}
+/* 工坊实景（体验页） */
+.real-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.real-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.real-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.96)}
+.real-card .rc-cap{position:absolute;inset:auto 0 0 0;padding:12px 14px;background:linear-gradient(180deg,transparent,rgba(10,7,3,.85));color:var(--ink-2);font-size:11.5px}
+.real-card .rc-cap b{display:block;font-family:var(--serif);font-size:13px;color:var(--gold-pale);margin-bottom:2px}
+@media(max-width:900px){.real-strip{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.real-strip{grid-template-columns:1fr}}

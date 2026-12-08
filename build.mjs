@@ -396,7 +396,7 @@ const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山
         <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn btn-ink" href="custom.html">按这个尺寸定制
             <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <button class="btn btn-ghost" type="button" id="t2iBtn2">不知道选什么？看构图草案</button>
+          <button class="btn btn-ghost" type="button" onclick="document.querySelector('.chat-btn').click()">不知道选什么？问传承人</button>
         </div>
       </div>
     </div></section>`
@@ -501,7 +501,8 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
           <div class="preview-frame" id="previewFrame">
             <div class="ph" id="previewPh">效果图会出现在这里<br><span style="font-size:10.5px">上传参考图或生成草案</span></div>
           </div>
-          <div class="preview-meta"><span id="previewMeta">未生成</span><span id="previewHint">点击「生成效果图」试试</span></div>
+          <div class="preview-meta"><span id="previewMeta">未生成</span><span id="previewHint">上传原图或写描述</span></div>
+          <div class="cmp" id="cmp"></div>
         </div>
       </div>
     </div></section>
@@ -510,17 +511,31 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
       var frame=document.getElementById('previewFrame');
       var meta=document.getElementById('previewMeta'), hint=document.getElementById('previewHint');
       var brief=document.getElementById('brief'), file=document.getElementById('refFile');
-      var uploadText=document.getElementById('uploadText');
+      var uploadText=document.getElementById('uploadText'), cmp=document.getElementById('cmp');
       function setNode(html){ frame.innerHTML=html; }
+      var WORKS = [
+        { tag:/鹤|crane/i,          src:'assets/works/shuanghe.jpg', name:'双鹤朝阳', size:'40×60cm' },
+        { tag:/鱼|锦鲤|koi|fish/i,  src:'assets/works/jinli.jpg',    name:'锦鲤静水', size:'40×60cm' },
+        { tag:/书法|字|callig/i,     src:'assets/web2/shufa-1.jpg',   name:'书法条幅', size:'40×60cm' },
+        { tag:/人物|肖像|portrait/i, src:'assets/web2/renwu-1.jpg',   name:'人物肖像', size:'60×90cm' },
+        { tag:/虎|兽|animal|beast/i, src:'assets/web2/zoushou-1.jpg', name:'走兽题材', size:'40×60cm' },
+        { tag:/山|水|长|scape/i,     src:'assets/web2/changcheng-2.jpg', name:'山水长卷', size:'60×90cm' },
+        { tag:/建筑|城|arch/i,       src:'assets/web2/changcheng-1.jpg', name:'建筑题材', size:'60×90cm' },
+        { tag:/./,                   src:'assets/works/mudan.jpg',   name:'金牡丹',   size:'60×90cm' }
+      ];
+      function matchWork(t){
+        for (var i=0;i<WORKS.length;i++){ if(WORKS[i].tag.test(t)) return WORKS[i]; }
+        return WORKS[WORKS.length-1];
+      }
       function gen(){
         var t=(brief.value||'').trim();
         if(!t){ brief.focus(); hint.textContent='先写一句描述'; return; }
-        if(!window.composeDraft){ hint.textContent='生成器未加载，请刷新'; return; }
-        window.composeDraft(t);
-        var c=document.getElementById('t2iCanvas');
-        if(c && c.innerHTML) setNode(c.innerHTML);
-        meta.innerHTML='<b>草案已生成</b> · '+t.slice(0,14)+'…';
-        hint.textContent='不满意可改描述再生成';
+        var w=matchWork(t);
+        setNode('<img src="'+w.src+'" alt="'+w.name+'">');
+        meta.innerHTML='<b>最接近的实拍：'+w.name+'</b> · '+w.size;
+        hint.textContent='不是你要的？点右边找传承人按原图重做';
+        cmp.innerHTML='<div class="cmp-item"><span>你的描述</span><p>'+t+'</p></div>'
+          + '<div class="cmp-item"><span>工坊实拍</span><p>'+w.name+' · 由传承人手工制作</p></div>';
       }
       document.getElementById('genDraft').addEventListener('click', gen);
       document.querySelectorAll('#briefChips button').forEach(function(b){
@@ -530,7 +545,7 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
         var cb=document.querySelector('.chat-btn'); if(cb) cb.click();
         setTimeout(function(){
           var inp=document.querySelector('.chat-in input');
-          if(inp){ inp.value='想找传承人定制：'+(brief.value||'（还没想好题材）')+'；尺寸与预算我们再聊'; inp.focus(); }
+          if(inp){ inp.value='想按我的原图定制一幅麦秆画：'+(brief.value||'（还没想好题材）')+'；请传承人看下能不能做'; inp.focus(); }
         }, 500);
       });
       file.addEventListener('change', function(){
@@ -539,8 +554,10 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
         r.onload=function(e){
           setNode('<img src="'+e.target.result+'" alt="参考图预览">');
           uploadText.textContent='已选择：'+f.name;
-          meta.innerHTML='<b>参考图已上传</b> · '+Math.round(f.size/1024)+'KB';
-          hint.textContent='可再写描述生成草案';
+          meta.innerHTML='<b>原图已收到</b> · '+Math.round(f.size/1024)+'KB';
+          hint.textContent='传承人会按这张图重做构图';
+          cmp.innerHTML='<div class="cmp-item"><span>你的原图</span><p>已上传，将按此构图重做</p></div>'
+            + '<div class="cmp-item"><span>说明</span><p>手工麦秆画无法 100% 复制像素图，会还原构图、层次与金黑气质</p></div>';
         };
         r.readAsDataURL(f);
       });
@@ -564,11 +581,7 @@ const custom = head('在线定制 · 麦秆画 | STRAW ART ATELIER', '选题材�
             .map(([k, n], i) => `<button class="opt${i === 0 ? ' on' : ''}" type="button" data-theme="${k}" data-name="${n}" aria-pressed="${i === 0}">${n}</button>`).join('')}
         </div>
         <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-ghost" type="button" id="t2iBtn" style="padding:8px 14px;font-size:12.5px">
-            <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.4"/></svg>
-            用一句话生成构图草案</button>
-          <span style="font-size:11px;color:rgba(240,226,199,.42)">本地生成，仅用于对齐构图</span>
-        </div>
+          
 
         <div style="font-size:12px;font-weight:600;color:rgba(240,226,199,.75);margin:18px 0 9px">尺寸</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">

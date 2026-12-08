@@ -28,40 +28,124 @@
   }, { passive: true });
   parallax();
 
-  /* ---------------- 灯箱 ---------------- */
+  /* ---------------- 灯箱（作品详情） ---------------- */
   var items = $$('[data-lb]');
   if (items.length) {
     var lb = document.createElement('div');
     lb.className = 'lb';
     lb.innerHTML = '<button class="x" type="button" aria-label="关闭">×</button>'
-      + '<button class="nav-lb prev" type="button" aria-label="上一张">‹</button>'
-      + '<button class="nav-lb next" type="button" aria-label="下一张">›</button>'
-      + '<figure><img alt=""><figcaption></figcaption></figure>';
+      + '<button class="nav-lb prev" type="button" aria-label="上一幅">‹</button>'
+      + '<button class="nav-lb next" type="button" aria-label="下一幅">›</button>'
+      + '<div class="frame"><div class="imgbox"><img alt=""></div><div class="side">'
+      + '<div class="k">WORKS / 作品详情</div><h3></h3><div class="en"></div>'
+      + '<div class="desc"></div>'
+      + '<div class="rows"></div>'
+      + '<a class="btn btn-gold" style="margin-top:16px;justify-content:center" href="custom.html">定制这幅</a>'
+      + '</div></div>';
     document.body.appendChild(lb);
-    var img = lb.querySelector('img'), cap = lb.querySelector('figcaption'), idx = 0;
+    var img = lb.querySelector('img'), idx = 0;
     function show(i){
       idx = (i + items.length) % items.length;
       var el = items[idx];
-      img.src = el.dataset.lb;
-      img.alt = el.dataset.title || '';
-      cap.innerHTML = '<b style="font-family:var(--serif);color:#f7dfae">' + (el.dataset.title || '') + '</b><span>' + (el.dataset.sub || '') + '</span>';
+      var d = el.dataset;
+      img.src = d.lb; img.alt = d.title || '';
+      lb.querySelector('h3').textContent = d.title || '';
+      lb.querySelector('.en').textContent = d.sub || '';
+      lb.querySelector('.desc').textContent = d.desc || '';
+      lb.querySelector('.rows').innerHTML =
+        '<div><span>制作传承人</span><b>' + (d.artist || '工坊工匠') + '</b></div>'
+        + '<div><span>尺寸</span><b>' + (d.size || '可定制') + '</b></div>'
+        + '<div><span>材料</span><b>天然麦秆拼贴 · 无酸装裱</b></div>'
+        + '<div><span>工期</span><b>7–15 天（含国际运输）</b></div>'
+        + '<div><span>参考价</span><b>' + (d.price || '询价') + '</b></div>';
+      lb.querySelector('.btn-gold').href = 'custom.html?theme=' + (d.theme || 'peony');
     }
     function open(i){ show(i); lb.classList.add('open'); document.documentElement.style.overflow = 'hidden'; }
     function close(){ lb.classList.remove('open'); document.documentElement.style.overflow = ''; }
     items.forEach(function(el, i){
       el.style.cursor = 'zoom-in';
-      el.addEventListener('click', function(e){ e.preventDefault(); open(i); });
+      el.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); open(i); });
     });
     lb.querySelector('.x').addEventListener('click', close);
     lb.querySelector('.prev').addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
     lb.querySelector('.next').addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
-    lb.addEventListener('click', function(e){ if (e.target === lb || e.target.tagName === 'FIGURE') close(); });
+    lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('imgbox')) close(); });
     addEventListener('keydown', function(e){
       if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowLeft') show(idx - 1);
       if (e.key === 'ArrowRight') show(idx + 1);
     });
+  }
+
+  /* ---------------- 工艺短片（VCR） ---------------- */
+  var stage = document.getElementById('vcrStage');
+  if (stage) {
+    var FRAMES = [
+      ['assets/web/n4.jpg', '选材 · 只取中段笔直的部分', '01 选秆'],
+      ['assets/web2/changcheng-1.jpg', '剖切 · 一根剖成 4–6 条，厚约 0.2mm', '02 剖秆'],
+      ['assets/web/g5.jpg', '分色 · 按 12 级色阶人工分拣', '03 分色'],
+      ['assets/web2/zoushou-2.jpg', '烫色 · 烙铁控温，烫出明暗', '04 烫色'],
+      ['assets/works/mudan.jpg', '拼贴 · 暗部先贴、亮部后压', '05 拼贴'],
+      ['assets/works/shuanghe.jpg', '装裱 · 无酸卡纸 + 实木框', '06 装裱']
+    ];
+    var PER = 4; // 每帧 4 秒
+    var TOTAL = FRAMES.length * PER;
+    var cur = 0, t = 0, playing = true, timer = null;
+
+    stage.innerHTML = FRAMES.map(function(f, i){
+      return '<img src="' + f[0] + '" alt="' + f[2] + '" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>';
+    }).join('') + '<div class="cap" id="vcrCap"></div>';
+
+    var imgs = $$('img', stage);
+    var cap = document.getElementById('vcrCap');
+    var bar = document.getElementById('vcrBar');
+    var timeEl = document.getElementById('vcrTime');
+    var chapBox = document.getElementById('vcrChapters');
+
+    FRAMES.forEach(function(f, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = f[2];
+      b.addEventListener('click', function(){ seek(i * PER); });
+      chapBox.appendChild(b);
+    });
+    var chips = $$('button', chapBox);
+
+    function paint(){
+      imgs.forEach(function(im, i){ im.classList.toggle('on', i === cur); });
+      cap.innerHTML = '<b>' + FRAMES[cur][1] + '</b><span>' + FRAMES[cur][2] + ' · ' + (cur + 1) + ' / ' + FRAMES.length + '</span>';
+      chips.forEach(function(c, i){ c.classList.toggle('on', i === cur); });
+      var p = ((cur * PER + t) / TOTAL) * 100;
+      bar.style.width = p + '%';
+      var sec = Math.floor(cur * PER + t);
+      timeEl.textContent = '00:' + String(sec).padStart(2, '0') + ' / 00:' + TOTAL;
+    }
+    function tick(){
+      if (!playing) return;
+      t += 1;
+      if (t >= PER) { t = 0; cur = (cur + 1) % FRAMES.length; }
+      paint();
+    }
+    function start(){ if (!timer) timer = setInterval(tick, 1000); playing = true; paint(); }
+    function stop(){ clearInterval(timer); timer = null; playing = false; }
+    function seek(sec){
+      cur = Math.min(FRAMES.length - 1, Math.floor(sec / PER));
+      t = sec % PER;
+      paint();
+    }
+    document.getElementById('vcrPlay').addEventListener('click', function(){
+      playing ? stop() : start();
+      this.innerHTML = playing
+        ? '<svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M9 5v14M15 5v14"/></svg>'
+        : '<svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></svg>';
+    });
+    document.getElementById('vcrTrack').addEventListener('click', function(e){
+      var r = this.getBoundingClientRect();
+      seek(Math.floor(((e.clientX - r.left) / r.width) * TOTAL));
+    });
+    if (reduce) { playing = false; paint(); }
+    else { paint(); start(); }
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); });
   }
 
   /* ---------------- 表单校验 ---------------- */

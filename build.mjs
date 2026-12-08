@@ -35,7 +35,10 @@ function header(active) {
   <nav class="nav" aria-label="主导航">${links}</nav>
   <div class="hdr-acts">
     <div class="lang-pick"></div>
-    <a class="pill-btn gold" href="custom.html">在线定制</a>
+    <button class="pill-btn" type="button" onclick="document.querySelector('.chat-btn').click()">
+      <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.9-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      客服</button>
+    <a class="pill-btn dark" href="custom.html">在线定制</a>
     <button class="burger" type="button" aria-label="菜单"><i></i><i></i><i></i></button>
   </div>
 </div></header>`;
@@ -179,6 +182,29 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
       <div class="wrap reveal" style="text-align:center"><a class="btn btn-gold" href="value.html">看价值怎么算
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>`
   + `<section class="sec"><div class="wrap">
+      <div class="grid g2" style="align-items:center;gap:48px">
+        <div class="reveal">
+          <div class="eyebrow">工艺短片 / THE MAKING OF</div>
+          <h2 style="font-family:var(--serif);font-size:clamp(24px,2.9vw,34px);line-height:1.36;margin:16px 0 16px;font-weight:500">
+            从一根麦秆<br>到一幅能挂上墙的画</h2>
+          <p style="color:var(--mute);font-size:14px;line-height:1.95">
+            六段实拍：选秆、剖切、分色、烫色、拼贴、装裱。慢看一遍，就明白它为什么快不起来。</p>
+          <div class="vcr chapters" id="vcrChapters" style="margin-top:20px"></div>
+          <p style="margin-top:18px;font-size:11px;color:var(--mute-2)">由工坊实拍序列合成 · 无配音，可循环播放</p>
+        </div>
+        <div class="vcr reveal">
+          <div class="stage" id="vcrStage"></div>
+          <div class="bar">
+            <button class="play" id="vcrPlay" type="button" aria-label="播放/暂停">
+              <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <div class="track" id="vcrTrack"><i id="vcrBar"></i></div>
+            <span class="time" id="vcrTime">00:00 / 00:24</span>
+          </div>
+        </div>
+      </div>
+    </div></section>`
+  + `<section class="sec"><div class="wrap">
       <div class="sec-head reveal"><div class="eyebrow">全球交付 / GLOBAL MAP</div>
         <h2>一张地图，看我们能发到哪</h2>
         <p>从上海 / 宁波出港，10 个主要市场常走；点节点看时效。</p></div>
@@ -294,20 +320,20 @@ render(0);
 
 /* 作品 */
 const WORKS = [
-  ['assets/works/mudan.jpg', '金牡丹', '金牡丹', '60 × 90 cm', '289', 'peony', 'flower'],
-  ['assets/works/shuanghe.jpg', '双鹤朝阳', '双鹤朝阳', '40 × 60 cm', '189', 'crane', 'flower'],
-  ['assets/works/jinli.jpg', '锦鲤静水', '锦鲤静水', '40 × 60 cm', '169', 'koi', 'water'],
-  ['assets/web/n1.jpg', '麦秆拼贴一', '来源：公开报道', '40 × 60 cm', '189', 'crane', 'flower'],
-  ['assets/web/n3.jpg', '麦秆拼贴二', '来源：公开图库', '40 × 60 cm', '169', 'koi', 'water'],
-  ['assets/web2/shufa-1.jpg', '书法题材', '来源：公开报道', '40 × 60 cm', '199', 'crane', 'calli'],
-  ['assets/web2/shufa-2.jpg', '书法题材二', '来源：公开报道', '40 × 60 cm', '199', 'crane', 'calli'],
-  ['assets/web2/renwu-1.jpg', '人物题材', '来源：公开报道', '60 × 90 cm', '299', 'peony', 'figure'],
-  ['assets/web2/renwu-2.jpg', '人物题材二', '来源：公开报道', '60 × 90 cm', '299', 'peony', 'figure'],
-  ['assets/web2/zoushou-1.jpg', '走兽题材', '来源：公开报道', '40 × 60 cm', '219', 'koi', 'beast'],
-  ['assets/web2/zoushou-2.jpg', '走兽题材二', '来源：公开报道', '40 × 60 cm', '219', 'koi', 'beast'],
-  ['assets/web2/changcheng-1.jpg', '建筑题材', '来源：公开作品', '60 × 90 cm', '289', 'moon', 'land'],
-  ['assets/web2/changcheng-2.jpg', '山水题材', '来源：公开报道', '60 × 90 cm', '289', 'moon', 'land'],
-  ['assets/web/n2.jpg', '山水题材二', '来源：公开图库', '40 × 60 cm', '189', 'moon', 'land']
+  ['assets/works/mudan.jpg', '金牡丹', '金牡丹', '60 × 90 cm', '289', 'peony', 'flower', '王砚秋', '以 1,100 片麦秆分 12 级色阶拼出牡丹花头，花瓣由深到浅逐层压叠，最长一片不过 2mm。'],
+  ['assets/works/shuanghe.jpg', '双鹤朝阳', '双鹤朝阳', '40 × 60 cm', '189', 'crane', 'flower', '李守拙', '双鹤取“贺寿”意，芦苇只用三种色阶，靠排列疏密做出风动感。'],
+  ['assets/works/jinli.jpg', '锦鲤静水', '锦鲤静水', '40 × 60 cm', '169', 'koi', 'water', '陈玉兰', '鱼身用烫色做出鳞片明暗，水面留白不贴秆，靠背板本身呼吸。'],
+  ['assets/web/n1.jpg', '麦秆拼贴一', '来源：公开报道', '40 × 60 cm', '189', 'crane', 'flower', '周广德', '工坊常备构图，适合做礼赠与门店陈列，可按尺寸放大。'],
+  ['assets/web/n3.jpg', '麦秆拼贴二', '来源：公开图库', '40 × 60 cm', '169', 'koi', 'water', '苏秀英', '深底浅鱼，对比强，适合深色墙面。'],
+  ['assets/web2/shufa-1.jpg', '书法题材', '来源：公开报道', '40 × 60 cm', '199', 'crane', 'calli', '赵德海', '以麦秆拼出字口与飞白，笔画边缘要求 0.5mm 内；一幅字约 300 片。'],
+  ['assets/web2/shufa-2.jpg', '书法题材二', '来源：公开报道', '40 × 60 cm', '199', 'crane', 'calli', '赵德海', '同一幅字可换底色与落款位置，适合企业题词。'],
+  ['assets/web2/renwu-1.jpg', '人物题材', '来源：公开报道', '60 × 90 cm', '299', 'peony', 'figure', '王砚秋', '人物最难在眼神与颧骨过渡，需要把麦秆剖到 0.2mm 再叠三次。'],
+  ['assets/web2/renwu-2.jpg', '人物题材二', '来源：公开报道', '60 × 90 cm', '299', 'peony', 'figure', '王砚秋', '服饰部分用深色秆压形，皮肤用浅色秆提亮，一幅约 96 工时。'],
+  ['assets/web2/zoushou-1.jpg', '走兽题材', '来源：公开报道', '40 × 60 cm', '219', 'koi', 'beast', '李守拙', '虎纹靠烫色深浅做出毛流方向，局部用细条拼出胡须。'],
+  ['assets/web2/zoushou-2.jpg', '走兽题材二', '来源：公开报道', '40 × 60 cm', '219', 'koi', 'beast', '周广德', '走兽题材适合做生肖年礼，可配木盒与证书。'],
+  ['assets/web2/changcheng-1.jpg', '建筑题材', '来源：公开作品', '60 × 90 cm', '289', 'moon', 'land', '陈玉兰', '城墙砖缝用短条拼出透视，远近靠色阶拉开空气感。'],
+  ['assets/web2/changcheng-2.jpg', '山水题材', '来源：公开报道', '60 × 90 cm', '289', 'moon', 'land', '苏秀英', '山体以大色块打底，再叠细条做皴法，云气留白。'],
+  ['assets/web/n2.jpg', '山水题材二', '来源：公开图库', '40 × 60 cm', '189', 'moon', 'land', '赵德海', '横向构图适合沙发背景墙，可加铝挂片。']
 ];
 const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山水、书法、人物、走兽、建筑，14 幅麦秆画实拍与参考价。')
   + header('gallery.html')
@@ -326,10 +352,11 @@ const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山
         </div>
       </div>
       <div class="masonry" id="wall">
-        ${WORKS.map(([img, zh, sub, size, price, theme, cat], i) => `<figure class="pic reveal" data-cat="${cat}"
-            data-lb="${img}" data-title="${zh}" data-sub="${size} · $${price} · 点击右下角进入定制">
-          <img src="${img}" alt="${zh}" loading="lazy"><div class="shade"></div>
-          <figcaption><b>${zh}</b><a href="custom.html?theme=${theme}" style="color:#f0c778;text-decoration:none;white-space:nowrap" onclick="event.stopPropagation()">定制 →</a></figcaption>
+        ${WORKS.map(([img, zh, sub, size, price, theme, cat, artist, desc], i) => `<figure class="pic reveal" data-cat="${cat}"
+            data-lb="${img}" data-title="${zh}" data-sub="${size}" data-artist="${artist}" data-theme="${theme}"
+            data-size="${size}" data-price="$${price}" data-desc="${desc}">
+          <img src="${img}" alt="${zh} · 由${artist}制作" loading="lazy"><div class="shade"></div>
+          <figcaption><b>${zh}</b><span>${artist} 作 · $${price}</span></figcaption>
         </figure>`).join('')}
       </div>
       <p style="margin-top:20px;font-size:11.5px;color:rgba(240,226,199,.45)">

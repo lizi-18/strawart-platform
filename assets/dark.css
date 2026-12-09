@@ -49,12 +49,12 @@ body::after{
 
 /* 导航 */
 .hdr{background:transparent;border-bottom:1px solid rgba(201,160,90,.1);backdrop-filter:none}
-.brand b{color:var(--ink)}
+.brand b{color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.55)}
 .brand span{color:var(--gold)}
-.nav a{color:var(--mute)}
+.nav a{color:var(--mute);text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--gold-pale)}
 .nav a[aria-current="page"]::after{background:var(--gold-2)}
-.pill-btn{background:rgba(255,255,255,.04);border-color:var(--line-2);color:var(--ink-2)}
+.pill-btn{background:rgba(255,255,255,.04);border-color:var(--line-2);color:var(--ink-2);text-shadow:0 1px 8px rgba(0,0,0,.45)}
 .pill-btn:hover{background:rgba(201,160,90,.14);border-color:var(--gold);color:var(--gold-pale)}
 .pill-btn.dark{background:linear-gradient(140deg,#e2bd7e,#a97b34);border-color:transparent;color:#1b1308}
 .burger{background:rgba(255,255,255,.05);border-color:var(--line-2)}

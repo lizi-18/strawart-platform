@@ -47,8 +47,12 @@ function header(active) {
 }
 
 function hero(p) {
-  return `<section class="page-hero">
-  <div class="bg" style="background-image:url('${p.img}')"></div>
+  const slides = (p.slides && p.slides.length)
+    ? `\n  <div class="hero-slides" aria-hidden="true">${p.slides.map((s, i) =>
+        `<div class="hero-slide" style="background-image:url('${s}');animation-delay:${i * 8}s"></div>`).join('')}</div>`
+    : '';
+  return `<section class="page-hero${slides ? ' has-slides' : ''}">
+  <div class="bg" style="background-image:url('${p.img}')"></div>${slides}
   <div class="veil"></div>
   <div class="wrap">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
@@ -144,7 +148,18 @@ function scripts() {
 const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆画跨境定制平台：一件起订、7 天出样、28 国直发。')
   + header('index.html')
   + hero({
-      img: 'assets/works/shuanghe.jpg', kicker: '中国非遗 · 麦秆画 · 跨境定制',
+      img: 'assets/bg/bg-01-puyang-wangshi.jpg',
+      // 背景素材：取自 5 篇麦秆画报道的原图（已下载至 assets/bg/）
+      // 01 搜狐《全省50个！濮阳王氏麦秆画成功入选》 02 知乎《第八代王氏麦秆画传承人王华平作品鉴赏》
+      // 03 B站《在朴素中寻找繁华的民间瑰宝——麦秆画》 04/05 新浪《中国民间手工艺术巅峰之作——麦秆画 美妙绝伦》
+      slides: [
+        'assets/bg/bg-01-puyang-wangshi.jpg',
+        'assets/bg/bg-02-zhihu-wangshi.jpg',
+        'assets/bg/bg-03-pusu-fanhua.jpg',
+        'assets/bg/bg-04-sina-miaojue.jpg',
+        'assets/bg/bg-05-sina-maicao.jpg'
+      ],
+      kicker: '中国非遗 · 麦秆画 · 跨境定制',
       title: '把一根麦秆，做成世界收藏的艺术',
       sub: '从华北麦田到纽约客厅。选稿打样 → 手工制作 → 装裱质检 → 跨境直发，全链路可追踪；1 件起订，支持品牌联名与 OEM/ODM。',
       meta: [['28', '国家与地区直发'], ['3,400+', '跨境定制订单'], ['7 天', '出样 / 打样周期'], ['96%', '复购与转介绍']]

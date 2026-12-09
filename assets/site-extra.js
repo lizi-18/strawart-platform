@@ -405,11 +405,11 @@
   /* 全站背景：轮播（5 张实拍交叉淡入 + 缓慢推近） */
   if (!document.querySelector('.bg-rot')) {
     var SLIDES = [
-      'assets/works/mudan.jpg',
-      'assets/web2/changcheng-2.jpg',
-      'assets/works/shuanghe.jpg',
-      'assets/web2/shufa-1.jpg',
-      'assets/works/jinli.jpg'
+      'assets/bg/bg-01-puyang-wangshi.jpg',
+      'assets/bg/bg-02-zhihu-wangshi.jpg',
+      'assets/bg/bg-03-pusu-fanhua.jpg',
+      'assets/bg/bg-04-sina-miaojue.jpg',
+      'assets/bg/bg-05-sina-maicao.jpg'
     ];
     var rot = document.createElement('div');
     rot.className = 'bg-rot';

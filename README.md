@@ -1,4 +1,4 @@
-﻿# 麦秆画 · 跨境定制（多页站点）
+# 麦秆画 · 跨境定制（多页站点）
 
 在线预览：**https://lizi-18.github.io/strawart-platform/**
 仓库：https://github.com/lizi-18/strawart-platform
@@ -22,6 +22,22 @@
 - 报价器实时联动；物流查询 8 节点三态；FAQ 手风琴互斥
 - 卡片光标高光、图片悬停放大、顶部滚动进度条、移动端抽屉菜单
 - 语言面板 69 种语言，整页按需机器翻译并缓存
+
+## 背景轮播
+
+全站固定背景与首页首屏各有一组 5 张实拍交叉淡入轮播（首页额外带缓慢推近），
+统一使用 `assets/bg/` 下的 5 张图，节奏 40 秒一轮、每张约 8 秒：
+
+| 文件 | 出处（原图） |
+| --- | --- |
+| `bg-01-puyang-wangshi.jpg` | 搜狐《全省50个！濮阳王氏麦秆画成功入选》 |
+| `bg-02-zhihu-wangshi.jpg` | 知乎《第八代王氏麦秆画传承人王华平作品鉴赏》 |
+| `bg-03-pusu-fanhua.jpg` | B 站《在朴素中寻找繁华的民间瑰宝——麦秆画》 |
+| `bg-04-sina-miaojue.jpg` | 新浪《中国民间手工艺术巅峰之作——麦秆画 美妙绝伦》 |
+| `bg-05-sina-maicao.jpg` | 同上（第二幅） |
+
+换图只需替换 `assets/bg/` 里的文件，或改 `build.mjs` 中首页 `hero({ slides: [...] })`
+与 `assets/site-extra.js` 里的 `SLIDES` 数组，然后 `node build.mjs` 重新生成。
 
 ## 重新生成
 

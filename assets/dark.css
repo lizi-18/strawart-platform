@@ -356,3 +356,33 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
     radial-gradient(120% 90% at 50% 0%, rgba(8,6,3,.55), rgba(8,6,3,.78) 55%, rgba(8,6,3,.9)),
     linear-gradient(180deg, rgba(8,6,3,.5), rgba(10,7,4,.82));
 }
+
+/* ================= 首屏背景轮播（5 张实拍 · 交叉淡入 + 缓慢推近） ================= */
+.page-hero.has-slides{isolation:isolate}
+.page-hero .hero-slides{
+  position:absolute;inset:-8%;z-index:-3;overflow:hidden;pointer-events:none;
+}
+.page-hero .hero-slide{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transform:scale(1.05);
+  animation:heroSlide 40s linear infinite;
+  filter:saturate(.95) brightness(.9) contrast(1.05) blur(.5px);
+  will-change:opacity,transform;
+}
+@keyframes heroSlide{
+  0%   {opacity:0;    transform:scale(1.05)}
+  4%   {opacity:.85}
+  18%  {opacity:.85;  transform:scale(1.12)}
+  24%  {opacity:0;    transform:scale(1.15)}
+  100% {opacity:0;    transform:scale(1.05)}
+}
+/* 左侧文字区压暗、右侧留出画面，保证标题可读的同时看得见轮播 */
+.page-hero.has-slides .veil{
+  background:
+    linear-gradient(90deg, rgba(14,11,8,.92) 0%, rgba(14,11,8,.8) 26%, rgba(14,11,8,.5) 52%, rgba(14,11,8,.28) 78%, rgba(14,11,8,.34) 100%),
+    linear-gradient(180deg, rgba(14,11,8,.06) 0%, rgba(14,11,8,.24) 56%, rgba(14,11,8,.82) 90%, #14110d 100%);
+}
+@media(prefers-reduced-motion:reduce){
+  .page-hero .hero-slide{animation:none;opacity:0;transform:none}
+  .page-hero .hero-slide:first-child{opacity:.72}
+}

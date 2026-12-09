@@ -1,21 +1,21 @@
-/* ============================================================
-   麦秆画 · 高端轻奢国风（浅色体系）
-   底纹：低透明度麦秆纹理 + 柔光渐变
+﻿/* ============================================================
+   楹︾鐢?路 楂樼杞诲ア鍥介锛堟祬鑹蹭綋绯伙級
+   搴曠汗锛氫綆閫忔槑搴﹂害绉嗙汗鐞?+ 鏌斿厜娓愬彉
    ============================================================ */
 :root{
-  --ink:#241f16;          /* 墨 */
+  --ink:#241f16;          /* 澧?*/
   --ink-2:#3d3527;
   --mute:#6f6552;
   --mute-2:#8d8270;
-  --paper:#f8f4ea;        /* 宣纸 */
+  --paper:#f8f4ea;        /* 瀹ｇ焊 */
   --paper-2:#f2ebdc;
   --paper-3:#ece2d0;
   --card:#fffdf7;
-  --gold:#b98a3e;         /* 暗金 */
+  --gold:#b98a3e;         /* 鏆楅噾 */
   --gold-2:#d3ac6a;
   --gold-pale:#f0e2c4;
-  --cinnabar:#a63a2c;     /* 朱 */
-  --dai:#33443d;          /* 黛 */
+  --cinnabar:#a63a2c;     /* 鏈?*/
+  --dai:#33443d;          /* 榛?*/
   --line:rgba(120,92,48,.16);
   --line-2:rgba(120,92,48,.28);
   --r:16px; --r-s:10px;
@@ -33,7 +33,7 @@ body{
   font-family:var(--sans);line-height:1.85;-webkit-font-smoothing:antialiased;
   letter-spacing:.01em;overflow-x:hidden;
 }
-/* 麦秆纹理（低透）+ 柔光 */
+/* 楹︾绾圭悊锛堜綆閫忥級+ 鏌斿厜 */
 body::before{
   content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   background-image:
@@ -63,11 +63,11 @@ img{max-width:100%;display:block}
 .wrap{width:min(1180px,90vw);margin:0 auto}
 .center{text-align:center}
 
-/* ---------- 进度条 ---------- */
+/* ---------- 杩涘害鏉?---------- */
 .progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:120;
   background:linear-gradient(90deg,var(--gold-pale),var(--gold),var(--cinnabar));opacity:.8}
 
-/* ---------- 导航 ---------- */
+/* ---------- 瀵艰埅 ---------- */
 .hdr{
   position:sticky;top:0;z-index:100;height:74px;
   background:rgba(250,246,237,.82);
@@ -105,7 +105,7 @@ img{max-width:100%;display:block}
 .burger i{position:absolute;left:9px;right:9px;height:1.2px;background:var(--ink-2);transition:.3s}
 .burger i:nth-child(1){top:12px}.burger i:nth-child(2){top:17px}.burger i:nth-child(3){top:22px}
 
-/* ---------- 首屏 ---------- */
+/* ---------- 棣栧睆 ---------- */
 .page-hero{
   position:relative;min-height:clamp(520px,70vh,760px);display:flex;align-items:flex-end;
   padding:150px 0 90px;overflow:hidden;isolation:isolate;
@@ -127,7 +127,7 @@ img{max-width:100%;display:block}
 .hero-meta div{font-size:11px;color:var(--mute-2);letter-spacing:.06em}
 .hero-meta b{display:block;font-family:var(--serif);font-size:21px;color:var(--ink);letter-spacing:.02em;margin-bottom:2px}
 
-/* ---------- 区块 ---------- */
+/* ---------- 鍖哄潡 ---------- */
 section{scroll-margin-top:90px}
 .sec{padding:96px 0}
 .sec-tight{padding:64px 0}
@@ -138,11 +138,11 @@ section{scroll-margin-top:90px}
 .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);opacity:.6}
 .lead{font-size:16px;color:var(--ink-2);max-width:44em}
 
-/* 分割线：细 + 中间一点 */
+/* 鍒嗗壊绾匡細缁?+ 涓棿涓€鐐?*/
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line-2) 22%,var(--line-2) 78%,transparent);position:relative}
 .divider::after{content:"";position:absolute;left:50%;top:-1.5px;width:4px;height:4px;border-radius:50%;background:var(--gold-2);transform:translateX(-50%)}
 
-/* ---------- 按钮 ---------- */
+/* ---------- 鎸夐挳 ---------- */
 .btn{
   display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;
   font-size:13.5px;font-weight:500;letter-spacing:.04em;border:1px solid transparent;cursor:pointer;
@@ -157,7 +157,7 @@ section{scroll-margin-top:90px}
 .btn-ink{background:var(--ink);color:#f8f2e4}
 .btn-ink:hover{background:#332b1e;transform:translateY(-2px);box-shadow:0 18px 34px -20px rgba(36,31,22,.9)}
 
-/* ---------- 卡片 ---------- */
+/* ---------- 鍗＄墖 ---------- */
 .grid{display:grid;gap:22px}
 .g2{grid-template-columns:repeat(2,1fr)}
 .g3{grid-template-columns:repeat(3,1fr)}
@@ -175,12 +175,12 @@ section{scroll-margin-top:90px}
 .card .tagline{display:inline-block;margin-top:14px;font-size:10.5px;letter-spacing:.1em;color:var(--gold);
   background:rgba(185,138,62,.08);border:1px solid rgba(185,138,62,.22);border-radius:999px;padding:3px 11px}
 
-/* 图片：柔光 + 微妙虚化 + 悬浮浮起 */
+/* 鍥剧墖锛氭煍鍏?+ 寰铏氬寲 + 鎮诞娴捣 */
 .pic{position:relative;overflow:hidden;border-radius:var(--r);background:var(--paper-2);
   box-shadow:var(--shadow-s);border:1px solid rgba(255,255,255,.7);
   transition:transform .5s var(--ease),box-shadow .5s;
 }
-.pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.97) blur(.3px);transition:transform .9s var(--ease),filter .6s}
+.pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.98);transition:transform .9s var(--ease),filter .6s}
 .pic:hover{transform:translateY(-7px);box-shadow:var(--shadow-m)}
 .pic:hover img{transform:scale(1.045);filter:saturate(1.04) blur(0)}
 .pic .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(50,35,15,0),rgba(50,35,15,.42));pointer-events:none}
@@ -191,14 +191,14 @@ section{scroll-margin-top:90px}
 .masonry{columns:3;column-gap:18px}
 .masonry .pic{margin-bottom:18px;break-inside:avoid}
 
-/* 数据条 */
+/* 鏁版嵁鏉?*/
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
   border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .stats div{background:rgba(255,253,247,.9);padding:26px 20px}
 .stats b{display:block;font-family:var(--serif);font-size:clamp(22px,2.3vw,30px);color:var(--ink);font-weight:500;letter-spacing:.02em}
 .stats span{font-size:11px;color:var(--mute-2);letter-spacing:.06em}
 
-/* 步骤器 */
+/* 姝ラ鍣?*/
 .steps{display:grid;grid-template-columns:290px 1fr;gap:40px;align-items:start;margin-top:44px}
 .step-list{display:flex;flex-direction:column;gap:2px}
 .step-btn{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:12px 12px;
@@ -218,7 +218,7 @@ section{scroll-margin-top:90px}
 .step-panel li{font-size:12.5px;color:var(--mute);display:flex;gap:10px}
 .step-panel li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--gold-2);margin-top:10px;flex:0 0 auto}
 
-/* 表格 */
+/* 琛ㄦ牸 */
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px;border:1px solid var(--line);
   border-radius:var(--r);overflow:hidden;background:rgba(255,253,247,.8)}
 .tbl th,.tbl td{padding:15px 16px;text-align:left;border-bottom:1px solid rgba(120,92,48,.1)}
@@ -227,13 +227,13 @@ section{scroll-margin-top:90px}
 .tbl td{color:var(--mute)}
 .tbl td:first-of-type{color:var(--gold)}
 
-/* 引用 */
+/* 寮曠敤 */
 .quote{border-left:2px solid var(--gold-2);padding:20px 26px;border-radius:0 12px 12px 0;
   background:linear-gradient(90deg,rgba(240,226,196,.5),transparent);font-family:var(--serif);
   font-size:16px;color:var(--ink-2);line-height:2;letter-spacing:.02em}
 .quote small{display:block;font-family:var(--sans);font-size:11px;color:var(--mute-2);margin-top:12px;letter-spacing:.08em}
 
-/* 时间线 */
+/* 鏃堕棿绾?*/
 .tl{position:relative;margin-top:42px;padding-left:28px}
 .tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;
   background:linear-gradient(180deg,transparent,rgba(185,138,62,.45),transparent)}
@@ -252,7 +252,7 @@ section{scroll-margin-top:90px}
 .cta-band h2{font-family:var(--serif);font-size:clamp(24px,2.9vw,34px);color:var(--ink);margin-bottom:14px;font-weight:500;letter-spacing:.02em}
 .cta-band p{color:var(--mute);max-width:38em;margin:0 auto 26px;font-size:14px}
 
-/* 页脚 */
+/* 椤佃剼 */
 .ftr{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(246,240,228,.6),rgba(238,230,214,.9));padding:56px 0 26px}
 .ftr-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:34px}
 .ftr p{font-size:12px;color:var(--mute-2);max-width:26em;margin-top:14px;line-height:1.9}
@@ -262,7 +262,7 @@ section{scroll-margin-top:90px}
 .ftr-btm{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
   gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mute-2);letter-spacing:.04em}
 
-/* ---------- 浮动客服 ---------- */
+/* ---------- 娴姩瀹㈡湇 ---------- */
 .chat-btn{position:fixed;right:26px;bottom:26px;z-index:130;width:54px;height:54px;border-radius:50%;border:0;
   background:var(--ink);color:#f8f2e4;display:grid;place-items:center;cursor:pointer;
   box-shadow:0 18px 40px -18px rgba(36,31,22,.9);transition:transform .3s var(--ease)}
@@ -295,7 +295,7 @@ section{scroll-margin-top:90px}
 .chat-tip::after{content:"";position:absolute;right:-6px;bottom:16px;width:11px;height:11px;transform:rotate(45deg);
   background:#fffdf8;border-right:1px solid var(--line-2);border-top:1px solid var(--line-2)}
 
-/* ---------- 语言 ---------- */
+/* ---------- 璇█ ---------- */
 .lang-pick{position:relative}
 .lang-cur{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;cursor:pointer;
   border:1px solid var(--line-2);background:rgba(255,255,255,.6);color:var(--ink-2);font-size:12px;letter-spacing:.03em}
@@ -314,7 +314,7 @@ section{scroll-margin-top:90px}
 .lang-item:hover{background:#f5eddd}
 .lang-note{padding:7px 12px;font-size:10px;color:var(--mute-2);border-top:1px solid var(--line);background:#fbf7ee}
 
-/* ---------- 灯箱 / 详情 ---------- */
+/* ---------- 鐏 / 璇︽儏 ---------- */
 .lb{position:fixed;inset:0;z-index:200;display:none;background:rgba(28,22,12,.86);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lb.open{display:grid;place-items:center;animation:lbIn .3s var(--ease)}
@@ -340,7 +340,7 @@ section{scroll-margin-top:90px}
   background:rgba(28,22,12,.6);color:#f7e6c2;font-size:19px;cursor:pointer}
 @media(max-width:820px){ .lb .frame{grid-template-columns:1fr;max-height:92vh} .lb .frame img{max-height:52vh} }
 
-/* ---------- 表单 ---------- */
+/* ---------- 琛ㄥ崟 ---------- */
 .field2{margin-bottom:16px}
 .field2 label{display:block;font-size:11px;color:var(--mute);margin-bottom:7px;letter-spacing:.08em}
 .field2 input,.field2 textarea,.field2 select{width:100%;border:1px solid var(--line-2);background:#fff;border-radius:9px;
@@ -353,7 +353,7 @@ section{scroll-margin-top:90px}
   border-radius:10px;padding:12px 14px;font-size:12.5px}
 .ok-banner.show{display:block;animation:lbIn .3s}
 
-/* ---------- 地图 ---------- */
+/* ---------- 鍦板浘 ---------- */
 .map-wrap{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fffdf8;
   box-shadow:var(--shadow-s);padding:26px}
 .map-svg{width:100%;height:auto;display:block}
@@ -368,7 +368,7 @@ section{scroll-margin-top:90px}
 .map-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:11px;color:var(--mute-2)}
 .map-legend i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:6px}
 
-/* ---------- 弹窗（文生图） ---------- */
+/* ---------- 寮圭獥锛堟枃鐢熷浘锛?---------- */
 .modal{position:fixed;inset:0;z-index:210;display:none;place-items:center;background:rgba(28,22,12,.8);
   backdrop-filter:blur(6px);padding:20px}
 .modal.open{display:grid;animation:lbIn .3s var(--ease)}
@@ -391,7 +391,7 @@ section{scroll-margin-top:90px}
 .draft .meta2 span{display:block;margin-bottom:5px}
 @media(max-width:760px){ .draft{grid-template-columns:1fr} }
 
-/* ---------- VCR 演示 ---------- */
+/* ---------- VCR 婕旂ず ---------- */
 .vcr{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
   background:#161208;box-shadow:var(--shadow-l)}
 .vcr .stage{position:relative;aspect-ratio:16/9;overflow:hidden}
@@ -417,13 +417,13 @@ section{scroll-margin-top:90px}
 .vcr .chapters button:hover{border-color:var(--gold);color:var(--gold)}
 .vcr .chapters button.on{background:var(--ink);color:#f7e6c2;border-color:var(--ink)}
 
-/* ---------- 动效 ---------- */
+/* ---------- 鍔ㄦ晥 ---------- */
 .reveal{opacity:0;transform:translateY(24px);filter:blur(2px);
   transition:opacity .95s var(--ease),transform .95s var(--ease),filter .95s var(--ease)}
 .reveal.in{opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
 
-/* ---------- 响应式 ---------- */
+/* ---------- 鍝嶅簲寮?---------- */
 @media(max-width:1080px){
   .nav a{padding:9px 8px;font-size:12.4px}
   .g4{grid-template-columns:repeat(2,1fr)}
@@ -453,7 +453,7 @@ section{scroll-margin-top:90px}
 .drawer.open{display:flex}
 .drawer a{font-family:var(--serif);font-size:21px;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
 .drawer .x{align-self:flex-end;font-size:26px;color:var(--mute);background:none;border:0;cursor:pointer}
-/* ================= 提升可读性 & 高级感（覆盖） ================= */
+/* ================= 鎻愬崌鍙鎬?& 楂樼骇鎰燂紙瑕嗙洊锛?================= */
 :root{
   --mute:#584f3e;
   --mute-2:#746a56;
@@ -471,7 +471,7 @@ body{line-height:1.9}
 .stats span{color:#746a56}
 .ftr p,.ftr a,.ftr span{color:#5f563f}
 
-/* 纸面层次：细颗粒 + 微弱晕染 */
+/* 绾搁潰灞傛锛氱粏棰楃矑 + 寰急鏅曟煋 */
 body::before{
   background-image:
     radial-gradient(900px 620px at 86% -8%, rgba(236,206,152,.6), transparent 60%),
@@ -482,7 +482,7 @@ body::before{
   opacity:.085;
 }
 
-/* ================= 地图：更精致 ================= */
+/* ================= 鍦板浘锛氭洿绮捐嚧 ================= */
 .map-wrap{
   background:
     radial-gradient(80% 60% at 50% 0%, rgba(255,255,255,.9), rgba(250,246,236,.6) 60%),
@@ -501,7 +501,7 @@ body::before{
 .map-legend{color:#746a56}
 .map-legend i{background:#b98a3e}
 
-/* ================= VCR：更电影感 ================= */
+/* ================= VCR锛氭洿鐢靛奖鎰?================= */
 .vcr{background:#12100a;box-shadow:0 40px 90px -50px rgba(40,30,10,.85)}
 .vcr .stage::before{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;
@@ -516,7 +516,7 @@ body::before{
 .vcr .cap b{font-size:19px;text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .vcr .chapters button.on{background:#f0e2c4;color:#3a2c14;border-color:#d3ac6a}
 
-/* ================= 客户实景：挂墙预览 ================= */
+/* ================= 瀹㈡埛瀹炴櫙锛氭寕澧欓瑙?================= */
 .room-stage{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;
   border:1px solid var(--line);box-shadow:var(--shadow-m);background:#efe8d8}
 .room-stage > img{width:100%;height:100%;object-fit:cover;display:block}
@@ -541,7 +541,7 @@ body::before{
 .art-picker button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px rgba(36,31,22,.18)}
 @media(max-width:620px){ .room-stage .art-frame{width:38%} }
 
-/* ================= 可读性修正 + 背景层次 ================= */
+/* ================= 鍙鎬т慨姝?+ 鑳屾櫙灞傛 ================= */
 :root{
   --ink:#1a160f;
   --ink-2:#2b251c;
@@ -553,7 +553,7 @@ body::before{
   --line-2:rgba(110,84,40,.34);
 }
 
-/* 纸张底色：暖米 → 淡青 → 微胭脂，三色过渡不再单调 */
+/* 绾稿紶搴曡壊锛氭殩绫?鈫?娣￠潚 鈫?寰儹鑴傦紝涓夎壊杩囨浮涓嶅啀鍗曡皟 */
 body{
   background:
     radial-gradient(1100px 700px at 88% -10%, rgba(240,220,180,.55), transparent 62%),
@@ -577,7 +577,7 @@ body::after{
     linear-gradient(180deg, rgba(252,248,240,.35), rgba(240,232,216,.55));
 }
 
-/* 首屏：文字下方更实的纸白 */
+/* 棣栧睆锛氭枃瀛椾笅鏂规洿瀹炵殑绾哥櫧 */
 .page-hero .veil{
   background:
     radial-gradient(120% 100% at 12% 4%, rgba(255,254,250,1), rgba(255,253,247,.97) 30%, rgba(251,247,238,.78) 56%, rgba(248,244,234,.4)),
@@ -587,7 +587,7 @@ body::after{
 .page-hero p{color:#3f382a}
 .kicker{color:#7a5a20}
 
-/* 文字统一加深 */
+/* 鏂囧瓧缁熶竴鍔犳繁 */
 .sec-head h2,.card h3,.step-panel h3,.cta-band h2,.modal h3{color:#1a160f}
 .sec-head p,.card p,.step-panel p,.step-list li,.tl-item p,.modal p.hint{color:#453d30}
 .eyebrow{color:#7a5a20}
@@ -603,7 +603,7 @@ body::after{
 .pic figcaption{color:#fff8e8}
 .pic figcaption b{color:#fffdf5}
 
-/* 分区色带：让页面有呼吸，不整片一个色 */
+/* 鍒嗗尯鑹插甫锛氳椤甸潰鏈夊懠鍚革紝涓嶆暣鐗囦竴涓壊 */
 section.sec:nth-of-type(3n+2){
   background:linear-gradient(180deg, rgba(226,236,226,.5), rgba(244,238,226,.25));
   border-top:1px solid rgba(110,84,40,.1);
@@ -619,12 +619,12 @@ section.sec:nth-of-type(3n+3){
 }
 .ftr{background:linear-gradient(180deg,rgba(240,232,216,.7),rgba(230,220,200,.9))}
 
-/* 体验工坊：顶部步骤可点 */
+/* 浣撻獙宸ュ潑锛氶《閮ㄦ楠ゅ彲鐐?*/
 .xh-steps span{cursor:pointer;transition:.2s}
 .xh-steps span:hover{border-color:var(--gold);color:var(--gold)}
 .xh-steps span.locked{opacity:.45;cursor:not-allowed}
 
-/* ================= 定制：创作台 ================= */
+/* ================= 瀹氬埗锛氬垱浣滃彴 ================= */
 .upload{
   display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
   border:1px dashed var(--line-2);border-radius:12px;padding:26px 16px;text-align:center;
@@ -642,13 +642,13 @@ section.sec:nth-of-type(3n+3){
 .preview-meta{margin-top:10px;font-size:11.5px;color:var(--mute-2);display:flex;justify-content:space-between;gap:10px}
 .preview-meta b{color:var(--gold-2);font-weight:500}
 
-/* 定制：原图对照 */
+/* 瀹氬埗锛氬師鍥惧鐓?*/
 .preview-frame img{object-fit:cover}
 .cmp{margin-top:12px;display:grid;gap:8px}
 .cmp-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(255,255,255,.03)}
 .cmp-item span{display:block;font-size:10px;letter-spacing:.12em;color:var(--gold-2);margin-bottom:3px}
 .cmp-item p{font-size:12px;color:var(--mute);line-height:1.7}
-/* 工坊实景（体验页） */
+/* 宸ュ潑瀹炴櫙锛堜綋楠岄〉锛?*/
 .real-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
 .real-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-s)}
 .real-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.96)}
@@ -657,7 +657,7 @@ section.sec:nth-of-type(3n+3){
 @media(max-width:900px){.real-strip{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.real-strip{grid-template-columns:1fr}}
 
-/* 聊天内生成 */
+/* 鑱婂ぉ鍐呯敓鎴?*/
 .chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:9px 11px 0}
 .chat-quick a{font-size:10.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line-2);
   color:var(--gold-2);background:rgba(255,255,255,.03);transition:.2s}
@@ -679,10 +679,10 @@ section.sec:nth-of-type(3n+3){
 .chat-bd{max-height:360px}
 
 /* ============================================================
-   随心定制 / BESPOKE
+   闅忓績瀹氬埗 / BESPOKE
    ============================================================ */
 #bespoke,#concierge{scroll-margin-top:86px}
-/* 选项按钮基础样式（原站缺失，统一补齐） */
+/* 閫夐」鎸夐挳鍩虹鏍峰紡锛堝師绔欑己澶憋紝缁熶竴琛ラ綈锛?*/
 .opt{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   padding:7px 13px;border-radius:999px;border:1px solid var(--line-2);
@@ -696,7 +696,7 @@ section.sec:nth-of-type(3n+3){
   box-shadow:0 8px 18px -12px rgba(214,178,110,.8);
 }
 
-/* 起点横条 */
+/* 璧风偣妯潯 */
 .bz-strip-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:22px}
 .bz-strip-head h2{font-family:var(--serif);font-size:clamp(22px,2.5vw,31px);line-height:1.35;margin:12px 0 0;color:var(--ink);font-weight:500}
 .bz-strip-head p{max-width:400px;font-size:12.5px;line-height:1.85;color:var(--mute);margin:0 0 3px}
@@ -709,7 +709,7 @@ section.sec:nth-of-type(3n+3){
 .bz-strip-item figcaption b{display:block;font-family:var(--serif);font-size:14px;letter-spacing:.05em}
 .bz-strip-item figcaption span{display:block;font-size:10px;color:rgba(240,226,199,.55);margin-top:3px}
 
-/* 首页：自由定制入口 */
+/* 棣栭〉锛氳嚜鐢卞畾鍒跺叆鍙?*/
 .bz-home{
   display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px;
   padding:22px 24px;border:1px dashed rgba(201,160,90,.35);border-radius:14px;
@@ -720,7 +720,7 @@ section.sec:nth-of-type(3n+3){
 .bz-home .btn{flex:0 0 auto;white-space:nowrap}
 @media(max-width:760px){.bz-home{flex-direction:column;align-items:flex-start;gap:16px}}
 
-/* 工作台布局 */
+/* 宸ヤ綔鍙板竷灞€ */
 .bz-wrap{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(330px,.82fr);gap:26px;align-items:start;margin-top:30px}
 .bz-form{display:grid;gap:18px;min-width:0}
 .bz-step{
@@ -749,7 +749,7 @@ section.sec:nth-of-type(3n+3){
 .bz-mini .opt{font-size:10.5px;padding:4px 10px;color:var(--mute)}
 .bz-mini .opt.on{color:#1b1308}
 
-/* 上传 */
+/* 涓婁紶 */
 .bz-drop{display:flex;flex-direction:column;gap:8px;padding:22px 16px}
 .bz-drop svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .bz-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
@@ -761,7 +761,7 @@ section.sec:nth-of-type(3n+3){
 }
 .bz-thumb button:hover{background:var(--cinnabar)}
 
-/* 表单：两列 */
+/* 琛ㄥ崟锛氫袱鍒?*/
 .bz-grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
 .bz-span2{grid-column:1/-1}
 .bz-step .field2{margin-bottom:14px}
@@ -782,7 +782,7 @@ section.sec:nth-of-type(3n+3){
 }
 .bz-step textarea{resize:vertical;min-height:104px;line-height:1.8}
 
-/* 尺寸 / 数量 */
+/* 灏哄 / 鏁伴噺 */
 .bz-size{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .bz-size input{
   width:76px!important;padding:10px 8px!important;text-align:center;font-size:14px;font-family:var(--serif);
@@ -797,7 +797,7 @@ section.sec:nth-of-type(3n+3){
 .bz-submit-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .bz-submit-row .btn{justify-content:center}
 
-/* 右侧需求单 */
+/* 鍙充晶闇€姹傚崟 */
 .bz-summary{
   position:sticky;top:86px;max-height:calc(100vh - 104px);overflow:auto;scrollbar-width:thin;
   border:1px solid var(--line);border-radius:16px;padding:22px;
@@ -854,7 +854,7 @@ section.sec:nth-of-type(3n+3){
 .bz-mine-acts button:hover{border-color:var(--gold);color:var(--gold-2)}
 .bz-fine{margin:16px 0 0;font-size:9.5px;line-height:1.75;color:rgba(240,226,199,.36);text-align:center}
 
-/* 客服渠道 */
+/* 瀹㈡湇娓犻亾 */
 .bz-chan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
 .bz-chan-card{display:block;padding:24px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(165deg,rgba(32,26,18,.8),rgba(20,16,11,.9));transition:.28s}
 .bz-chan-card:hover{transform:translateY(-4px);border-color:rgba(201,160,90,.44);box-shadow:var(--shadow-m)}
@@ -867,7 +867,7 @@ section.sec:nth-of-type(3n+3){
 .bz-promise b{font-family:var(--serif);font-size:15px;color:var(--gold-pale);font-weight:500}
 .bz-promise span{font-size:11.5px;color:var(--mute);line-height:1.8}
 
-/* 流程 */
+/* 娴佺▼ */
 .bz-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-top:1px solid var(--line)}
 .bz-flow-item{position:relative;padding:24px 20px 8px 0}
 .bz-flow-item::before{content:"";position:absolute;left:0;top:-3px;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,160,90,.12)}
@@ -876,7 +876,7 @@ section.sec:nth-of-type(3n+3){
 .bz-flow-item p{font-size:11.5px;line-height:1.8;color:var(--mute);margin:0 0 10px;max-width:230px}
 .bz-flow-item span{font-size:10px;letter-spacing:.06em;color:var(--gold-2);padding:3px 9px;border:1px solid rgba(201,160,90,.3);border-radius:999px}
 
-/* 需求单弹层 */
+/* 闇€姹傚崟寮瑰眰 */
 .bz-modal .box{padding:26px}
 .bz-modal-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .bz-modal-h .eyebrow{font-size:9px}
@@ -893,7 +893,7 @@ section.sec:nth-of-type(3n+3){
 .bz-modal-acts .btn{justify-content:center;font-size:12px;padding:10px 14px}
 .bz-modal-acts .btn-gold{flex:1 1 200px}
 
-/* 轻提示 */
+/* 杞绘彁绀?*/
 .bz-toast{
   position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);z-index:400;
   padding:10px 18px;border-radius:999px;border:1px solid rgba(201,160,90,.4);
@@ -913,7 +913,7 @@ section.sec:nth-of-type(3n+3){
   .bz-flow-item::before{display:none}
   .bz-flow-item{border-top:1px solid var(--line);padding-top:18px}
 }
-/* 矮屏：让参考价与提交按钮始终在需求单首屏可见 */
+/* 鐭睆锛氳鍙傝€冧环涓庢彁浜ゆ寜閽缁堝湪闇€姹傚崟棣栧睆鍙 */
 @media(min-width:1001px) and (max-height:900px){
   .bz-preview{display:none}
   .bz-preview-acts{margin-top:0}
@@ -938,8 +938,7 @@ section.sec:nth-of-type(3n+3){
 }
 
 /* ============================================================
-   作品：文化导读 / 渊源与寓意
-   ============================================================ */
+   浣滃搧锛氭枃鍖栧璇?/ 娓婃簮涓庡瘬鎰?   ============================================================ */
 .works-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
 .works-top .chips{margin:0}
 .works-top .sec-head h2{font-family:var(--serif);font-weight:500}
@@ -992,7 +991,7 @@ section.sec:nth-of-type(3n+3){
 .ri-body p{margin:12px 0 0;font-size:12px;line-height:2;color:var(--mute)}
 .ri-body p span{display:block;font-size:9px;letter-spacing:.14em;color:var(--gold-2);margin-bottom:4px}
 
-/* 作品弹层：渊源 / 寓意 / 关键词 */
+/* 浣滃搧寮瑰眰锛氭笂婧?/ 瀵撴剰 / 鍏抽敭璇?*/
 .lb .side .story{margin:0 0 14px}
 .lb .side .ws{margin-bottom:12px}
 .lb .side .ws span{display:block;font-size:9px;letter-spacing:.16em;color:var(--gold-2);margin-bottom:4px}
@@ -1015,7 +1014,7 @@ section.sec:nth-of-type(3n+3){
   .ri-tags{display:none}
 }
 /* ============================================================
-   作品页：上传你的图 → 挂墙预览
+   浣滃搧椤碉細涓婁紶浣犵殑鍥?鈫?鎸傚棰勮
    ============================================================ */
 .stage-steps{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:0 0 24px}
 .stage-steps span{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--mute);letter-spacing:.02em}
@@ -1045,7 +1044,7 @@ section.sec:nth-of-type(3n+3){
   .stage-actions .btn{flex:1 1 auto}
 }
 /* ============================================================
-   买家账户：登录 / 注册 / 门禁
+   涔板璐︽埛锛氱櫥褰?/ 娉ㄥ唽 / 闂ㄧ
    ============================================================ */
 .auth-wrap{position:relative;display:flex;align-items:center}
 .auth-btn{white-space:nowrap}
@@ -1091,7 +1090,7 @@ section.sec:nth-of-type(3n+3){
 .drawer-auth{margin-top:auto;border-top:1px solid var(--line);padding-top:16px;color:var(--gold-2) !important}
 @media(max-width:620px){.auth-box{padding:22px}.auth-lock{padding:16px}}
 /* ============================================================
-   作品页：买家评价
+   浣滃搧椤碉細涔板璇勪环
    ============================================================ */
 .review-top{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin:24px 0 20px;padding:18px 22px;
   border:1px solid var(--line);border-radius:14px;background:rgba(201,160,90,.05)}
@@ -1117,8 +1116,13 @@ section.sec:nth-of-type(3n+3){
 .review-note{margin:16px 0 0;font-size:10px;line-height:1.7;color:var(--mute-2);text-align:center}
 @media(max-width:1000px){.review-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.review-grid{grid-template-columns:1fr}.review-top{padding:16px}}
-.review-quote::before{content:"“"}
-.review-quote::after{content:"”"}
+.review-quote::before{content:"鈥?}
+.review-quote::after{content:"鈥?}
 .review-meaning b{font-weight:500;color:var(--gold-2)}
 .review-meaning em{font-style:normal;opacity:.82}
-.review-meaning em::before{content:" · "}
+.review-meaning em::before{content:" 路 "}
+/* 鍦板浘杞粨鏇存竻鏅?*/
+.map-svg{shape-rendering:geometricPrecision}
+.map-svg .grid{stroke:rgba(185,138,62,.2);stroke-width:.6}
+.map-svg .land{stroke:rgba(120,86,30,.82);stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round}
+.map-svg .route{stroke:rgba(185,138,62,.72);stroke-width:1}

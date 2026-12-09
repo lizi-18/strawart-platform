@@ -282,65 +282,88 @@
     chatPanel.insertBefore(qr, chatPanel.querySelector('.chat-in'));
   }
 
-  /* ---------------- 全球地图 ---------------- */
+  /* ---------------- 全球地图：抽象板块 · 麦秆肌理 ---------------- */
   var map = $('#worldMap');
   if (map) {
-    var R = [
-      { id: 'us', x: 175, y: 168, t: '北美', pages: 'custom.html', info: '美国 / 加拿大：DHL 3–5 天，DDP 可选' },
-      { id: 'eu', x: 452, y: 138, t: '欧洲', pages: 'custom.html', info: '欧盟：DHL 4–7 天，含 VAT 递延方案' },
-      { id: 'uk', x: 418, y: 128, t: '英国', pages: 'custom.html', info: '英国：4–6 天，艺术品低税率' },
-      { id: 'me', x: 512, y: 190, t: '中东', pages: 'custom.html', info: '阿联酋 / 沙特：5–8 天，可做门到门' },
-      { id: 'in', x: 566, y: 214, t: '南亚', pages: 'custom.html', info: '印度 / 巴基斯坦：5–8 天' },
-      { id: 'sea', x: 640, y: 250, t: '东南亚', pages: 'custom.html', info: '新马泰越：3–5 天，专线小包' },
-      { id: 'jp', x: 712, y: 168, t: '日韩', pages: 'custom.html', info: '日本 / 韩国：2–4 天' },
-      { id: 'au', x: 706, y: 296, t: '澳新', pages: 'custom.html', info: '澳洲 / 新西兰：5–8 天' },
-      { id: 'br', x: 268, y: 268, t: '南美', pages: 'custom.html', info: '巴西 / 智利：7–12 天，可拼箱' },
-      { id: 'af', x: 470, y: 236, t: '非洲', pages: 'custom.html', info: '南非 / 尼日利亚：7–12 天' }
+    var REGIONS = [
+      { id: 'na', t: '北美', cx: 210, cy: 178, lx: 210, ly: 168,
+        info: '美国 / 加拿大：DHL 3–5 天，DDP 可选',
+        d: 'M108 142 C132 92 202 76 266 98 C316 114 332 158 312 194 C298 220 268 242 236 252 C202 264 162 246 136 214 C116 190 100 166 108 142 Z' },
+      { id: 'eu', t: '欧洲', cx: 508, cy: 146, lx: 508, ly: 136,
+        info: '欧盟：DHL 4–7 天，含 VAT 递延方案',
+        d: 'M448 118 C474 90 522 88 552 108 C574 124 568 158 546 178 C522 200 484 202 460 184 C436 166 430 140 448 118 Z' },
+      { id: 'af', t: '非洲', cx: 512, cy: 318, lx: 512, ly: 308,
+        info: '南非 / 尼日利亚：7–12 天',
+        d: 'M462 226 C498 204 548 214 572 248 C594 282 584 340 556 392 C540 422 512 438 490 420 C464 398 452 348 452 302 C452 266 454 242 462 226 Z' },
+      { id: 'me', t: '中东', cx: 624, cy: 232, lx: 624, ly: 220, dx: -16,
+        info: '阿联酋 / 沙特：5–8 天，可做门到门',
+        d: 'M592 198 C618 180 656 184 674 206 C692 228 682 256 660 270 C638 284 610 276 598 254 C588 236 584 212 592 198 Z' },
+      { id: 'in', t: '南亚', cx: 730, cy: 292, lx: 730, ly: 280, dx: 40, dy: 26,
+        info: '印度 / 巴基斯坦：5–8 天',
+        d: 'M684 232 C710 216 742 226 754 252 C766 280 750 316 728 332 C708 346 688 332 682 308 C676 282 674 248 684 232 Z' },
+      { id: 'sea', t: '东南亚', cx: 802, cy: 336, lx: 802, ly: 326, dx: 18, dy: 8,
+        info: '新马泰越：3–5 天，专线小包',
+        d: 'M766 296 C792 280 824 288 840 308 C856 328 850 360 830 378 C808 396 780 388 768 366 C756 344 754 312 766 296 Z' },
+      { id: 'au', t: '大洋洲', cx: 866, cy: 456, lx: 866, ly: 446, dx: 8, dy: 8,
+        info: '澳洲 / 新西兰：5–8 天',
+        d: 'M812 416 C842 394 886 400 908 426 C930 452 918 490 892 506 C866 522 832 510 816 486 C802 464 800 436 812 416 Z' }
     ];
-    map.innerHTML = '<svg class="map-svg" viewBox="0 0 800 400" role="img" aria-label="全球交付地图">'
+    var ROUTES = [
+      { to: 'na', d: 'M782 236 C650 140 430 108 210 178' },
+      { to: 'eu', d: 'M782 236 C704 152 606 128 508 146' },
+      { to: 'af', d: 'M782 236 C680 262 600 300 512 318' },
+      { to: 'me', d: 'M782 236 C720 236 664 234 608 232' },
+      { to: 'in', d: 'M782 236 C772 286 772 304 770 318' },
+      { to: 'sea', d: 'M782 236 C804 286 814 324 820 344' },
+      { to: 'au', d: 'M782 236 C850 306 870 396 874 464' }
+    ];
+
+    map.innerHTML = '<svg class="map-svg" viewBox="0 0 1000 560" role="img" aria-label="全球区域关联地图">'
       + '<defs>'
-      + '<linearGradient id="mapSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f3ecdc"/></linearGradient>'
-      + '<linearGradient id="mapLand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(214,178,116,.34)"/><stop offset="1" stop-color="rgba(196,158,96,.2)"/></linearGradient>'
+      + '<linearGradient id="mapPaper" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#eee1c8"/></linearGradient>'
+      + '<linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0" stop-color="#ecd8b3"/><stop offset="1" stop-color="#d6b986"/></linearGradient>'
+      + '<pattern id="mapDots" width="26" height="26" patternUnits="userSpaceOnUse">'
+      + '<circle cx="1.4" cy="1.4" r="1" fill="#8a6a3a" opacity=".16"/></pattern>'
+      + '<pattern id="strawTex" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">'
+      + '<line x1="0" y1="0" x2="0" y2="7" stroke="#8a6a3a" stroke-width=".7" opacity=".22"/>'
+      + '<line x1="3.5" y1="0" x2="3.5" y2="7" stroke="#b08a4a" stroke-width=".45" opacity=".14"/></pattern>'
       + '</defs>'
-      + '<rect class="ocean" width="800" height="400"/>'
-      + '<g class="grid">'
-      + Array.from({length:7},function(_,i){ return '<line x1="0" y1="' + (i*66+20) + '" x2="800" y2="' + (i*66+20) + '"/>'; }).join('')
-      + Array.from({length:11},function(_,i){ return '<line x1="' + (i*80) + '" y1="0" x2="' + (i*80) + '" y2="400"/>'; }).join('')
-      + '</g>'
-      + '<g class="land">'
-      + '<path d="M120 96l46-26 62-8 54 18 30 30-14 34-34 16-26 34-40 6-30-22-30-30z"/>'
-      + '<path d="M212 214l30 12 18 34-12 42-22 30-20-26 4-46z"/>'
-      + '<path d="M392 92l52-14 44 8 24 22-16 24-38 6-30 20-28-14-12-26z"/>'
-      + '<path d="M414 176l52-8 36 20 8 40-26 44-36 10-26-30-14-44z"/>'
-      + '<path d="M520 96l90-16 90 16 46 34-16 34-58 10-40 26-46-6-38-30-30-38z"/>'
-      + '<path d="M690 268l40-8 26 18-10 26-34 8-26-16z"/>'
-      + '</g>'
-      + '<g class="route">'
-      + '<path d="M600 150 C 480 90, 320 80, 200 150"/>'
-      + '<path d="M600 150 C 560 110, 470 100, 430 128"/>'
-      + '<path d="M600 150 C 560 180, 520 190, 500 196"/>'
-      + '<path d="M600 150 C 620 200, 640 230, 636 246"/>'
-      + '<path d="M600 150 C 660 140, 700 150, 706 164"/>'
-      + '<path d="M600 150 C 660 220, 690 270, 700 292"/>'
-      + '<path d="M600 150 C 480 220, 330 260, 272 266"/>'
-      + '<path d="M600 150 C 560 200, 520 230, 486 234"/>'
-      + '</g>'
-      + R.map(function(p){
-          return '<g class="pin" data-info="' + p.info + '" data-t="' + p.t + '">'
-            + '<circle class="halo" cx="' + p.x + '" cy="' + p.y + '" r="8"/>'
-            + '<circle class="dot" cx="' + p.x + '" cy="' + p.y + '" r="3.2"/>'
-            + '<text x="' + (p.x + 10) + '" y="' + (p.y + 4) + '">' + p.t + '</text></g>';
+      + '<rect class="ocean" width="1000" height="560" fill="url(#mapPaper)"/>'
+      + '<rect class="dots" width="1000" height="560" fill="url(#mapDots)"/>'
+      + '<g class="routes">' + ROUTES.map(function (r) {
+          return '<path id="route-' + r.to + '" class="route" d="' + r.d + '"/>';
+        }).join('') + '</g>'
+      + '<g class="flows" aria-hidden="true">' + ROUTES.map(function (r, i) {
+          return '<circle class="flow" r="2.2">'
+            + '<animateMotion dur="' + (6 + (i % 3)) + 's" begin="' + (i * 0.65).toFixed(2) + 's" repeatCount="indefinite">'
+            + '<mpath href="#route-' + r.to + '"/></animateMotion></circle>';
+        }).join('') + '</g>'
+      + REGIONS.map(function (r) {
+          return '<g class="pin region" transform="translate(' + (r.dx || 0) + ' ' + (r.dy || 0) + ')" data-t="' + r.t + '" data-info="' + r.info + '">'
+            + '<path class="shape" d="' + r.d + '"/>'
+            + '<path class="grain" d="' + r.d + '"/>'
+            + '<circle class="halo" cx="' + r.cx + '" cy="' + r.cy + '" r="10"/>'
+            + '<circle class="dot" cx="' + r.cx + '" cy="' + r.cy + '" r="4"/>'
+            + '<text x="' + r.lx + '" y="' + r.ly + '" text-anchor="middle">' + r.t + '</text>'
+            + '<circle class="hit" cx="' + r.cx + '" cy="' + r.cy + '" r="24" fill="transparent"/>'
+            + '</g>';
         }).join('')
-      + '<g class="pin" data-info="中国工坊：上海 / 宁波出港" data-t="中国">'
-      + '<circle class="halo" cx="600" cy="150" r="12"/><circle class="dot" cx="600" cy="150" r="4.6"/>'
-      + '<text x="612" y="154" style="fill:#f7dfae">中国</text></g>'
+      + '<g class="pin hub" data-t="中国" data-info="中国工坊：上海 / 宁波出港">'
+      + '<circle class="halo" cx="782" cy="236" r="14"/><circle class="dot" cx="782" cy="236" r="5.4"/>'
+      + '<text x="748" y="242" text-anchor="end" class="hub-label">中国</text>'
+      + '<circle class="hit" cx="782" cy="236" r="26" fill="transparent"/></g>'
       + '</svg>';
+
     var info = document.createElement('div');
     info.className = 'map-legend';
-    info.innerHTML = '<span><i></i>点击任一节点查看该地区时效</span><span id="mapInfo" style="color:#f0c778"></span>';
+    info.innerHTML = '<span><i></i>点击任一板块查看该地区时效</span>'
+      + '<span id="mapInfo" style="color:#8a6524"></span>'
+      + '<small>抽象区域示意 · 非精确地理边界</small>';
     map.parentNode.appendChild(info);
-    $$('.pin', map).forEach(function(g){
-      g.addEventListener('click', function(){
+    $$('.pin', map).forEach(function (g) {
+      g.addEventListener('click', function () {
         var el = document.getElementById('mapInfo');
         el.textContent = g.dataset.t + ' · ' + g.dataset.info;
       });

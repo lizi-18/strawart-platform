@@ -989,3 +989,21 @@ Object.assign(window.EXTRA_EN, {
   '林女士': 'Ms. Lin', '王先生': 'Mr. Wang', '陈总': 'Mr. Chen', '周女士': 'Ms. Zhou',
   '5 星': '5 stars'
 });
+/* 首页新交互与地图 v2 */
+Object.assign(window.EXTRA_EN, {
+  '点击作品图，直接看作者、渊源与寓意；不跳转。':
+    'Click a work to see its maker, origin and meaning — no page jump.',
+  '点击任一板块查看该地区时效': 'Click a region to see delivery times',
+  '抽象区域示意 · 非精确地理边界': 'Abstract regions · not exact borders',
+  '北美': 'North America', '欧洲': 'Europe', '非洲': 'Africa',
+  '中东': 'Middle East', '南亚': 'South Asia', '东南亚': 'Southeast Asia',
+  '大洋洲': 'Oceania', '中国': 'China',
+  '美国 / 加拿大：DHL 3–5 天，DDP 可选': 'US / Canada: DHL 3–5 days, DDP available',
+  '欧盟：DHL 4–7 天，含 VAT 递延方案': 'EU: DHL 4–7 days, VAT deferral available',
+  '南非 / 尼日利亚：7–12 天': 'South Africa / Nigeria: 7–12 days',
+  '阿联酋 / 沙特：5–8 天，可做门到门': 'UAE / Saudi Arabia: 5–8 days, door-to-door',
+  '印度 / 巴基斯坦：5–8 天': 'India / Pakistan: 5–8 days',
+  '新马泰越：3–5 天，专线小包': 'Singapore / Malaysia / Thailand / Vietnam: 3–5 days',
+  '澳洲 / 新西兰：5–8 天': 'Australia / New Zealand: 5–8 days',
+  '中国工坊：上海 / 宁波出港': 'China workshop: ships from Shanghai / Ningbo'
+});

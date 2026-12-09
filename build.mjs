@@ -162,20 +162,46 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
         <p>工坊常备三款版式，7 天内出货；也可按你的尺寸、配色与包装重新制作。每幅作品都附渊源与寓意，见作品墙。</p></div>
       <div style="height:34px"></div>
       <div class="grid g3">
-        ${[['assets/works/mudan.jpg', '金牡丹', 'Golden Peony', '60 × 90 cm', '289', 'peony'],
-           ['assets/works/shuanghe.jpg', '双鹤朝阳', 'Cranes at Sunrise', '40 × 60 cm', '189', 'crane'],
-           ['assets/works/koi-lotus.jpg', '金鲤莲池', 'Golden Carp in a Lotus Pond', '60 × 42 cm', '189', 'koi']]
-          .map(([img, zh, en, size, price, theme]) => `<a class="card reveal" href="custom.html?theme=${theme}" style="display:block">
+        ${[
+          {
+            img: 'assets/works/mudan.jpg', zh: '金牡丹', en: 'Golden Peony', size: '60 × 90 cm', price: '289', theme: 'peony',
+            artist: '王砚秋',
+            desc: '以 1,100 片麦秆分 12 级色阶拼出牡丹花头，花瓣由深到浅逐层压叠，最长一片不过 2mm。',
+            origin: '牡丹自唐代起被称为「花王」，刘禹锡写「唯有牡丹真国色」；宋代欧阳修《洛阳牡丹记》记录了洛阳赏牡丹的风气。麦秆画以剖开的麦秆分色拼瓣，用秸秆本来的金黄代替颜料。',
+            meaning: '花开富贵、圆满盛世。民间常题「花开富贵」，婚庆、乔迁、开业都适合挂牡丹。',
+            tags: '花王|富贵|圆满'
+          },
+          {
+            img: 'assets/works/shuanghe.jpg', zh: '双鹤朝阳', en: 'Cranes at Sunrise', size: '40 × 60 cm', price: '189', theme: 'crane',
+            artist: '李守拙',
+            desc: '双鹤取「贺寿」意，芦苇只用三种色阶，靠排列疏密做出风动感。',
+            origin: '鹤在宋代院体画中已是独立题材，宋徽宗《瑞鹤图》描绘汴京宣德门上空的鹤群。鹤被视为仙禽，常与松、云、朝阳组合，寓意「松鹤延年」。',
+            meaning: '长寿、高洁、夫妻和鸣。双鹤朝阳多作贺寿礼，朝阳也象征新的开始。',
+            tags: '仙禽|长寿|和鸣'
+          },
+          {
+            img: 'assets/works/koi-lotus.jpg', zh: '金鲤莲池', en: 'Golden Carp in a Lotus Pond', size: '60 × 42 cm', price: '189', theme: 'koi',
+            artist: '非遗工坊',
+            desc: '两条锦鲤游于荷花、荷叶间，黑底衬金鳞；鱼鳞用烫色分深浅，水波以细线勾出。',
+            origin: '金鱼与莲花是最常见的吉祥组合：鱼谐音「余」，莲谐音「连」，合起来就是「连年有余」。宋代瓷器上已有鱼藻纹，民间年画把它画成「吉庆有余」。这幅作品以黑底衬金鳞，莲花用浅色麦秆层层叠瓣。',
+            meaning: '吉庆有余、连年丰足。取「连年有余」之意，适合挂在餐厅、客厅，也适合作为开业或乔迁礼。',
+            tags: '吉庆|有余|莲池'
+          }
+        ].map((w) => `<div class="card reveal" data-lb="${w.img}" data-title="${w.zh}" data-sub="${w.en}"
+            data-artist="${w.artist}" data-theme="${w.theme}" data-size="${w.size}" data-price="$${w.price}"
+            data-desc="${w.desc}" data-origin="${w.origin}" data-meaning="${w.meaning}" data-tags="${w.tags}"
+            style="display:block;cursor:zoom-in">
             <figure class="pic" style="aspect-ratio:4/5;border:0;border-radius:0">
-              <img src="${img}" alt="${zh} 麦秆画" loading="lazy">
+              <img src="${w.img}" alt="${w.zh} 麦秆画" loading="lazy">
               <div class="shade"></div>
-              <figcaption><b>${zh}</b><span>${en}</span></figcaption>
+              <figcaption><b>${w.zh}</b><span>${w.en}</span></figcaption>
             </figure>
             <div class="pad" style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-size:12px;color:rgba(240,226,199,.6)">${size}</span>
-              <span style="font-family:var(--serif);font-size:16px;color:#f2ce8b">$${price}</span>
-            </div></a>`).join('')}
+              <span style="font-size:12px;color:rgba(240,226,199,.6)">${w.size}</span>
+              <span style="font-family:var(--serif);font-size:16px;color:#f2ce8b">$${w.price}</span>
+            </div></div>`).join('')}
       </div>
+      <p class="feature-hint">点击作品图，直接看作者、渊源与寓意；不跳转。</p>
       <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <a class="btn btn-ghost" href="gallery.html">看作品与寓意
           <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

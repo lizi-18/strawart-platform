@@ -457,4 +457,66 @@
       var tb2 = document.getElementById('t2iBtn');
       if (tb2) tb2.click();
     });
-  }})();
+  }
+
+  /* ---------------- FAQ search filter ---------------- */
+  var faqAccs = $$('.acc');
+  if (faqAccs.length) {
+    var faqStyle = document.createElement('style');
+    faqStyle.textContent = '.faq-tools{display:flex;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}'
+      + '.faq-search{flex:1 1 180px;min-width:0;border:1px solid rgba(228,181,95,.28);background:rgba(0,0,0,.35);border-radius:10px;padding:10px 12px;color:#f8eeda;font-size:12.5px;outline:none;font-family:inherit}'
+      + '.faq-search::placeholder{color:rgba(240,226,199,.35)}'
+      + '.faq-search:focus{border-color:rgba(228,181,95,.7);box-shadow:0 0 0 3px rgba(228,181,95,.12)}'
+      + '.faq-count{font-size:11px;color:rgba(240,226,199,.45);white-space:nowrap}'
+      + '.faq-none{display:none;margin:10px 0 2px;padding:12px;border:1px dashed rgba(228,181,95,.22);border-radius:10px;color:rgba(240,226,199,.55);font-size:12.5px;line-height:1.6}'
+      + '.faq-none.on{display:block}';
+    document.head.appendChild(faqStyle);
+
+    faqAccs.forEach(function(acc, idx){
+      var details = $$('details', acc);
+      if (!details.length) return;
+      acc.id = acc.id || ('faqAcc' + idx);
+      var tools = document.createElement('div');
+      tools.className = 'faq-tools';
+      tools.setAttribute('role', 'search');
+      var input = document.createElement('input');
+      input.type = 'search';
+      input.className = 'faq-search';
+      input.placeholder = '\u641c\u7d22\u95ee\u9898\uff0c\u5982\uff1a\u8fd0\u8d39 / \u8d77\u8ba2\u91cf';
+      input.setAttribute('aria-label', '\u641c\u7d22\u5e38\u89c1\u95ee\u9898');
+      input.setAttribute('aria-controls', acc.id);
+      var count = document.createElement('span');
+      count.className = 'faq-count';
+      count.setAttribute('aria-live', 'polite');
+      count.textContent = details.length + ' \u6761';
+      var none = document.createElement('div');
+      none.className = 'faq-none';
+      none.setAttribute('role', 'status');
+      none.textContent = '\u6ca1\u6709\u5339\u914d\u7684\u95ee\u9898\uff0c\u8bd5\u8bd5\u201c\u8fd0\u8d39\u201d\u6216\u201c\u8d77\u8ba2\u91cf\u201d\u3002';
+      tools.appendChild(input);
+      tools.appendChild(count);
+      acc.parentNode.insertBefore(tools, acc);
+      acc.parentNode.insertBefore(none, acc.nextSibling);
+
+      function applyFaqFilter(){
+        var q = input.value.trim().toLowerCase();
+        var visible = 0;
+        details.forEach(function(d){
+          var text = (d.textContent || '').toLowerCase();
+          var hit = !q || text.indexOf(q) !== -1;
+          d.hidden = !hit;
+          if (!hit) d.open = false;
+          if (hit) visible++;
+        });
+        count.textContent = q ? visible + ' \u6761' : details.length + ' \u6761';
+        none.classList.toggle('on', !!q && visible === 0);
+      }
+      input.addEventListener('input', applyFaqFilter);
+      input.addEventListener('search', applyFaqFilter);
+      input.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') { input.value = ''; applyFaqFilter(); input.blur(); }
+      });
+      applyFaqFilter();
+    });
+  }
+})();

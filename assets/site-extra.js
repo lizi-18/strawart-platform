@@ -39,11 +39,25 @@
       + '<div class="frame"><div class="imgbox"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div><div class="side">'
       + '<div class="k">WORKS / 作品详情</div><h3></h3><div class="en"></div>'
       + '<div class="desc"></div>'
+      + '<div class="story"></div>'
       + '<div class="rows"></div>'
       + '<a class="btn btn-gold" style="margin-top:16px;justify-content:center" href="custom.html">定制这幅</a>'
       + '</div></div>';
     document.body.appendChild(lb);
     var img = lb.querySelector('img'), idx = 0;
+    var story = lb.querySelector('.story');
+    function storyBlock(label, text){
+      if (!text) return null;
+      var box = document.createElement('div');
+      box.className = 'ws';
+      var k = document.createElement('span');
+      k.textContent = label;
+      var p = document.createElement('p');
+      p.textContent = text;
+      box.appendChild(k); box.appendChild(p);
+      story.appendChild(box);
+      return box;
+    }
     function show(i){
       idx = (i + items.length) % items.length;
       var el = items[idx];
@@ -52,6 +66,20 @@
       lb.querySelector('h3').textContent = d.title || '';
       lb.querySelector('.en').textContent = d.sub || '';
       lb.querySelector('.desc').textContent = d.desc || '';
+      story.innerHTML = '';
+      storyBlock('渊源 / ORIGIN', d.origin);
+      storyBlock('寓意 / MEANING', d.meaning);
+      if (d.tags) {
+        var tagWrap = document.createElement('div');
+        tagWrap.className = 'ws-tags';
+        d.tags.split('|').forEach(function(t){
+          if (!t) return;
+          var tag = document.createElement('i');
+          tag.textContent = t;
+          tagWrap.appendChild(tag);
+        });
+        story.appendChild(tagWrap);
+      }
       lb.querySelector('.rows').innerHTML =
         '<div><span>制作传承人</span><b>' + (d.artist || '工坊工匠') + '</b></div>'
         + '<div><span>尺寸</span><b>' + (d.size || '可定制') + '</b></div>'
@@ -59,6 +87,7 @@
         + '<div><span>工期</span><b>7–15 天（含国际运输）</b></div>'
         + '<div><span>参考价</span><b>' + (d.price || '询价') + '</b></div>';
       lb.querySelector('.btn-gold').href = 'custom.html?theme=' + (d.theme || 'peony');
+      if (window.SA_LANG && window.SA_LANG.refresh) setTimeout(window.SA_LANG.refresh, 0);
     }
     function open(i){ show(i); lb.classList.add('open'); document.documentElement.style.overflow = 'hidden'; }
     function close(){ lb.classList.remove('open'); document.documentElement.style.overflow = ''; }
@@ -85,7 +114,7 @@
       ['assets/web/n4.jpg', '选材 · 只取中段笔直的部分', '01 选秆'],
       ['assets/web2/changcheng-1.jpg', '剖切 · 一根剖成 4–6 条，厚约 0.2mm', '02 剖秆'],
       ['assets/web/g5.jpg', '分色 · 按 12 级色阶人工分拣', '03 分色'],
-      ['assets/web2/zoushou-2.jpg', '烫色 · 烙铁控温，烫出明暗', '04 烫色'],
+      ['assets/web2/zoushou-1.jpg', '烫色 · 烙铁控温，烫出明暗', '04 烫色'],
       ['assets/works/mudan.jpg', '拼贴 · 暗部先贴、亮部后压', '05 拼贴'],
       ['assets/works/shuanghe.jpg', '装裱 · 无酸卡纸 + 实木框', '06 装裱']
     ];
@@ -328,7 +357,7 @@
       + '<p class="hint">输入一句描述，生成一张麦秆画风格的构图草案（本地生成，不走大模型；用于和客户对齐构图，不是成品）。</p>'
       + '<div class="prompt-row"><input id="t2iPrompt" placeholder="例如：两只白鹤立在芦苇边，浅金背景，横向构图">'
       + '<button class="btn btn-gold" id="t2iGo" type="button">生成</button></div>'
-      + '<div class="chips2">' + ['花鸟小品', '双鹤朝阳', '锦鲤静水', '书法条幅', '山水长卷', '人物肖像']
+      + '<div class="chips2">' + ['花鸟小品', '双鹤朝阳', '金鲤莲池', '书法条幅', '山水长卷', '人物肖像']
           .map(function(t){ return '<button type="button" data-t="' + t + '">' + t + '</button>'; }).join('') + '</div>'
       + '<div class="draft"><div class="canvas" id="t2iCanvas"></div>'
       + '<div class="meta2" id="t2iMeta"><b>草案说明</b><span>输入描述后生成</span></div></div>'

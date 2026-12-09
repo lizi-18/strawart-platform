@@ -176,12 +176,12 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
   + `<section class="sec"><div class="wrap">
       <div class="sec-head reveal"><div class="eyebrow">精选系列 / FEATURED</div>
         <h2>小批量现货，即刻可发</h2>
-        <p>工坊常备三款版式，7 天内出货；也可按你的尺寸、配色与包装重新制作。</p></div>
+        <p>工坊常备三款版式，7 天内出货；也可按你的尺寸、配色与包装重新制作。每幅作品都附渊源与寓意，见作品墙。</p></div>
       <div style="height:34px"></div>
       <div class="grid g3">
         ${[['assets/works/mudan.jpg', '金牡丹', 'Golden Peony', '60 × 90 cm', '289', 'peony'],
            ['assets/works/shuanghe.jpg', '双鹤朝阳', 'Cranes at Sunrise', '40 × 60 cm', '189', 'crane'],
-           ['assets/works/jinli.jpg', '锦鲤静水', 'Koi in Still Water', '40 × 60 cm', '169', 'koi']]
+           ['assets/works/jinli-lotus.jpg', '金鲤莲池', 'Golden Carp in a Lotus Pond', '60 × 42 cm', '189', 'koi']]
           .map(([img, zh, en, size, price, theme]) => `<a class="card reveal" href="custom.html?theme=${theme}" style="display:block">
             <figure class="pic" style="aspect-ratio:4/5;border:0;border-radius:0">
               <img src="${img}" alt="${zh} 麦秆画" loading="lazy">
@@ -193,8 +193,11 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
               <span style="font-family:var(--serif);font-size:16px;color:#f2ce8b">$${price}</span>
             </div></a>`).join('')}
       </div>
-      <div style="margin-top:22px"><a class="btn btn-ghost" href="gallery.html">查看全部作品
-        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-ghost" href="gallery.html">看作品与寓意
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="read-jump" href="gallery.html#readings">先读三把读画钥匙</a>
+      </div>
       <div class="bz-home reveal">
         <div>
           <b>没有你要的题材？</b>
@@ -301,7 +304,7 @@ const craft = head('制作工艺 · 麦秆画 | STRAW ART ATELIER', '六道大�
       </div>
     </div></section>`
   + `<section class="sec-tight"><div class="wrap"><div class="masonry" style="columns:3">
-      ${[['assets/web2/changcheng-1.jpg', '裁片与拼贴'], ['assets/web/n4.jpg', '成品细节'], ['assets/web2/zoushou-2.jpg', '装裱前检查']]
+      ${[['assets/web2/changcheng-1.jpg', '裁片与拼贴'], ['assets/web/n4.jpg', '成品细节'], ['assets/web2/zoushou-1.jpg', '装裱前检查']]
         .map(([img, cap]) => `<figure class="pic reveal" style="aspect-ratio:4/5">
           <img src="${img}" alt="${cap}" loading="lazy"><div class="shade"></div>
           <figcaption><b>${cap}</b><span>WORKSHOP</span></figcaption></figure>`).join('')}
@@ -351,28 +354,154 @@ render(0);
 </script>`;
 
 /* 作品 */
+/* 作品：图、题、材质、渊源、寓意 */
+const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 const WORKS = [
-  ['assets/works/mudan.jpg', '金牡丹', '金牡丹', '60 × 90 cm', '289', 'peony', 'flower', '王砚秋', '以 1,100 片麦秆分 12 级色阶拼出牡丹花头，花瓣由深到浅逐层压叠，最长一片不过 2mm。'],
-  ['assets/works/shuanghe.jpg', '双鹤朝阳', '双鹤朝阳', '40 × 60 cm', '189', 'crane', 'flower', '李守拙', '双鹤取“贺寿”意，芦苇只用三种色阶，靠排列疏密做出风动感。'],
-  ['assets/works/jinli.jpg', '锦鲤静水', '锦鲤静水', '40 × 60 cm', '169', 'koi', 'water', '陈玉兰', '鱼身用烫色做出鳞片明暗，水面留白不贴秆，靠背板本身呼吸。'],
-  ['assets/web/n1.jpg', '麦秆拼贴一', '来源：公开报道', '40 × 60 cm', '189', 'crane', 'flower', '周广德', '工坊常备构图，适合做礼赠与门店陈列，可按尺寸放大。'],
-  ['assets/web/n3.jpg', '麦秆拼贴二', '来源：公开图库', '40 × 60 cm', '169', 'koi', 'water', '苏秀英', '深底浅鱼，对比强，适合深色墙面。'],
-  ['assets/web2/shufa-1.jpg', '书法题材', '来源：公开报道', '40 × 60 cm', '199', 'crane', 'calli', '赵德海', '以麦秆拼出字口与飞白，笔画边缘要求 0.5mm 内；一幅字约 300 片。'],
-  ['assets/web2/shufa-2.jpg', '书法题材二', '来源：公开报道', '40 × 60 cm', '199', 'crane', 'calli', '赵德海', '同一幅字可换底色与落款位置，适合企业题词。'],
-  ['assets/web2/renwu-1.jpg', '人物题材', '来源：公开报道', '60 × 90 cm', '299', 'peony', 'figure', '王砚秋', '人物最难在眼神与颧骨过渡，需要把麦秆剖到 0.2mm 再叠三次。'],
-  ['assets/web2/renwu-2.jpg', '人物题材二', '来源：公开报道', '60 × 90 cm', '299', 'peony', 'figure', '王砚秋', '服饰部分用深色秆压形，皮肤用浅色秆提亮，一幅约 96 工时。'],
-  ['assets/web2/zoushou-1.jpg', '走兽题材', '来源：公开报道', '40 × 60 cm', '219', 'koi', 'beast', '李守拙', '虎纹靠烫色深浅做出毛流方向，局部用细条拼出胡须。'],
-  ['assets/web2/zoushou-2.jpg', '走兽题材二', '来源：公开报道', '40 × 60 cm', '219', 'koi', 'beast', '周广德', '走兽题材适合做生肖年礼，可配木盒与证书。'],
-  ['assets/web2/changcheng-1.jpg', '建筑题材', '来源：公开作品', '60 × 90 cm', '289', 'moon', 'land', '陈玉兰', '城墙砖缝用短条拼出透视，远近靠色阶拉开空气感。'],
-  ['assets/web2/changcheng-2.jpg', '山水题材', '来源：公开报道', '60 × 90 cm', '289', 'moon', 'land', '苏秀英', '山体以大色块打底，再叠细条做皴法，云气留白。'],
-  ['assets/web/n2.jpg', '山水题材二', '来源：公开图库', '40 × 60 cm', '189', 'moon', 'land', '赵德海', '横向构图适合沙发背景墙，可加铝挂片。']
+  {
+    img: 'assets/works/mudan.jpg', zh: '金牡丹', en: 'Golden Peony', size: '60 × 90 cm', price: '289',
+    theme: 'peony', cat: 'flower', artist: '王砚秋',
+    desc: '以 1,100 片麦秆分 12 级色阶拼出牡丹花头，花瓣由深到浅逐层压叠，最长一片不过 2mm。',
+    origin: '牡丹自唐代起被称为「花王」，刘禹锡写「唯有牡丹真国色」；宋代欧阳修《洛阳牡丹记》记录了洛阳赏牡丹的风气。麦秆画以剖开的麦秆分色拼瓣，用秸秆本来的金黄代替颜料。',
+    meaning: '花开富贵、圆满盛世。民间常题「花开富贵」，婚庆、乔迁、开业都适合挂牡丹。',
+    tags: ['花王', '富贵', '圆满']
+  },
+  {
+    img: 'assets/works/shuanghe.jpg', zh: '双鹤朝阳', en: 'Cranes at Sunrise', size: '40 × 60 cm', price: '189',
+    theme: 'crane', cat: 'flower', artist: '李守拙',
+    desc: '双鹤取「贺寿」意，芦苇只用三种色阶，靠排列疏密做出风动感。',
+    origin: '鹤在宋代院体画中已是独立题材，宋徽宗《瑞鹤图》描绘汴京宣德门上空的鹤群。鹤被视为仙禽，常与松、云、朝阳组合，寓意「松鹤延年」。',
+    meaning: '长寿、高洁、夫妻和鸣。双鹤朝阳多作贺寿礼，朝阳也象征新的开始。',
+    tags: ['仙禽', '长寿', '和鸣']
+  },
+  {
+    img: 'assets/works/jinli-lotus.jpg', zh: '金鲤莲池', en: 'Golden Carp in a Lotus Pond', size: '60 × 42 cm', price: '189',
+    theme: 'koi', cat: 'water', artist: '非遗工坊',
+    desc: '黑底金鳞，三尾金鲤游于莲叶间；鱼鳞用烫色分深浅，水波以细线勾出。',
+    origin: '金鱼与莲花是最常见的吉祥组合：鱼谐音「余」，莲谐音「连」，合起来就是「连年有余」。宋代瓷器上已有鱼藻纹，民间年画把它画成「吉庆有余」。这幅作品以黑底衬金鳞，莲花用浅色麦秆层层叠瓣。',
+    meaning: '吉庆有余、连年丰足。画面题「吉庆有余」，适合挂在餐厅、客厅，也适合作为开业或乔迁礼。',
+    tags: ['吉庆', '有余', '莲池']
+  },
+  {
+    img: 'assets/web2/shufa-1.jpg', zh: '书法题材', en: 'Calligraphy', size: '40 × 60 cm', price: '199',
+    theme: 'crane', cat: 'calli', artist: '赵德海',
+    desc: '以麦秆拼出字口与飞白，笔画边缘要求 0.5mm 内；一幅字约 300 片。',
+    origin: '书法是汉字的书写艺术，楷、行、草、隶、篆各有法度。麦秆画把字拆成细条拼贴，笔画边缘要求 0.5mm 内，飞白处留出背板，接近刻字的立体感。',
+    meaning: '「文以载道」「字如其人」。书法题材适合题写家训、企业理念或一句祝福，把想说的话变成可以挂起来的家风。',
+    tags: ['法度', '飞白', '文心']
+  },
+  {
+    img: 'assets/works/lady-fan.jpg', zh: '仕女团扇', en: 'Lady with a Round Fan', size: '60 × 80 cm', price: '299',
+    theme: 'portrait', cat: 'figure', artist: '非遗工坊',
+    desc: '仕女高髻簪花，手持团扇回眸；发丝与衣纹用 0.2mm 细条分层叠贴。',
+    origin: '仕女画在唐代成熟，周昉、张萱笔下的人物丰腴雍容；宋代以后更重神情与衣纹。团扇自汉代起就是女性随身之物，圆形也象征团圆。麦秆画把发丝、衣褶剖成细条，层层叠贴。',
+    meaning: '东方女性之美、团圆与家风。仕女与瑞兽同框，也有「家宅安宁、福气相伴」的祝愿。',
+    tags: ['仕女', '团圆', '家风']
+  },
+  {
+    img: 'assets/web2/renwu-2.jpg', zh: '人物题材二', en: 'Portrait II', size: '60 × 90 cm', price: '299',
+    theme: 'peony', cat: 'figure', artist: '王砚秋',
+    desc: '服饰部分用深色秆压形，皮肤用浅色秆提亮，一幅约 96 工时。',
+    origin: '服饰用深色秆压形、皮肤用浅色秆提亮，思路接近工笔重彩的「三矾九染」：一层层罩染，直到颜色有了厚度。',
+    meaning: '让日常有了仪式感。把一个人画成麦秆画，是比照片更慢、也更郑重的纪念。',
+    tags: ['工笔', '层次', '仪式']
+  },
+  {
+    img: 'assets/web2/zoushou-1.jpg', zh: '走兽题材', en: 'Animal', size: '40 × 60 cm', price: '219',
+    theme: 'koi', cat: 'beast', artist: '李守拙',
+    desc: '虎纹靠烫色深浅做出毛流方向，局部用细条拼出胡须。',
+    origin: '虎在民间被视为「百兽之王」，虎符、虎头鞋、镇宅虎都承载护佑之意；十二生肖中的虎，又代表勇猛与行动力。麦秆画用烫色深浅做出毛流方向。',
+    meaning: '镇宅、驱邪、纳吉。适合生肖礼、书房与门厅，也适合送给正在创业或远行的人。',
+    tags: ['镇宅', '勇毅', '生肖']
+  },
+  {
+    img: 'assets/works/lingtai-rabbit.jpg', zh: '灵台瑞兔', en: 'Rabbit of Lingtai', size: '40 × 42 cm', price: '219',
+    theme: 'moon', cat: 'beast', artist: '灵台非遗工坊',
+    desc: '卧兔与攀藤小鼠、葫芦同框；毛流靠烫色深浅做出方向，葫芦用浅金秆片压叠。',
+    origin: '兔在十二生肖中排第四，民间视为温和、机敏的瑞兽；玉兔捣药的传说把它和月亮、长寿连在一起。甘肃灵台的麦秆画是当地非遗项目，这幅以兔、鼠与葫芦藤构成「福禄多子」的小景。',
+    meaning: '玉兔呈祥、福禄多子、五谷丰登。适合生肖礼、中秋礼与乔迁。',
+    tags: ['玉兔', '福禄', '丰年']
+  },
+  {
+    img: 'assets/web2/changcheng-1.jpg', zh: '建筑题材', en: 'Architecture', size: '60 × 90 cm', price: '289',
+    theme: 'moon', cat: 'land', artist: '陈玉兰',
+    desc: '城墙砖缝用短条拼出透视，远近靠色阶拉开空气感。',
+    origin: '长城始建于春秋战国，秦代连缀成万里防线。麦秆画用短条拼出砖缝与透视，远近靠色阶拉开空气感，是中国「家国」意象的载体。',
+    meaning: '坚固、守望、家国天下。适合企业空间、书房，也适合作为送给远方朋友的礼物。',
+    tags: ['家国', '坚固', '守望']
+  },
+  {
+    img: 'assets/web2/changcheng-2.jpg', zh: '山水题材', en: 'Landscape', size: '60 × 90 cm', price: '289',
+    theme: 'moon', cat: 'land', artist: '苏秀英',
+    desc: '山体以大色块打底，再叠细条做皴法，云气留白。',
+    origin: '山水画在五代、北宋走向成熟，荆浩、董源等以「皴法」表现山石质感；宋人讲「可游可居」，看画如在山中行走。麦秆画叠细条做皴，云气处留白。',
+    meaning: '胸襟、卧游、宁静致远。适合客厅与茶室，让一面墙有了远近与呼吸。',
+    tags: ['卧游', '皴法', '胸襟']
+  },
+  {
+    img: 'assets/web/n2.jpg', zh: '山水题材二', en: 'Landscape II', size: '40 × 60 cm', price: '189',
+    theme: 'moon', cat: 'land', artist: '赵德海',
+    desc: '横向构图适合沙发背景墙，可加铝挂片。',
+    origin: '横向长卷是中国书画特有的观看方式：随卷展开，像一段一段地走路。留白给云水，也给看画的人留下想象。',
+    meaning: '行万里路、心随境远。横向构图适合沙发背景墙，也适合挂在长桌或走廊尽头。',
+    tags: ['长卷', '留白', '行旅']
+  },
+  {
+    img: 'assets/works/peony-butterfly.jpg', zh: '蝶恋花', en: 'Butterflies and Peonies', size: '40 × 56 cm', price: '199',
+    theme: 'peony', cat: 'flower', artist: '非遗工坊',
+    desc: '白瓣红蕊的牡丹居中，明黄芍药在侧，两只黄蝶停在左上；花瓣用卷曲秆片做出立体起伏。',
+    origin: '牡丹与芍药并称「花中二绝」，唐代宫廷与民间都爱簪花、赏花；蝴蝶在花间，是「蝶恋花」的经典构图。麦秆画以染色秆片卷出花瓣的起伏，蝶翅用极细的条拼出纹理。',
+    meaning: '国色天香、富贵长春；「蝶」与「耋」同音，也祝长寿。适合婚庆、长辈寿礼与客厅。',
+    tags: ['牡丹', '蝴蝶', '长寿']
+  },
+  {
+    img: 'assets/works/lotus-kingfisher.jpg', zh: '荷塘清趣', en: 'Lotus Pond in Summer', size: '60 × 55 cm', price: '219',
+    theme: 'crane', cat: 'flower', artist: '彭阳匠人',
+    desc: '荷叶翻卷，白莲与粉荷相间，翠鸟停在荷梗上；水波以细线勾出，背景留黑。',
+    origin: '荷塘与翠鸟是花鸟画的经典小景。荷花「出淤泥而不染」，在文人画里象征高洁；翠鸟点破水面，让静景有了动静。麦秆画用深浅秆片叠出荷叶的翻卷与水光。',
+    meaning: '清雅、高洁、和合。适合茶室、书房，也适合送给喜欢安静的人。',
+    tags: ['清雅', '高洁', '和合']
+  },
+  {
+    img: 'assets/works/peony-pheasant.jpg', zh: '国色天香', en: 'National Beauty', size: '45 × 50 cm', price: '239',
+    theme: 'peony', cat: 'flower', artist: '庄浪',
+    desc: '黄、红双色牡丹层叠绽放，彩羽锦鸡立于枝干；右上题「国色天香」，花瓣以深浅秆片压叠。',
+    origin: '锦鸡在传统文化中是「五德之禽」之一，羽毛华美；牡丹与锦鸡同框，取「锦上添花」之意。麦秆画用不同深浅的秆片表现羽毛的层叠与光泽。',
+    meaning: '好上加好、富贵吉庆。适合开业、升迁、婚庆等喜事。',
+    tags: ['国色', '锦鸡', '富贵']
+  },
+  {
+    img: 'assets/works/peacock.jpg', zh: '前程似锦', en: 'A Bright Future', size: '50 × 50 cm', price: '259',
+    theme: 'crane', cat: 'beast', artist: '庄浪',
+    desc: '蓝孔雀昂首立于山石，尾羽层叠；眼斑用深浅秆片拼出，蓝色在黑色背景上更亮。',
+    origin: '孔雀在民间被视为「文禽」，羽尾华美，象征文明与吉祥；「前程似锦」是常见的祝词。麦秆画把孔雀尾羽的「眼斑」用不同色阶的秆片一片片拼出。',
+    meaning: '前程似锦、吉祥如意。适合送给考生、创业者，或作为企业礼。',
+    tags: ['孔雀', '前程', '吉祥']
+  }
 ];
-const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山水、书法、人物、走兽、建筑，14 幅麦秆画实拍与参考价。')
+
+const READ_KEYS = [
+  {
+    k: '谐音 / PUNS', t: '谐音：画里的声音',
+    p: '鱼与「余」同音，所以画鱼是「年年有余」；蝙蝠与「福」同音，瓶子与「平」同音。中国人把祝福藏进发音里，画是看得见的吉祥话。'
+  },
+  {
+    k: '象征 / SYMBOLS', t: '象征：一物一品格',
+    p: '牡丹是花王，象征富贵；鹤是仙禽，象征长寿；松四季常青，象征坚韧；虎镇宅，象征勇毅。读懂物，就读懂了人的愿望。'
+  },
+  {
+    k: '留白 / NEGATIVE SPACE', t: '留白：空不是没有',
+    p: '山水画里的空白可以是云、是水、是雾，也给看画的人留出呼吸与想象。麦秆画不贴满整块板，背板的颜色也在参与构图。'
+  }
+];
+
+const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '15 幅麦秆画实拍，逐幅讲解渊源与寓意：牡丹、双鹤、金鲤、仕女、瑞兔、荷花、孔雀、长城与山水。')
   + header('gallery.html')
   + hero({
       img: 'assets/web2/shufa-1.jpg', kicker: '作品墙 / GALLERY',
-      title: '十四个题材，都是麦秆做的',
-      sub: '花鸟、山水、书法、人物、走兽、建筑——点任意一幅进入定制，尺寸、配色与包装都能改。'
+      title: '十五个题材，十五种中国祝愿',
+      sub: '花鸟、山水、书法、人物、走兽、建筑——每一幅都附渊源与寓意。读懂它们，也就读懂了中国人表达祝福的方式。',
+      meta: [['15', '幅在制实拍'], ['3', '把读画钥匙'], ['0.2mm', '最细麦秆'], ['96h', '单幅工时起']]
     })
   + `<section class="sec"><div class="wrap">
       <div class="works-top">
@@ -384,15 +513,60 @@ const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山
         </div>
       </div>
       <div class="masonry" id="wall">
-        ${WORKS.map(([img, zh, sub, size, price, theme, cat, artist, desc], i) => `<figure class="pic reveal" data-cat="${cat}"
-            data-lb="${img}" data-title="${zh}" data-sub="${size}" data-artist="${artist}" data-theme="${theme}"
-            data-size="${size}" data-price="$${price}" data-desc="${desc}">
-          <img src="${img}" alt="${zh} · 由${artist}制作" loading="lazy"><div class="shade"></div>
-          <figcaption><b>${zh}</b><span>${artist} 作 · $${price}</span></figcaption>
+        ${WORKS.map((w) => `<figure class="pic reveal" data-cat="${w.cat}"
+            data-lb="${w.img}" data-title="${escAttr(w.zh)}" data-sub="${escAttr(w.size)}" data-artist="${escAttr(w.artist)}" data-theme="${w.theme}"
+            data-size="${escAttr(w.size)}" data-price="$${w.price}" data-desc="${escAttr(w.desc)}"
+            data-origin="${escAttr(w.origin)}" data-meaning="${escAttr(w.meaning)}" data-tags="${escAttr(w.tags.join('|'))}">
+          <img src="${w.img}" alt="${escAttr(w.zh + ' · 由' + w.artist + '制作')}" loading="lazy"><div class="shade"></div>
+          <figcaption><b>${w.zh}</b><span>${w.artist} 作 · $${w.price}</span></figcaption>
         </figure>`).join('')}
       </div>
-      <p style="margin-top:20px;font-size:11.5px;color:rgba(240,226,199,.45)">
-        标「来源：公开报道 / 图库」的是网络实拍，仅作材质与题材示意；带作品名的是工坊在制版式。点击任意一幅可进入定制并自动选中对应题材。</p>
+      <div class="works-foot">
+        <p>标「来源：公开报道 / 图库」的是网络实拍，仅作材质与题材示意；带作品名的是工坊在制版式。点击任意一幅，可读它的渊源与寓意，再进入定制。</p>
+        <a class="read-jump" href="#readings">先读三把钥匙
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div></section>`
+  + `<section class="sec" id="readings"><div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">文化导读 / HOW TO READ</div>
+        <h2>一根麦秆里的中国</h2>
+        <p>中国画不靠透视讲故事，而靠谐音、象征与留白。看懂这三点，再读下面的每一幅，会容易得多。</p>
+      </div>
+      <div class="read-keys">
+        ${READ_KEYS.map((x) => `<article class="read-key reveal">
+          <div class="rk-k">${x.k}</div>
+          <h3>${x.t}</h3>
+          <p>${x.p}</p>
+        </article>`).join('')}
+      </div>
+      <div class="read-history reveal">
+        <div class="rh-k">麦秆画小史 / A SHORT HISTORY</div>
+        <p>麦秆画以小麦秸秆为唯一主材，民间相传始于隋唐，明清时在河南濮阳、广东潮州等地形成工坊传统。蒸煮、剖切、分色、烫色、拼贴，十二道工序把农业废弃物变成可保存数十年的画。麦秆自带蜡质光泽，同一构图也做不出两幅完全一样的作品。</p>
+      </div>
+      <div class="read-head reveal">
+        <div>
+          <div class="eyebrow">逐幅细读 / THE COLLECTION</div>
+          <h3>每一幅的渊源与寓意</h3>
+          <p>点开看它从哪里来、祝愿什么；也可以直接进入定制，把这些寓意换成你的尺寸与配色。</p>
+        </div>
+        <a class="btn btn-ghost" href="custom.html#bespoke">按你的故事定制
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="read-index">
+        ${WORKS.map((w, i) => `<details class="read-item reveal">
+          <summary>
+            <span class="ri-num">${String(i + 1).padStart(2, '0')}</span>
+            <span class="ri-name"><b>${w.zh}</b><i>${w.en}</i></span>
+            <span class="ri-tags">${w.tags.map((t) => `<em>${t}</em>`).join('')}</span>
+            <span class="ri-plus" aria-hidden="true"></span>
+          </summary>
+          <div class="ri-body">
+            <p><span>渊源 / ORIGIN</span>${w.origin}</p>
+            <p><span>寓意 / MEANING</span>${w.meaning}</p>
+          </div>
+        </details>`).join('')}
+      </div>
     </div></section>`
   + `<section class="sec" id="scene"><div class="wrap grid g2" style="align-items:center;gap:48px">
       <div class="reveal">
@@ -407,7 +581,7 @@ const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山
               <img src="assets/room/${f}.jpg" alt="${n}"><span>${n}</span></button>`; }).join('')}
         </div>
         <div class="art-picker" id="artPicker">
-          ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/jinli.jpg', '锦鲤静水'], ['assets/web2/shufa-1.jpg', '书法']]
+          ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/jinli-lotus.jpg', '金鲤莲池'], ['assets/web2/shufa-1.jpg', '书法']]
             .map(([src, n], i) => `<button type="button" data-art="${src}" aria-pressed="${i === 0}" title="${n}"><img src="${src}" alt="${n}"></button>`).join('')}
         </div>
       </div>
@@ -430,7 +604,6 @@ const gallery = head('作品墙 · 麦秆画 | STRAW ART ATELIER', '花鸟、山
       </div>
     </div></section>`
   + cta('没有你要的题材？', '任何画面都能先问一句「能不能做」；写描述或传图，客服 24 小时内回方案。', 'custom.html#bespoke', '随心定制')
-  + footer() + scripts()
   + `<script>
 document.querySelectorAll('.chip').forEach(function(c){
   c.addEventListener('click', function(){
@@ -442,7 +615,8 @@ document.querySelectorAll('.chip').forEach(function(c){
     });
   });
 });
-</script>`;
+</script>`
+  + footer() + scripts();
 
 /* 价值 */
 const value = head('价值拆解 · 麦秆画 | STRAW ART ATELIER', '工艺账、稀缺账、时间账、价格账：一幅麦秆画的价值构成与对比。')
@@ -505,7 +679,7 @@ const INSPIRE = [
 const THEME_PRESETS = {
   peony: '金牡丹，深色底，竖幅，适合玄关',
   crane: '双鹤朝阳，浅金底，横向，适合客厅沙发墙',
-  koi: '锦鲤静水，横向，浅金色，水波层次',
+  koi: '金鲤莲池，黑底金色，横向，莲花与金鱼',
   moon: '山月，冷金色，竖幅，安静留白',
   portrait: '按这张照片画人物肖像，写实麦秆拼贴',
   calligraphy: '书法条幅，黑金，竖幅',
@@ -531,8 +705,8 @@ const custom = head('随心定制 · 麦秆画 | STRAW ART ATELIER', '不限于�
         <p>任何一张都能换题材、换尺寸、换配色、换装裱；也可以完全不用它们，直接说你要什么。</p>
       </div>
       <div class="bz-strip">
-        ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/jinli.jpg', '锦鲤静水'],
-           ['assets/web2/renwu-1.jpg', '人物肖像'], ['assets/web2/shufa-1.jpg', '书法题字'], ['assets/web2/changcheng-2.jpg', '山水长卷']]
+        ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/jinli-lotus.jpg', '金鲤莲池'],
+           ['assets/works/lady-fan.jpg', '仕女团扇'], ['assets/web2/shufa-1.jpg', '书法题字'], ['assets/web2/changcheng-2.jpg', '山水长卷']]
           .map(([img, cap]) => `<figure class="bz-strip-item">
             <img src="${img}" alt="${cap}" loading="lazy">
             <figcaption><b>${cap}</b><span>可改题材 / 尺寸 / 配色</span></figcaption></figure>`).join('')}

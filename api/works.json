@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "count": 7,
+  "count": 10,
   "currency": "USD",
-  "updated": "2025-06-20",
+  "updated": "2025-12-09",
   "data": [
     {
       "id": "mudan",
@@ -27,20 +27,20 @@
       "image": "assets/works/shuanghe.jpg"
     },
     {
-      "id": "jinli",
-      "title": "锦鲤静水",
-      "en": "Koi in Still Water",
-      "size": "40x60",
-      "price": 169,
+      "id": "jinli-lotus",
+      "title": "金鲤莲池",
+      "en": "Golden Carp in a Lotus Pond",
+      "size": "60x42",
+      "price": 189,
       "theme": "koi",
       "category": "water",
-      "artisan": "陈玉兰",
-      "image": "assets/works/jinli.jpg"
+      "artisan": "非遗工坊",
+      "image": "assets/works/jinli-lotus.jpg"
     },
     {
       "id": "shufa-1",
-      "title": "书法条幅",
-      "en": "Calligraphy Scroll",
+      "title": "书法题材",
+      "en": "Calligraphy",
       "size": "40x60",
       "price": 199,
       "theme": "crane",
@@ -49,15 +49,15 @@
       "image": "assets/web2/shufa-1.jpg"
     },
     {
-      "id": "renwu-1",
-      "title": "人物肖像",
-      "en": "Portrait",
-      "size": "60x90",
+      "id": "lady-fan",
+      "title": "仕女团扇",
+      "en": "Lady with a Round Fan",
+      "size": "60x80",
       "price": 299,
-      "theme": "peony",
+      "theme": "portrait",
       "category": "figure",
-      "artisan": "王砚秋",
-      "image": "assets/web2/renwu-1.jpg"
+      "artisan": "非遗工坊",
+      "image": "assets/works/lady-fan.jpg"
     },
     {
       "id": "zoushou-1",
@@ -71,8 +71,19 @@
       "image": "assets/web2/zoushou-1.jpg"
     },
     {
+      "id": "lingtai-rabbit",
+      "title": "灵台瑞兔",
+      "en": "Rabbit of Lingtai",
+      "size": "40x42",
+      "price": 219,
+      "theme": "moon",
+      "category": "beast",
+      "artisan": "灵台非遗工坊",
+      "image": "assets/works/lingtai-rabbit.jpg"
+    },
+    {
       "id": "changcheng-2",
-      "title": "山水长卷",
+      "title": "山水题材",
       "en": "Landscape",
       "size": "60x90",
       "price": 289,
@@ -80,6 +91,28 @@
       "category": "landscape",
       "artisan": "苏秀英",
       "image": "assets/web2/changcheng-2.jpg"
+    },
+    {
+      "id": "peony-butterfly",
+      "title": "蝶恋花",
+      "en": "Butterflies and Peonies",
+      "size": "40x56",
+      "price": 199,
+      "theme": "peony",
+      "category": "flower",
+      "artisan": "非遗工坊",
+      "image": "assets/works/peony-butterfly.jpg"
+    },
+    {
+      "id": "peacock",
+      "title": "前程似锦",
+      "en": "A Bright Future",
+      "size": "50x50",
+      "price": 259,
+      "theme": "crane",
+      "category": "beast",
+      "artisan": "庄浪",
+      "image": "assets/works/peacock.jpg"
     }
   ]
 }

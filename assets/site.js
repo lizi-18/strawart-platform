@@ -321,6 +321,17 @@
 
   window.SA_LANG = {
     set: setLang,
+    refresh: function(){
+      var lang = window.__lang;
+      if (!lang || lang === 'zh') return;
+      collect(document.body);
+      var missing = missingKeys(lang);
+      if (missing.length) {
+        translatePage(missing, lang).then(function(){ if (window.__lang === lang) applyLang(lang); });
+      } else {
+        applyLang(lang);
+      }
+    },
     missing: function(){ return missingKeys(window.__lang || 'zh'); },
     stats: function(){
       var lang = window.__lang || 'zh';

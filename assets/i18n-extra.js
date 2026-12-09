@@ -557,3 +557,236 @@ Object.assign(window.EXTRA_EN, {
     window.LANG_PACKS[l] = Object.assign(window.LANG_PACKS[l] || {}, FIX[l]);
   });
 })();
+
+/* ============================================================
+   作品页：文化导读 + 14 幅作品的渊源 / 寓意 / 关键词（英文精译）
+   ============================================================ */
+Object.assign(window.EXTRA_EN, {
+  '作品墙 / GALLERY': 'Gallery',
+  '十五个题材，十五种中国祝愿': 'Fifteen subjects, fifteen Chinese blessings',
+  '花鸟、山水、书法、人物、走兽、建筑——每一幅都附渊源与寓意。读懂它们，也就读懂了中国人表达祝福的方式。':
+    'Flowers and birds, landscapes, calligraphy, figures, animals, architecture — each work comes with its origin and meaning. Read them, and you read how Chinese people offer good wishes.',
+  '看作品与寓意': 'Works and meanings',
+  '先读三把读画钥匙': 'Start with three keys',
+  '工坊常备三款版式，7 天内出货；也可按你的尺寸、配色与包装重新制作。每幅作品都附渊源与寓意，见作品墙。':
+    'Workshop-standard layouts, shipped within 7 days; or remade in your size, palette and packaging. Every work comes with its origin and meaning — see the gallery.',
+  '十四个题材，十四种中国祝愿': 'Fourteen subjects, fourteen Chinese blessings',
+  '花鸟、山水、书法、人物、走兽、建筑——每一幅都附渊源与寓意。读懂它们，也就读懂了中国人表达祝福的方式。':
+    'Flowers and birds, landscapes, calligraphy, figures, animals, architecture — each work comes with its origin and meaning. Read them, and you read how Chinese people offer good wishes.',
+  '幅在制实拍': 'works in production',
+  '把读画钥匙': 'keys to reading',
+  '最细麦秆': 'finest straw strip',
+  '单幅工时起': 'minimum hours per work',
+  '按题材看': 'Browse by subject',
+  '标「来源：公开报道 / 图库」的是网络实拍，仅作材质与题材示意；带作品名的是工坊在制版式。点击任意一幅，可读它的渊源与寓意，再进入定制。':
+    'Works marked "source: public media / image library" are press photographs, shown only to illustrate material and subject. Named works are our workshop editions. Click any work to read its origin and meaning, then customise.',
+  '先读三把钥匙': 'Start with three keys',
+  '文化导读 / HOW TO READ': 'How to read',
+  '一根麦秆里的中国': 'China in a single stalk',
+  '中国画不靠透视讲故事，而靠谐音、象征与留白。看懂这三点，再读下面的每一幅，会容易得多。':
+    'Chinese painting does not tell its story through perspective. It works through puns, symbols and negative space. Hold these three keys, and every piece below opens up.',
+  '谐音 / PUNS': 'Puns',
+  '谐音：画里的声音': 'Puns: the picture speaks',
+  '鱼与「余」同音，所以画鱼是「年年有余」；蝙蝠与「福」同音，瓶子与「平」同音。中国人把祝福藏进发音里，画是看得见的吉祥话。':
+    'Fish (yú) sounds like "surplus", so a fish means "may you have enough every year". A bat (fú) sounds like "blessing"; a vase (píng) sounds like "peace". Blessings hide in pronunciation: the painting is a wish you can see.',
+  '象征 / SYMBOLS': 'Symbols',
+  '象征：一物一品格': 'Symbols: one object, one virtue',
+  '牡丹是花王，象征富贵；鹤是仙禽，象征长寿；松四季常青，象征坚韧；虎镇宅，象征勇毅。读懂物，就读懂了人的愿望。':
+    'The peony is king of flowers and stands for wealth; the crane is an immortal bird and stands for long life; the pine stays green through winter and stands for resilience; the tiger guards the house and stands for courage. Read the object, and you read the wish.',
+  '留白 / NEGATIVE SPACE': 'Negative space',
+  '留白：空不是没有': 'Negative space: emptiness is not nothing',
+  '山水画里的空白可以是云、是水、是雾，也给看画的人留出呼吸与想象。麦秆画不贴满整块板，背板的颜色也在参与构图。':
+    'In a landscape, the blank areas are cloud, water or mist — and room for the viewer to breathe and imagine. Straw art never covers the whole board: the colour of the backing takes part in the composition.',
+  '麦秆画小史 / A SHORT HISTORY': 'A short history',
+  '麦秆画以小麦秸秆为唯一主材，民间相传始于隋唐，明清时在河南濮阳、广东潮州等地形成工坊传统。蒸煮、剖切、分色、烫色、拼贴，十二道工序把农业废弃物变成可保存数十年的画。麦秆自带蜡质光泽，同一构图也做不出两幅完全一样的作品。':
+    'Straw art uses wheat straw as its only material. Folk tradition dates it to the Sui–Tang period; by the Ming–Qing, workshop traditions had formed in Puyang, Henan, and Chaozhou, Guangdong. Steaming, splitting, grading, singeing and inlaying — twelve steps turn farm waste into a painting that can last for decades. The straw’s natural wax gives it sheen, and no two works are ever identical.',
+  '逐幅细读 / THE COLLECTION': 'The collection',
+  '每一幅的渊源与寓意': 'Origin and meaning, work by work',
+  '点开看它从哪里来、祝愿什么；也可以直接进入定制，把这些寓意换成你的尺寸与配色。':
+    'Open a work to see where it comes from and what it wishes; or go straight to customising it in your size and palette.',
+  '按你的故事定制': 'Customise your own story',
+  '渊源 / ORIGIN': 'Origin',
+  '寓意 / MEANING': 'Meaning',
+  '文化关键词 / KEYWORDS': 'Keywords',
+  '定制这幅': 'Customise this work',
+
+  '金牡丹': 'Golden Peony',
+  '双鹤朝阳': 'Cranes at Sunrise',
+  '锦鲤静水': 'Koi in Still Water',
+  '麦秆拼贴一': 'Straw Collage I',
+  '麦秆拼贴二': 'Straw Collage II',
+  '书法题材': 'Calligraphy',
+  '书法题材二': 'Calligraphy II',
+  '人物题材': 'Portrait',
+  '人物题材二': 'Portrait II',
+  '走兽题材': 'Animal',
+  '走兽题材二': 'Animal II',
+  '建筑题材': 'Architecture',
+  '山水题材': 'Landscape',
+  '山水题材二': 'Landscape II',
+
+  '以 1,100 片麦秆分 12 级色阶拼出牡丹花头，花瓣由深到浅逐层压叠，最长一片不过 2mm。':
+    'Some 1,100 straw pieces in 12 tonal grades build the peony head; petals are pressed layer by layer from dark to light, the longest piece no more than 2 mm.',
+  '双鹤取「贺寿」意，芦苇只用三种色阶，靠排列疏密做出风动感。':
+    'The pair of cranes carries the birthday wish "long life"; the reeds use only three tonal grades, their spacing suggesting wind.',
+  '鱼身用烫色做出鳞片明暗，水面留白不贴秆，靠背板本身呼吸。':
+    'Singeing models the scales; the water is left bare, breathing through the backing board itself.',
+  '工坊常备构图，适合做礼赠与门店陈列，可按尺寸放大。':
+    'A workshop standard composition, suited to gifts and store display, scalable to larger sizes.',
+  '深底浅鱼，对比强，适合深色墙面。':
+    'Pale fish on a dark ground: strong contrast, made for deep-toned walls.',
+  '以麦秆拼出字口与飞白，笔画边缘要求 0.5mm 内；一幅字约 300 片。':
+    'Straw strips follow the stroke edges and the "flying white" of the brush within 0.5 mm; one inscription uses about 300 pieces.',
+  '同一幅字可换底色与落款位置，适合企业题词。':
+    'The same inscription can change ground colour and signature position — suited to corporate dedications.',
+  '人物最难在眼神与颧骨过渡，需要把麦秆剖到 0.2mm 再叠三次。':
+    'The hardest part is the transition from gaze to cheekbone: straws split to 0.2 mm and layered three times.',
+  '服饰部分用深色秆压形，皮肤用浅色秆提亮，一幅约 96 工时。':
+    'Dark straws shape the clothing, pale straws lift the skin; about 96 hours per work.',
+  '虎纹靠烫色深浅做出毛流方向，局部用细条拼出胡须。':
+    'Singeing controls the direction of the fur; fine strips build the whiskers.',
+  '走兽题材适合做生肖年礼，可配木盒与证书。':
+    'Animal subjects make ideal zodiac New Year gifts, with a wooden box and certificate.',
+  '城墙砖缝用短条拼出透视，远近靠色阶拉开空气感。':
+    'Short strips render the brick joints in perspective; tonal steps create aerial distance.',
+  '山体以大色块打底，再叠细条做皴法，云气留白。':
+    'Mountains are blocked in with broad tonal masses, then textured with fine strips; cloud and mist are left bare.',
+  '横向构图适合沙发背景墙，可加铝挂片。':
+    'The horizontal format suits a sofa wall; an aluminium hanging plate can be added.',
+
+  '牡丹自唐代起被称为「花王」，刘禹锡写「唯有牡丹真国色」；宋代欧阳修《洛阳牡丹记》记录了洛阳赏牡丹的风气。麦秆画以剖开的麦秆分色拼瓣，用秸秆本来的金黄代替颜料。':
+    'The peony was crowned "king of flowers" in the Tang dynasty; Liu Yuxi wrote that "only the peony is truly national beauty". Ouyang Xiu’s Luoyang Peony Record (11th century) documents the city’s peony-viewing culture. Here, split straws are graded by tone and laid petal by petal, the stalk’s own gold replacing pigment.',
+  '花开富贵、圆满盛世。民间常题「花开富贵」，婚庆、乔迁、开业都适合挂牡丹。':
+    'Blossoming wealth, completeness, a flourishing age. The classic inscription is "blossoms bring prosperity"; peonies suit weddings, house-warmings and openings.',
+  '鹤在宋代院体画中已是独立题材，宋徽宗《瑞鹤图》描绘汴京宣德门上空的鹤群。鹤被视为仙禽，常与松、云、朝阳组合，寓意「松鹤延年」。':
+    'Cranes became a subject in their own right in Song court painting; Emperor Huizong’s Auspicious Cranes depicts a flock over Xuande Gate in Kaifeng. As an "immortal bird", the crane is paired with pine, cloud and sunrise in the wish "pine and crane extend your years".',
+  '长寿、高洁、夫妻和鸣。双鹤朝阳多作贺寿礼，朝阳也象征新的开始。':
+    'Longevity, integrity, marital harmony. A pair of cranes facing the sunrise is a classic birthday gift; dawn also signals a new beginning.',
+  '鲤鱼的形象可追溯到新石器时代的彩陶；「鲤鱼跃龙门」的典故见于古代《三秦记》，后来成为科举与进取的隐喻。麦秆画用烫色做出鳞片明暗，水面留白不贴秆。':
+    'Carp appear on Neolithic painted pottery. The tale of the carp leaping the Dragon Gate is recorded in the ancient San Qin Ji and became a metaphor for passing the imperial exams. Singeing models the scales; the water is left bare.',
+  '「鱼」与「余」谐音，象征年年有余；跃龙门寓意前程似锦。静水取「静中有动」，适合挂在书房或茶室。':
+    'Fish (yú) puns on "surplus", so carp mean abundance year after year; leaping the gate promises a bright future. Still water holds motion within calm — suited to a study or tea room.',
+  '麦秆画民间相传始于隋唐，明清时在河南濮阳、广东潮州等地形成工坊传统。早期多用于节庆、祭祀与家具装饰，20 世纪后逐渐成为独立的收藏品类。':
+    'Folk tradition dates straw art to the Sui–Tang period; by the Ming–Qing, workshop traditions had formed in Puyang, Henan, and Chaozhou, Guangdong. Early pieces decorated festivals, rituals and furniture; only in the 20th century did it become a collectible art form.',
+  '以麦秆天然色阶拼出花鸟，取「五谷丰登、岁岁平安」之意。农业废弃物变成艺术品，本身就是中国人「惜物」的生活哲学。':
+    'Birds and flowers built from the straw’s natural tonal range carry the wish for good harvests and peace year after year. Turning farm waste into art is itself a philosophy of cherishing materials.',
+  '深底浅鱼的配色，接近宋元瓷器上的鱼藻纹与民间年画。鱼藻纹以水草、游鱼构成小景，讲究「以少胜多」。':
+    'The pale fish on a dark ground echoes fish-and-waterweed motifs on Song–Yuan ceramics and folk New Year prints, where a few strokes are asked to say more than many.',
+  '如鱼得水、富足自在。深色背景让金色鱼身更亮，适合深色墙面。':
+    'Like a fish in water: prosperity and ease. The dark ground makes the gold fish glow, which suits deep-toned walls.',
+  '书法是汉字的书写艺术，楷、行、草、隶、篆各有法度。麦秆画把字拆成细条拼贴，笔画边缘要求 0.5mm 内，飞白处留出背板，接近刻字的立体感。':
+    'Calligraphy is the art of writing Chinese characters; regular, running, cursive, clerical and seal scripts each have their own discipline. Straw strips follow each stroke within 0.5 mm and leave the board bare where the brush would skip ("flying white"), close to the relief of a carving.',
+  '「文以载道」「字如其人」。书法题材适合题写家训、企业理念或一句祝福，把想说的话变成可以挂起来的家风。':
+    '"Writing carries the Way"; the hand reveals the person. Calligraphy suits family precepts, company mottos or a single blessing — words you can hang on a wall.',
+  '中国书画讲究「题跋」：正文之外，落款、时间、印章都是构图的一部分。同一幅字换底色与落款位置，气质就会不同。':
+    'Chinese painting and calligraphy treat the colophon as part of the composition: signature, date and seals all count. Changing the ground colour or the position of the signature changes the whole temperament.',
+  '定制题词，把家族、品牌或一段人生写进画面。送人时，字比画更像一封公开的信。':
+    'A bespoke inscription writes a family, a brand or a chapter of a life into the picture. As a gift, words feel more like an open letter than an image.',
+  '中国人物画讲究「传神写照」，东晋顾恺之提出「以形写神」。麦秆画人物要把秆剖到 0.2mm，靠多层叠贴做出颧骨与眼神的过渡，一幅常需 96 工时以上。':
+    'Chinese figure painting seeks "spirit resonance": Gu Kaizhi (4th century) spoke of capturing the spirit through form. Straw portraits require strips split to 0.2 mm and layered three times to model cheekbones and gaze; one piece often takes 96 hours or more.',
+  '纪念与传承。婚纱照、全家福、长辈肖像，都是把重要的人留在墙上的方式。':
+    'Commemoration and continuity. Wedding photos, family portraits and portraits of elders are ways of keeping someone important on the wall.',
+  '服饰用深色秆压形、皮肤用浅色秆提亮，思路接近工笔重彩的「三矾九染」：一层层罩染，直到颜色有了厚度。':
+    'Dark straws shape the clothing, pale straws lift the skin — an approach close to the "three alumings, nine washes" of fine-line colour painting, where layer after layer builds depth.',
+  '让日常有了仪式感。把一个人画成麦秆画，是比照片更慢、也更郑重的纪念。':
+    'A sense of ritual in daily life. A portrait in straw is slower, and more solemn, than a photograph.',
+  '虎在民间被视为「百兽之王」，虎符、虎头鞋、镇宅虎都承载护佑之意；十二生肖中的虎，又代表勇猛与行动力。麦秆画用烫色深浅做出毛流方向。':
+    'The tiger is the "king of beasts" in folk belief; tiger tallies, tiger-head shoes and guardian tigers all offer protection. In the zodiac it stands for courage and action. Singeing controls the direction of the fur.',
+  '镇宅、驱邪、纳吉。适合生肖礼、书房与门厅，也适合送给正在创业或远行的人。':
+    'Guarding the home, warding off misfortune, inviting good luck. Suits zodiac gifts, studies and entrance halls — or anyone setting out on a new venture.',
+  '走兽题材常见于汉画像石与民间年画，十二生肖把动物与年份、性格相连。麦秆画以短条拼出皮毛，局部细条做胡须。':
+    'Animals appear on Han stone reliefs and in folk New Year prints; the twelve zodiac animals link each year to a creature and a temperament. Short strips build the coat, finer ones the whiskers.',
+  '生肖守护、年年安康。配木盒与证书，适合做企业年礼或家族纪念。':
+    'Zodiac protection and peace year after year. With a wooden box and certificate, it makes a corporate New Year gift or a family keepsake.',
+  '长城始建于春秋战国，秦代连缀成万里防线。麦秆画用短条拼出砖缝与透视，远近靠色阶拉开空气感，是中国「家国」意象的载体。':
+    'The Great Wall began in the Spring and Autumn and Warring States periods and was joined into a long defence line under the Qin. Short strips render brick joints and perspective; tonal steps create distance — an image of home and nation.',
+  '坚固、守望、家国天下。适合企业空间、书房，也适合作为送给远方朋友的礼物。':
+    'Solidity, watchfulness, the world beyond one’s door. Suits corporate spaces and studies, and makes a meaningful gift for a friend far away.',
+  '山水画在五代、北宋走向成熟，荆浩、董源等以「皴法」表现山石质感；宋人讲「可游可居」，看画如在山中行走。麦秆画叠细条做皴，云气处留白。':
+    'Landscape painting matured in the Five Dynasties and Northern Song; Jing Hao and Dong Yuan used "texture strokes" to model rock. Song viewers spoke of landscapes one could "wander and dwell in". Straw strips build the texture; clouds are left as bare board.',
+  '胸襟、卧游、宁静致远。适合客厅与茶室，让一面墙有了远近与呼吸。':
+    'Breadth of mind, armchair travel, tranquillity. Suits living rooms and tea rooms, giving a wall distance and breath.',
+  '横向长卷是中国书画特有的观看方式：随卷展开，像一段一段地走路。留白给云水，也给看画的人留下想象。':
+    'The horizontal handscroll is a distinctly Chinese way of looking: unrolled section by section, it is walked rather than seen at once. Negative space holds cloud and water, and leaves room for the viewer.',
+  '行万里路、心随境远。横向构图适合沙发背景墙，也适合挂在长桌或走廊尽头。':
+    'Travelling ten thousand miles, the mind going farther than the body. A horizontal format suits a sofa wall, a long table or the end of a corridor.',
+
+  '花王': 'King of flowers', '富贵': 'Wealth and honour', '圆满': 'Fulfilment',
+  '仙禽': 'Immortal bird', '长寿': 'Longevity', '和鸣': 'Harmony',
+  '有余': 'Abundance', '跃龙门': 'Leaping the Dragon Gate', '静气': 'Stillness',
+  '非遗': 'Living heritage', '丰登': 'Good harvest', '惜物': 'Thrift',
+  '鱼藻': 'Fish among waterweed', '富足': 'Prosperity', '自在': 'Ease',
+  '法度': 'Discipline', '飞白': 'Flying white', '文心': 'Literary heart',
+  '题跋': 'Colophon', '落款': 'Signature', '定制': 'Bespoke',
+  '传神': 'Spirit resonance', '记忆': 'Memory', '家族': 'Family',
+  '工笔': 'Fine-line painting', '层次': 'Layers', '仪式': 'Ritual',
+  '镇宅': 'House guardian', '勇毅': 'Courage', '生肖': 'Zodiac',
+  '守护': 'Protection', '年礼': 'New-year gift', '家国': 'Home and nation',
+  '坚固': 'Endurance', '守望': 'Watchfulness', '卧游': 'Armchair travel',
+  '皴法': 'Texture strokes', '胸襟': 'Breadth of mind', '长卷': 'Handscroll',
+  '留白': 'Negative space', '行旅': 'Journey'
+});
+
+/* 新增原作：金鲤莲池 / 仕女团扇 / 灵台瑞兔 / 蝶恋花 / 荷塘清趣 / 国色天香 / 前程似锦 */
+Object.assign(window.EXTRA_EN, {
+  '金鲤莲池': 'Golden Carp in a Lotus Pond',
+  '仕女团扇': 'Lady with a Round Fan',
+  '灵台瑞兔': 'Rabbit of Lingtai',
+  '蝶恋花': 'Butterflies and Peonies',
+  '荷塘清趣': 'Lotus Pond in Summer',
+  '国色天香': 'National Beauty',
+  '前程似锦': 'A Bright Future',
+
+  '黑底金鳞，三尾金鲤游于莲叶间；鱼鳞用烫色分深浅，水波以细线勾出。':
+    'Three golden carp swim among lotus leaves on a black ground; singeing grades the scales and fine lines trace the water.',
+  '仕女高髻簪花，手持团扇回眸；发丝与衣纹用 0.2mm 细条分层叠贴。':
+    'A lady with a high chignon and a round fan looks back; hair and robe folds are built from 0.2 mm strips.',
+  '卧兔与攀藤小鼠、葫芦同框；毛流靠烫色深浅做出方向，葫芦用浅金秆片压叠。':
+    'A resting rabbit, a climbing mouse and gourds share the round panel; singeing gives the fur its direction.',
+  '白瓣红蕊的牡丹居中，明黄芍药在侧，两只黄蝶停在左上；花瓣用卷曲秆片做出立体起伏。':
+    'A white peony with a crimson heart sits beside a yellow peony, two butterflies above; curled strips give the petals volume.',
+  '荷叶翻卷，白莲与粉荷相间，翠鸟停在荷梗上；水波以细线勾出，背景留黑。':
+    'Lotus leaves curl, white and pink blooms open, a kingfisher perches on a stem; the water is drawn in fine lines on black.',
+  '黄、红双色牡丹层叠绽放，彩羽锦鸡立于枝干；右上题「国色天香」，花瓣以深浅秆片压叠。':
+    'Yellow and red peonies open beside a golden pheasant; the inscription reads "National Beauty", petals pressed in tonal layers.',
+  '蓝孔雀昂首立于山石，尾羽层叠；眼斑用深浅秆片拼出，蓝色在黑色背景上更亮。':
+    'A blue peacock stands on rock, tail feathers layered; the eye-spots are built from graded straw on black.',
+
+  '金鱼与莲花是最常见的吉祥组合：鱼谐音「余」，莲谐音「连」，合起来就是「连年有余」。宋代瓷器上已有鱼藻纹，民间年画把它画成「吉庆有余」。这幅作品以黑底衬金鳞，莲花用浅色麦秆层层叠瓣。':
+    'Goldfish and lotus are one of the most common auspicious pairings: yú (fish) sounds like "surplus" and lián (lotus) like "continuous", together "abundance year after year". Fish-and-waterweed motifs appear on Song ceramics; folk New Year prints turn them into "auspicious surplus". Here gold scales sit on black, and the lotus petals are layered in pale straw.',
+  '吉庆有余、连年丰足。画面题「吉庆有余」，适合挂在餐厅、客厅，也适合作为开业或乔迁礼。':
+    'Auspicious surplus, abundance year after year. The inscription reads "Auspicious Surplus"; it suits a dining room or living room, and makes a good opening or house-warming gift.',
+  '仕女画在唐代成熟，周昉、张萱笔下的人物丰腴雍容；宋代以后更重神情与衣纹。团扇自汉代起就是女性随身之物，圆形也象征团圆。麦秆画把发丝、衣褶剖成细条，层层叠贴。':
+    'Court-lady painting matured in the Tang dynasty; Zhou Fang and Zhang Xuan portrayed women with full, dignified figures, while later painters emphasised expression and drapery. The round fan has been a lady’s companion since the Han dynasty, and its circle also stands for reunion. Straw is split into fine strips for hair and robe folds.',
+  '东方女性之美、团圆与家风。仕女与瑞兽同框，也有「家宅安宁、福气相伴」的祝愿。':
+    'The beauty of the East, reunion and family tradition. The lady with a mythical beast also carries the wish for "a peaceful home, accompanied by good fortune".',
+  '兔在十二生肖中排第四，民间视为温和、机敏的瑞兽；玉兔捣药的传说把它和月亮、长寿连在一起。甘肃灵台的麦秆画是当地非遗项目，这幅以兔、鼠与葫芦藤构成「福禄多子」的小景。':
+    'The rabbit is the fourth animal of the zodiac and a gentle, quick-witted auspicious creature; the legend of the jade rabbit pounding elixir links it to the moon and long life. Straw art is a local intangible heritage in Lingtai, Gansu. Here a rabbit, a mouse and gourds form a wish for "fortune, rank and many children".',
+  '玉兔呈祥、福禄多子、五谷丰登。适合生肖礼、中秋礼与乔迁。':
+    'The jade rabbit brings auspiciousness, fortune and rank, and a bountiful year. Suits zodiac gifts, Mid-Autumn gifts and house-warmings.',
+  '牡丹与芍药并称「花中二绝」，唐代宫廷与民间都爱簪花、赏花；蝴蝶在花间，是「蝶恋花」的经典构图。麦秆画以染色秆片卷出花瓣的起伏，蝶翅用极细的条拼出纹理。':
+    'Peony and herbaceous peony are called the "two finest flowers"; Tang court and commoners alike loved to wear and view them. Butterflies among blossoms form the classic "butterflies in love with flowers" composition. Dyed straw is curled into petals, and the wings are built from very fine strips.',
+  '国色天香、富贵长春；「蝶」与「耋」同音，也祝长寿。适合婚庆、长辈寿礼与客厅。':
+    'National beauty, wealth and lasting spring; "butterfly" (dié) sounds like "octogenarian" (dié), so it also wishes long life. Suits weddings, elders’ birthdays and living rooms.',
+  '荷塘与翠鸟是花鸟画的经典小景。荷花「出淤泥而不染」，在文人画里象征高洁；翠鸟点破水面，让静景有了动静。麦秆画用深浅秆片叠出荷叶的翻卷与水光。':
+    'Lotus pond and kingfisher are a classic flower-and-bird vignette. The lotus "rises from mud unstained" and stands for integrity in literati painting; the kingfisher breaks the stillness of the water. Graded straw builds the curling leaves and the sheen of water.',
+  '清雅、高洁、和合。适合茶室、书房，也适合送给喜欢安静的人。':
+    'Refinement, integrity, harmony. Suits a tea room or study, and makes a quiet gift.',
+  '锦鸡在传统文化中是「五德之禽」之一，羽毛华美；牡丹与锦鸡同框，取「锦上添花」之意。麦秆画用不同深浅的秆片表现羽毛的层叠与光泽。':
+    'The golden pheasant is one of the "five virtues" birds, its plumage magnificent; paired with peony it means "adding flowers to brocade" — good fortune on top of good fortune. Graded straw renders the layering and sheen of the feathers.',
+  '好上加好、富贵吉庆。适合开业、升迁、婚庆等喜事。':
+    'Good fortune upon good fortune, wealth and celebration. Suits openings, promotions and weddings.',
+  '孔雀在民间被视为「文禽」，羽尾华美，象征文明与吉祥；「前程似锦」是常见的祝词。麦秆画把孔雀尾羽的「眼斑」用不同色阶的秆片一片片拼出。':
+    'The peacock is a "bird of culture" in folk belief, its tail splendid and its presence auspicious; "a bright future" is a common blessing. Each eye-spot of the tail is pieced from straw of a different tone.',
+  '前程似锦、吉祥如意。适合送给考生、创业者，或作为企业礼。':
+    'A bright future and good fortune. Suits students, founders, or a corporate gift.',
+
+  '吉庆': 'Auspicious joy', '莲池': 'Lotus pond',
+  '仕女': 'Court lady', '团圆': 'Reunion', '家风': 'Family tradition',
+  '玉兔': 'Jade Rabbit', '福禄': 'Fortune and rank', '丰年': 'Bountiful year',
+  '牡丹': 'Peony', '蝴蝶': 'Butterfly', '清雅': 'Refinement', '高洁': 'Integrity',
+  '和合': 'Harmony', '国色': 'National beauty', '锦鸡': 'Golden pheasant',
+  '孔雀': 'Peacock', '前程': 'Bright future', '吉祥': 'Good fortune',
+  '非遗工坊': 'Heritage workshop', '灵台非遗工坊': 'Lingtai heritage workshop',
+  '彭阳匠人': 'Pengyang artisan', '庄浪': 'Zhuanglang'
+});

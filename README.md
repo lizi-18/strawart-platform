@@ -56,9 +56,9 @@
 删去《建筑题材》《人物题材二》，替换掉原先的网页截图与「人物工作照 / 泥塑」误用图。
 旧图 `jinli.jpg`、`renwu-1.jpg`、`zoushou-2.jpg`、`shufa-2.jpg` 已移除。
 价值页 `assets/web/g6.jpg` 换成《寿菊》，`assets/web/n2.jpg` 换成《永宁门》；
-工艺页「裁片与拼贴」与价值页「现场」改用公开的工坊 / 制作实拍（`assets/craft/straw-hands.jpg`、
-`workshop-scene.jpg`），原 `changcheng-1.jpg` 已删除。新图仅作演示素材，
-商用请替换为工坊实拍并确认授权。
+工艺页「烫色与拼贴」与价值页「现场」改用公开的工坊 / 制作实拍（`assets/craft/straw-iron.jpg`、
+`workshop-scene.jpg`；`straw-hands.jpg` 仍用于工艺短片「剖秆」帧），原 `changcheng-1.jpg` 已删除。
+新图仅作演示素材，商用请替换为工坊实拍并确认授权。
 
 ## 买家账户与评价（演示版）
 

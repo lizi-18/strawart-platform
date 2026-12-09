@@ -862,3 +862,54 @@ Object.assign(window.EXTRA_EN, {
   '金羽': 'Golden plumage', '山居': 'Mountain dwelling',
   '松荫': 'Pine shade', '归隐': 'Retreat'
 });
+
+/* 作品页：上传自己的图做挂墙预览 */
+Object.assign(window.EXTRA_EN, {
+  '上传预览 / YOUR IMAGE, ON YOUR WALL': 'Your image, on your wall',
+  '把你的图，直接挂到墙上看看': 'Hang your own image on a wall',
+  '不局限于站内几幅示例：上传照片、草图或设计稿，选一间房，立刻看比例与挂高。图片只在本机浏览器预览，不会上传服务器。':
+    'Not limited to the samples on this site: upload a photo, sketch or artwork, choose a room and see the scale and hanging height at once. The image is previewed locally in your browser and is never uploaded.',
+  '选房间': 'Choose a room',
+  '上传你的图': 'Upload your image',
+  '看挂墙效果': 'Preview on the wall',
+  '照片 / 草图 / 设计稿，JPG / PNG，最大 8MB': 'Photo, sketch or artwork · JPG / PNG · up to 8 MB',
+  '恢复示例': 'Reset to sample',
+  '按这张图定制': 'Customise from this image',
+  '示例：金牡丹 · 上传后会按墙面比例合上去': 'Sample: Golden Peony — upload yours to preview it to scale',
+  '为什么先看效果 / WHY PREVIEW': 'Why preview first',
+  '尺寸不确定，先看墙上的比例': 'Not sure of the size? See it on the wall first',
+  '不用先决定买多大。上传你的图，换 5 种房间，看它和沙发、床、玄关的比例，再决定尺寸与边框。':
+    'You do not have to choose a size first. Upload your image, switch between five rooms, and judge it against the sofa, bed or entrance before deciding size and frame.',
+  '3 米层高 / 沙发背景墙：60×90cm 横挂，离地 1.45m':
+    '3 m ceiling / sofa wall: 60×90 cm landscape, 1.45 m from the floor',
+  '酒店大堂 / 玄关端景：90×120cm 竖挂，配射灯':
+    'Hotel lobby / entrance: 90×120 cm portrait, with a spotlight',
+  '书房茶室：40×60cm 单幅或两联，留白多一些':
+    'Study or tea room: one 40×60 cm piece, or a pair with more negative space',
+  '只有墙面照片？发客服，我们帮你估挂高与边框':
+    'Only have a wall photo? Send it to support and we will estimate height and frame',
+  '把墙面照片发客服': 'Send a wall photo to support'
+});
+
+/* 山水题材二：改为「麦秆山水」原作后校正文案 */
+Object.assign(window.EXTRA_EN, {
+  '麦田环绕的中式楼阁与山石，屋脊与松针用不同色阶的秆片拼出；远景留白。':
+    'Chinese pavilions and rock surrounded by wheat fields; roofs and pine needles are built from graded straw, with the distance left bare.',
+  '山水与田园常被放在一起：一边是理想化的山林，一边是人间烟火。麦秆画以短条拼屋顶、以浅色秆片做麦田，把「可游可居」的山水落到具体的生活场景里。':
+    'Landscape and farmland are often paired: on one side an idealised mountain forest, on the other the smoke and noise of daily life. Short strips build the roofs and pale straw makes the wheat fields, bringing the "wanderable, dwellable" landscape into a real place.',
+  '田园安居、五谷丰登、归园田居。适合客厅、餐厅与书房。':
+    'A peaceful rural home, a bountiful harvest, a return to the fields. Suits a living room, dining room or study.',
+  '田园': 'Pastoral', '安居': 'Peaceful dwelling'
+});
+
+/* 原《山水题材二》替换为《永宁门》 */
+Object.assign(window.EXTRA_EN, {
+  '永宁门': 'Yongning Gate',
+  '西安永宁门城楼与城墙，砖缝、斗拱与灯笼用不同色阶的秆片拼出；夜色留黑。':
+    'The gate tower and wall of Yongning Gate in Xi’an; brick joints, brackets and lanterns are built from graded straw against a dark night.',
+  '永宁门是西安城墙南门，始建于隋，明代扩建；「永宁」取永远安宁之意。麦秆画用短条拼砖缝与斗拱，把一座城门压缩进画面。':
+    'Yongning Gate is the south gate of Xi’an’s city wall, first built in the Sui dynasty and expanded under the Ming; the name means "forever peaceful". Short strips build the brick joints and brackets, compressing a whole gate into one picture.',
+  '家国安宁、守望与归途。适合书房、企业空间，也适合送给远行的人。':
+    'Peace for home and nation, watchfulness, and the road home. Suits a study or corporate space, and makes a gift for someone far away.',
+  '城门': 'City gate', '守望': 'Watchfulness', '安宁': 'Peace'
+});

@@ -112,7 +112,7 @@
   if (stage) {
     var FRAMES = [
       ['assets/web/n4.jpg', '选材 · 只取中段笔直的部分', '01 选秆'],
-      ['assets/web2/changcheng-1.jpg', '剖切 · 一根剖成 4–6 条，厚约 0.2mm', '02 剖秆'],
+      ['assets/craft/straw-hands.jpg', '剖切 · 一根剖成 4–6 条，厚约 0.2mm', '02 剖秆'],
       ['assets/web/g5.jpg', '分色 · 按 12 级色阶人工分拣', '03 分色'],
       ['assets/web2/zoushou-1.jpg', '烫色 · 烙铁控温，烫出明暗', '04 烫色'],
       ['assets/works/mudan.jpg', '拼贴 · 暗部先贴、亮部后压', '05 拼贴'],
@@ -472,12 +472,48 @@
         setTimeout(function(){ roomImg.style.opacity = '1'; }, 180);
       });
     });
-    document.querySelectorAll('#artPicker button').forEach(function(b){
-      b.addEventListener('click', function(){
-        document.querySelectorAll('#artPicker button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
-        b.setAttribute('aria-pressed', 'true');
-        artImg.src = b.dataset.art;
+    var stageFile = document.getElementById('stageFile');
+    var stageNote = document.getElementById('stageNote');
+    var stageUpload = document.getElementById('stageUpload');
+    var stageReset = document.getElementById('stageReset');
+    function stageMsg(zh, en){
+      if (!stageNote) return;
+      stageNote.textContent = (window.__lang && window.__lang !== 'zh') ? en : zh;
+    }
+    function stageLoad(f){
+      if (!f) return;
+      if (!/^image\//.test(f.type)) { stageMsg('请选择图片文件（JPG / PNG）', 'Please choose an image file (JPG / PNG)'); return; }
+      if (f.size > 8 * 1024 * 1024) { stageMsg('图片请小于 8MB', 'Please keep the image under 8 MB'); return; }
+      var fr = new FileReader();
+      fr.onload = function(e){
+        artImg.src = e.target.result;
+        artImg.alt = f.name;
+        stageMsg('已载入：' + f.name + ' · 仅本机预览，不会上传', 'Loaded: ' + f.name + ' · local preview only');
+        if (stageUpload) stageUpload.classList.remove('drag');
+      };
+      fr.readAsDataURL(f);
+    }
+    if (stageFile) stageFile.addEventListener('change', function(){
+      stageLoad(this.files && this.files[0]);
+      this.value = '';
+    });
+    if (stageUpload) {
+      ['dragenter', 'dragover'].forEach(function(ev){
+        stageUpload.addEventListener(ev, function(e){ e.preventDefault(); this.classList.add('drag'); });
       });
+      ['dragleave', 'drop'].forEach(function(ev){
+        stageUpload.addEventListener(ev, function(e){ e.preventDefault(); this.classList.remove('drag'); });
+      });
+      stageUpload.addEventListener('drop', function(e){
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) stageLoad(f);
+      });
+    }
+    if (stageReset) stageReset.addEventListener('click', function(){
+      artImg.src = 'assets/works/mudan.jpg';
+      artImg.alt = '挂墙预览';
+      if (stageFile) stageFile.value = '';
+      stageMsg('示例：金牡丹 · 上传后会按墙面比例合上去', 'Sample: Golden Peony — upload yours to preview it to scale');
     });
     var alt = document.getElementById('t2iBtn2');
     if (alt) alt.addEventListener('click', function(){

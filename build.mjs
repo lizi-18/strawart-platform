@@ -286,7 +286,7 @@ const craft = head('制作工艺 · 麦秆画 | STRAW ART ATELIER', '六道大�
       </div>
     </div></section>`
   + `<section class="sec-tight"><div class="wrap"><div class="masonry" style="columns:3">
-      ${[['assets/web2/changcheng-1.jpg', '裁片与拼贴'], ['assets/web/n4.jpg', '成品细节'], ['assets/web2/zoushou-1.jpg', '装裱前检查']]
+      ${[['assets/craft/straw-hands.jpg', '裁片与拼贴'], ['assets/web/n4.jpg', '成品细节'], ['assets/web2/zoushou-1.jpg', '装裱前检查']]
         .map(([img, cap]) => `<figure class="pic reveal" style="aspect-ratio:4/5">
           <img src="${img}" alt="${cap}" loading="lazy"><div class="shade"></div>
           <figcaption><b>${cap}</b><span>WORKSHOP</span></figcaption></figure>`).join('')}
@@ -405,12 +405,12 @@ const WORKS = [
     tags: ['卧游', '皴法', '胸襟']
   },
   {
-    img: 'assets/web/n2.jpg', zh: '山水题材二', en: 'Landscape II', size: '40 × 60 cm', price: '189',
-    theme: 'moon', cat: 'land', artist: '赵德海',
-    desc: '横向构图适合沙发背景墙，可加铝挂片。',
-    origin: '横向长卷是中国书画特有的观看方式：随卷展开，像一段一段地走路。留白给云水，也给看画的人留下想象。',
-    meaning: '行万里路、心随境远。横向构图适合沙发背景墙，也适合挂在长桌或走廊尽头。',
-    tags: ['长卷', '留白', '行旅']
+    img: 'assets/web/n2.jpg', zh: '永宁门', en: 'Yongning Gate', size: '40 × 53 cm', price: '239',
+    theme: 'moon', cat: 'land', artist: '非遗工坊',
+    desc: '西安永宁门城楼与城墙，砖缝、斗拱与灯笼用不同色阶的秆片拼出；夜色留黑。',
+    origin: '永宁门是西安城墙南门，始建于隋，明代扩建；「永宁」取永远安宁之意。麦秆画用短条拼砖缝与斗拱，把一座城门压缩进画面。',
+    meaning: '家国安宁、守望与归途。适合书房、企业空间，也适合送给远行的人。',
+    tags: ['城门', '守望', '安宁']
   },
   {
     img: 'assets/works/butterfly-peony.jpg', zh: '蝶恋花', en: 'Butterflies and Peonies', size: '40 × 56 cm', price: '199',
@@ -558,38 +558,54 @@ const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '16 
         </details>`).join('')}
       </div>
     </div></section>`
-  + `<section class="sec" id="scene"><div class="wrap grid g2" style="align-items:center;gap:48px">
-      <div class="reveal">
-        <div class="room-stage" id="roomStage">
-          <img id="roomImg" src="assets/room/living-1.jpg" alt="客户实景：客厅">
-          <div class="art-frame" id="artFrame"><img id="artImg" src="assets/works/mudan.jpg" alt="挂墙预览"></div>
-          <span class="room-tag">合成预览 · 非实拍</span>
-        </div>
-        <div class="room-picker" id="roomPicker">
-          ${['living-1:客厅', 'study-1:书房', 'study-2:茶室', 'hotel-1:酒店', 'hallway-1:玄关']
-            .map((x, i) => { const [f, n] = x.split(':'); return `<button type="button" data-room="assets/room/${f}.jpg" aria-pressed="${i === 0}" title="${n}">
-              <img src="assets/room/${f}.jpg" alt="${n}"><span>${n}</span></button>`; }).join('')}
-        </div>
-        <div class="art-picker" id="artPicker">
-          ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/koi-lotus.jpg', '金鲤莲池'], ['assets/web2/shufa-1.jpg', '书法']]
-            .map(([src, n], i) => `<button type="button" data-art="${src}" aria-pressed="${i === 0}" title="${n}"><img src="${src}" alt="${n}"></button>`).join('')}
-        </div>
+  + `<section class="sec" id="scene"><div class="wrap">
+      <div class="sec-head reveal" style="max-width:780px;margin-bottom:20px">
+        <div class="eyebrow">上传预览 / YOUR IMAGE, ON YOUR WALL</div>
+        <h2 style="margin-top:12px">把你的图，直接挂到墙上看看</h2>
+        <p>不局限于站内几幅示例：上传照片、草图或设计稿，选一间房，立刻看比例与挂高。图片只在本机浏览器预览，不会上传服务器。</p>
       </div>
-      <div class="reveal">
-        <div class="eyebrow">客户实景 / IN SITU</div>
-        <h2 style="font-family:var(--serif);font-size:clamp(24px,2.8vw,32px);line-height:1.4;margin:16px 0 16px;font-weight:500">
-          先看挂在你家墙上<br>是什么样</h2>
-        <p style="color:#584f3e;font-size:14px;line-height:2">
-          挑一间房、挑一幅画，右侧预览会按墙面比例合上去。尺寸不确定时，把墙面照片发我们，给到挂高与边框建议。</p>
-        <ul style="margin:20px 0 0;padding-left:18px;color:#584f3e;font-size:13px;line-height:2">
-          <li>3 米层高 / 沙发背景墙：建议 60×90cm 横挂，离地 1.45m</li>
-          <li>酒店大堂 / 玄关端景：建议竖挂 90×120cm，配射灯</li>
-          <li>书房茶室：40×60cm 单幅或两联，留白多一些更好</li>
-        </ul>
-        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-ink" href="custom.html">按这个尺寸定制
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <button class="btn btn-ghost" type="button" onclick="document.querySelector('.chat-btn').click()">不知道选什么？问传承人</button>
+      <div class="stage-steps reveal">
+        <span><b>01</b>选房间</span>
+        <span><b>02</b>上传你的图</span>
+        <span><b>03</b>看挂墙效果</span>
+      </div>
+      <div class="grid g2 stage-grid" style="align-items:center;gap:42px">
+        <div class="reveal">
+          <div class="room-stage" id="roomStage">
+            <img id="roomImg" src="assets/room/living-1.jpg" alt="客户实景：客厅">
+            <div class="art-frame" id="artFrame"><img id="artImg" src="assets/works/mudan.jpg" alt="挂墙预览"></div>
+            <span class="room-tag">合成预览 · 非实拍</span>
+          </div>
+          <div class="room-picker" id="roomPicker">
+            ${['living-1:客厅', 'study-1:书房', 'study-2:茶室', 'hotel-1:酒店', 'hallway-1:玄关']
+              .map((x, i) => { const [f, n] = x.split(':'); return `<button type="button" data-room="assets/room/${f}.jpg" aria-pressed="${i === 0}" title="${n}">
+                <img src="assets/room/${f}.jpg" alt="${n}"><span>${n}</span></button>`; }).join('')}
+          </div>
+          <label class="stage-upload" id="stageUpload" for="stageFile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <span><b>上传你的图</b><small>照片 / 草图 / 设计稿，JPG / PNG，最大 8MB</small></span>
+            <input id="stageFile" type="file" accept="image/*" hidden>
+          </label>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-ghost" id="stageReset">恢复示例</button>
+            <a class="btn btn-ink" href="custom.html#bespoke">按这张图定制
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <p class="stage-note" id="stageNote">示例：金牡丹 · 上传后会按墙面比例合上去</p>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">为什么先看效果 / WHY PREVIEW</div>
+          <h3 class="stage-h3">尺寸不确定，先看墙上的比例</h3>
+          <p class="stage-p">不用先决定买多大。上传你的图，换 5 种房间，看它和沙发、床、玄关的比例，再决定尺寸与边框。</p>
+          <ul class="stage-list">
+            <li>3 米层高 / 沙发背景墙：60×90cm 横挂，离地 1.45m</li>
+            <li>酒店大堂 / 玄关端景：90×120cm 竖挂，配射灯</li>
+            <li>书房茶室：40×60cm 单幅或两联，留白多一些</li>
+            <li>只有墙面照片？发客服，我们帮你估挂高与边框</li>
+          </ul>
+          <div style="margin-top:20px">
+            <button class="btn btn-ghost" type="button" onclick="document.querySelector('.chat-btn').click()">把墙面照片发客服</button>
+          </div>
         </div>
       </div>
     </div></section>`
@@ -643,7 +659,7 @@ const value = head('价值拆解 · 麦秆画 | STRAW ART ATELIER', '工艺账�
       '<p>企业礼赠：适合 50–500 元/件的定制，附品牌铭牌与证书，比印刷品更有话可说。</p>'
       + '<p style="margin-top:12px">空间陈设：酒店、会所、办公前台，60×90cm 以上更显尺度。</p>'
       + '<p style="margin-top:12px">个人收藏：一物一版，编号证书，可长期保存。</p>', true)
-  + split('assets/web/n2.jpg', '现场 / AT THE WORKSHOP', '从一根麦秆到一幅画，中间是手',
+  + split('assets/craft/workshop-scene.jpg', '现场 / AT THE WORKSHOP', '从一根麦秆到一幅画，中间是手',
       '<p>剖秆是最费手的环节：一根麦秆要剖成 4–6 条，每条厚度约 0.2mm，剖歪了就废。</p>'
       + '<p style="margin-top:12px">然后是分色、烫色、拼贴——同一片花瓣，可能要换三种深浅的麦秆才做出体积。</p>', true)
   + `<section class="sec-tight">${stats([['$89–2,900', '零售价格带'], ['55–70%', '毛利区间'], ['0.6%', '运输破损率'], ['5 年', '质保']])}</section>`

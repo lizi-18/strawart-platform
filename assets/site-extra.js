@@ -282,85 +282,79 @@
     chatPanel.insertBefore(qr, chatPanel.querySelector('.chat-in'));
   }
 
-  /* ---------------- 全球地图：抽象板块 · 麦秆肌理 ---------------- */
+  /* ---------------- 全球地图 v3：世界地图模板 · 麦秆暖色 ---------------- */
   var map = $('#worldMap');
   if (map) {
     var REGIONS = [
-      { id: 'na', t: '北美', cx: 210, cy: 178, lx: 210, ly: 168,
-        info: '美国 / 加拿大：DHL 3–5 天，DDP 可选',
-        d: 'M108 142 C132 92 202 76 266 98 C316 114 332 158 312 194 C298 220 268 242 236 252 C202 264 162 246 136 214 C116 190 100 166 108 142 Z' },
-      { id: 'eu', t: '欧洲', cx: 508, cy: 146, lx: 508, ly: 136,
-        info: '欧盟：DHL 4–7 天，含 VAT 递延方案',
-        d: 'M448 118 C474 90 522 88 552 108 C574 124 568 158 546 178 C522 200 484 202 460 184 C436 166 430 140 448 118 Z' },
-      { id: 'af', t: '非洲', cx: 512, cy: 318, lx: 512, ly: 308,
-        info: '南非 / 尼日利亚：7–12 天',
-        d: 'M462 226 C498 204 548 214 572 248 C594 282 584 340 556 392 C540 422 512 438 490 420 C464 398 452 348 452 302 C452 266 454 242 462 226 Z' },
-      { id: 'me', t: '中东', cx: 624, cy: 232, lx: 624, ly: 220, dx: -16,
-        info: '阿联酋 / 沙特：5–8 天，可做门到门',
-        d: 'M592 198 C618 180 656 184 674 206 C692 228 682 256 660 270 C638 284 610 276 598 254 C588 236 584 212 592 198 Z' },
-      { id: 'in', t: '南亚', cx: 730, cy: 292, lx: 730, ly: 280, dx: 40, dy: 26,
-        info: '印度 / 巴基斯坦：5–8 天',
-        d: 'M684 232 C710 216 742 226 754 252 C766 280 750 316 728 332 C708 346 688 332 682 308 C676 282 674 248 684 232 Z' },
-      { id: 'sea', t: '东南亚', cx: 802, cy: 336, lx: 802, ly: 326, dx: 18, dy: 8,
-        info: '新马泰越：3–5 天，专线小包',
-        d: 'M766 296 C792 280 824 288 840 308 C856 328 850 360 830 378 C808 396 780 388 768 366 C756 344 754 312 766 296 Z' },
-      { id: 'au', t: '大洋洲', cx: 866, cy: 456, lx: 866, ly: 446, dx: 8, dy: 8,
-        info: '澳洲 / 新西兰：5–8 天',
-        d: 'M812 416 C842 394 886 400 908 426 C930 452 918 490 892 506 C866 522 832 510 816 486 C802 464 800 436 812 416 Z' }
+      { id: 'na', t: '北美', cx: 264, cy: 150, lx: 264, ly: 136, rx: 54, ry: 38,
+        info: '美国 / 加拿大：DHL 3–5 天，DDP 可选' },
+      { id: 'eu', t: '欧洲', cx: 535, cy: 124, lx: 535, ly: 110, rx: 38, ry: 24,
+        info: '欧盟：DHL 4–7 天，含 VAT 递延方案' },
+      { id: 'af', t: '非洲', cx: 547, cy: 292, lx: 547, ly: 278, rx: 50, ry: 50,
+        info: '南非 / 尼日利亚：7–12 天' },
+      { id: 'me', t: '中东', cx: 606, cy: 193, lx: 606, ly: 179, rx: 34, ry: 24,
+        info: '阿联酋 / 沙特：5–8 天，可做门到门' },
+      { id: 'in', t: '南亚', cx: 684, cy: 213, lx: 684, ly: 199, rx: 32, ry: 24,
+        info: '印度 / 巴基斯坦：5–8 天' },
+      { id: 'sea', t: '东南亚', cx: 759, cy: 264, lx: 759, ly: 250, rx: 38, ry: 24,
+        info: '新马泰越：3–5 天，专线小包' },
+      { id: 'au', t: '大洋洲', cx: 830, cy: 358, lx: 830, ly: 344, rx: 48, ry: 28,
+        info: '澳洲 / 新西兰：5–8 天' }
     ];
     var ROUTES = [
-      { to: 'na', d: 'M782 236 C650 140 430 108 210 178' },
-      { to: 'eu', d: 'M782 236 C704 152 606 128 508 146' },
-      { to: 'af', d: 'M782 236 C680 262 600 300 512 318' },
-      { to: 'me', d: 'M782 236 C720 236 664 234 608 232' },
-      { to: 'in', d: 'M782 236 C772 286 772 304 770 318' },
-      { to: 'sea', d: 'M782 236 C804 286 814 324 820 344' },
-      { to: 'au', d: 'M782 236 C850 306 870 396 874 464' }
+      { to: 'na', d: 'M759 187 C650 130 430 100 264 150' },
+      { to: 'eu', d: 'M759 187 C690 140 600 120 535 124' },
+      { to: 'af', d: 'M759 187 C690 230 610 270 547 292' },
+      { to: 'me', d: 'M759 187 C700 195 650 194 606 193' },
+      { to: 'in', d: 'M759 187 C730 200 705 208 684 213' },
+      { to: 'sea', d: 'M759 187 C760 220 758 245 759 264' },
+      { to: 'au', d: 'M759 187 C810 260 825 320 830 358' }
     ];
 
     map.innerHTML = '<svg class="map-svg" viewBox="0 0 1000 560" role="img" aria-label="全球区域关联地图">'
       + '<defs>'
       + '<linearGradient id="mapPaper" x1="0" y1="0" x2="0" y2="1">'
       + '<stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#eee1c8"/></linearGradient>'
-      + '<linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">'
-      + '<stop offset="0" stop-color="#ecd8b3"/><stop offset="1" stop-color="#d6b986"/></linearGradient>'
       + '<pattern id="mapDots" width="26" height="26" patternUnits="userSpaceOnUse">'
       + '<circle cx="1.4" cy="1.4" r="1" fill="#8a6a3a" opacity=".16"/></pattern>'
       + '<pattern id="strawTex" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">'
-      + '<line x1="0" y1="0" x2="0" y2="7" stroke="#8a6a3a" stroke-width=".7" opacity=".22"/>'
-      + '<line x1="3.5" y1="0" x2="3.5" y2="7" stroke="#b08a4a" stroke-width=".45" opacity=".14"/></pattern>'
+      + '<line x1="0" y1="0" x2="0" y2="7" stroke="#8a6a3a" stroke-width=".7" opacity=".2"/>'
+      + '<line x1="3.5" y1="0" x2="3.5" y2="7" stroke="#b08a4a" stroke-width=".45" opacity=".12"/></pattern>'
       + '</defs>'
       + '<rect class="ocean" width="1000" height="560" fill="url(#mapPaper)"/>'
+      + '<image class="map-world" href="assets/world-map.svg" x="0" y="0" width="1000" height="560" preserveAspectRatio="xMidYMid meet"/>'
       + '<rect class="dots" width="1000" height="560" fill="url(#mapDots)"/>'
+      + '<rect class="straw-wash" width="1000" height="560" fill="url(#strawTex)" pointer-events="none"/>'
+      + '<g class="zones">' + REGIONS.map(function (r) {
+          return '<ellipse class="zone" cx="' + r.cx + '" cy="' + r.cy + '" rx="' + r.rx + '" ry="' + r.ry + '"/>';
+        }).join('') + '</g>'
       + '<g class="routes">' + ROUTES.map(function (r) {
           return '<path id="route-' + r.to + '" class="route" d="' + r.d + '"/>';
         }).join('') + '</g>'
       + '<g class="flows" aria-hidden="true">' + ROUTES.map(function (r, i) {
-          return '<circle class="flow" r="2.2">'
+          return '<circle class="flow" r="2.6">'
             + '<animateMotion dur="' + (6 + (i % 3)) + 's" begin="' + (i * 0.65).toFixed(2) + 's" repeatCount="indefinite">'
             + '<mpath href="#route-' + r.to + '"/></animateMotion></circle>';
         }).join('') + '</g>'
       + REGIONS.map(function (r) {
-          return '<g class="pin region" transform="translate(' + (r.dx || 0) + ' ' + (r.dy || 0) + ')" data-t="' + r.t + '" data-info="' + r.info + '">'
-            + '<path class="shape" d="' + r.d + '"/>'
-            + '<path class="grain" d="' + r.d + '"/>'
+          return '<g class="pin region" data-t="' + r.t + '" data-info="' + r.info + '">'
             + '<circle class="halo" cx="' + r.cx + '" cy="' + r.cy + '" r="10"/>'
-            + '<circle class="dot" cx="' + r.cx + '" cy="' + r.cy + '" r="4"/>'
+            + '<circle class="dot" cx="' + r.cx + '" cy="' + r.cy + '" r="4.6"/>'
             + '<text x="' + r.lx + '" y="' + r.ly + '" text-anchor="middle">' + r.t + '</text>'
             + '<circle class="hit" cx="' + r.cx + '" cy="' + r.cy + '" r="24" fill="transparent"/>'
             + '</g>';
         }).join('')
       + '<g class="pin hub" data-t="中国" data-info="中国工坊：上海 / 宁波出港">'
-      + '<circle class="halo" cx="782" cy="236" r="14"/><circle class="dot" cx="782" cy="236" r="5.4"/>'
-      + '<text x="748" y="242" text-anchor="end" class="hub-label">中国</text>'
-      + '<circle class="hit" cx="782" cy="236" r="26" fill="transparent"/></g>'
+      + '<circle class="halo" cx="759" cy="187" r="14"/><circle class="dot" cx="759" cy="187" r="5.4"/>'
+      + '<text x="724" y="191" text-anchor="end" class="hub-label">中国</text>'
+      + '<circle class="hit" cx="759" cy="187" r="26" fill="transparent"/></g>'
       + '</svg>';
 
     var info = document.createElement('div');
     info.className = 'map-legend';
     info.innerHTML = '<span><i></i>点击任一板块查看该地区时效</span>'
       + '<span id="mapInfo" style="color:#8a6524"></span>'
-      + '<small>抽象区域示意 · 非精确地理边界</small>';
+      + '<small>世界地图模板 · 区域示意</small>';
     map.parentNode.appendChild(info);
     $$('.pin', map).forEach(function (g) {
       g.addEventListener('click', function () {
@@ -607,6 +601,60 @@
         if (e.key === 'Escape') { input.value = ''; applyFaqFilter(); input.blur(); }
       });
       applyFaqFilter();
+    });
+  }
+
+  /* ---------------- 传承人书签：点按放大 ---------------- */
+  var makerModal = $('#makerModal');
+  if (makerModal) {
+    var makerImg = $('#makerImg');
+    var makerName = $('#makerName');
+    var makerRole = $('#makerRole');
+    var makerYears = $('#makerYears');
+    var makerBio = $('#makerBio');
+    var makerQuote = $('#makerQuote');
+    var openMaker = function (card) {
+      if (!card) return;
+      makerImg.src = card.dataset.img || '';
+      makerImg.alt = card.dataset.alt || '';
+      makerName.textContent = card.dataset.name || '';
+      makerRole.textContent = card.dataset.role || '';
+      makerYears.textContent = card.dataset.years || '';
+      makerBio.textContent = card.dataset.bio || '';
+      makerQuote.textContent = card.dataset.quote || '';
+      makerModal.classList.add('open');
+      makerModal.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      var closeBtn = makerModal.querySelector('.maker-x');
+      if (closeBtn) closeBtn.focus();
+    };
+    var closeMaker = function () {
+      makerModal.classList.remove('open');
+      makerModal.setAttribute('aria-hidden', 'true');
+      document.documentElement.style.overflow = '';
+    };
+    $$('.maker-card').forEach(function (card) {
+      card.addEventListener('click', function () { openMaker(card); });
+    });
+    var makerX = makerModal.querySelector('.maker-x');
+    if (makerX) makerX.addEventListener('click', closeMaker);
+    makerModal.addEventListener('click', function (e) {
+      if (e.target === makerModal) closeMaker();
+    });
+    addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && makerModal.classList.contains('open')) closeMaker();
+    });
+  }
+
+  /* ---------------- 首页长卷：暂停 / 播放 ---------------- */
+  var hs = $('#handscroll');
+  var hsBtn = $('#hsToggle');
+  if (hs && hsBtn) {
+    hsBtn.addEventListener('click', function () {
+      var paused = hs.classList.toggle('paused');
+      hsBtn.textContent = paused
+        ? (window.__lang === 'en' ? 'Play' : '\u64ad\u653e')
+        : (window.__lang === 'en' ? 'Pause' : '\u6682\u505c');
     });
   }
 })();

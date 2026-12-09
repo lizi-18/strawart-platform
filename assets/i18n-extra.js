@@ -1007,3 +1007,49 @@ Object.assign(window.EXTRA_EN, {
   '澳洲 / 新西兰：5–8 天': 'Australia / New Zealand: 5–8 days',
   '中国工坊：上海 / 宁波出港': 'China workshop: ships from Shanghai / Ningbo'
 });
+/* 首页传承人 + 长卷 + 世界地图模板 */
+Object.assign(window.EXTRA_EN, {
+  '传承人 / THE MAKERS': 'The makers',
+  '手上有功夫的人': 'People whose hands know the craft',
+  '十二位驻场传承人，各自守着一门题材。左右滑动看书签，点按任意一张，放大读他们的手艺与话。':
+    'Twelve resident inheritors, each guarding a subject. Slide the bookmarks sideways and tap one to read about their craft and their words.',
+  '左右滑动 · 点按放大': 'Slide sideways · tap to enlarge',
+  '传承人 / MAKER': 'Maker',
+  '找这位传承人定制': 'Commission this maker',
+  '花鸟 · 人物': 'Flowers & birds · figures',
+  '双鹤 · 走兽': 'Cranes · animals',
+  '山水 · 城门': 'Landscape · city gates',
+  '书法 · 题跋': 'Calligraphy · inscriptions',
+  '荷塘 · 云气': 'Lotus ponds · mist',
+  '26 年': '26 years', '31 年': '31 years', '22 年': '22 years', '28 年': '28 years', '19 年': '19 years',
+  '王砚秋': 'Wang Yanqiu', '李守拙': 'Li Shouzhuo', '陈玉兰': 'Chen Yulan',
+  '赵德海': 'Zhao Dehai', '苏秀英': 'Su Xiuying',
+
+  '从牡丹花头到人物眼神，最擅长把麦秆剖到 0.2mm 再叠三次；一幅人物常要 96 工时以上。':
+    'From a peony’s heart to a figure’s gaze: splitting straw to 0.2 mm and layering it three times, a figure often takes 96 hours or more.',
+  '一瓣花要换三种深浅的秆，急不得。':
+    'One petal needs three shades of straw. You cannot rush it.',
+  '专攻鹤与虎，靠排列疏密做出风动与毛流；芦苇只用三种色阶，却要看出风的方向。':
+    'Specialises in cranes and tigers, using spacing to suggest wind and fur; the reeds use only three tones, yet you can see which way the wind blows.',
+  '先看它怎么动，再决定秆怎么贴。':
+    'Watch how it moves first; then decide how the straw should lie.',
+  '山水与城门，砖缝、斗拱与云气都用短条一点点拼出来；远近全靠色阶拉开。':
+    'Landscapes and city gates: brick joints, brackets and mist are built from short strips, with distance created entirely by tone.',
+  '留白不是空，是让画呼吸。':
+    'Blank space is not empty — it lets the painting breathe.',
+  '把字拆成细条，笔画边缘控制在 0.5mm 内，飞白处留出背板，像刻字一样立体。':
+    'Characters are split into fine strips with edges kept within 0.5 mm; the dry-brush gaps expose the board, giving a carved relief.',
+  '字要有骨，麦秆也要有骨。':
+    'Calligraphy needs bone; so does straw.',
+  '荷塘、云气与水面，靠色阶拉开远近；同一片叶子，深浅差一点，气就散了。':
+    'Lotus ponds, mist and water are separated by tone; on a single leaf, one shade off and the mood falls apart.',
+  '先把水留出来，再想叶子怎么长。':
+    'Leave the water first; then think about how the leaves grow.',
+
+  '长卷 / HANDSCROLL': 'Handscroll',
+  '把作品墙，连成一条可以走的长卷': 'The gallery, joined into a handscroll you can walk along',
+  '十幅麦秆画首尾相接，像展开一卷手卷；自动缓慢滚动，悬停即可停住细看。':
+    'Ten straw works joined end to end like an unfolding handscroll — slowly scrolling; hover to stop and look closer.',
+  '自动滚动 · 悬停暂停': 'Auto-scroll · hover to pause',
+  '世界地图模板 · 区域示意': 'World map template · regions indicative'
+});

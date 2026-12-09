@@ -142,6 +142,48 @@ function scripts(extra) {
 /* ================= 页面 ================= */
 
 /* 首页 */
+/* 首页：传承人 + 长卷素材 */
+const MAKERS = [
+  {
+    name: '王砚秋', role: '花鸟 · 人物', years: '26 年', img: 'assets/works/mudan.jpg', alt: '王砚秋代表作 金牡丹',
+    bio: '从牡丹花头到人物眼神，最擅长把麦秆剖到 0.2mm 再叠三次；一幅人物常要 96 工时以上。',
+    quote: '一瓣花要换三种深浅的秆，急不得。'
+  },
+  {
+    name: '李守拙', role: '双鹤 · 走兽', years: '31 年', img: 'assets/works/shuanghe.jpg', alt: '李守拙代表作 双鹤朝阳',
+    bio: '专攻鹤与虎，靠排列疏密做出风动与毛流；芦苇只用三种色阶，却要看出风的方向。',
+    quote: '先看它怎么动，再决定秆怎么贴。'
+  },
+  {
+    name: '陈玉兰', role: '山水 · 城门', years: '22 年', img: 'assets/web/n2.jpg', alt: '陈玉兰代表作 永宁门',
+    bio: '山水与城门，砖缝、斗拱与云气都用短条一点点拼出来；远近全靠色阶拉开。',
+    quote: '留白不是空，是让画呼吸。'
+  },
+  {
+    name: '赵德海', role: '书法 · 题跋', years: '28 年', img: 'assets/web2/shufa-1.jpg', alt: '赵德海代表作 书法题材',
+    bio: '把字拆成细条，笔画边缘控制在 0.5mm 内，飞白处留出背板，像刻字一样立体。',
+    quote: '字要有骨，麦秆也要有骨。'
+  },
+  {
+    name: '苏秀英', role: '荷塘 · 云气', years: '19 年', img: 'assets/works/lotus-pond.jpg', alt: '苏秀英代表作 荷塘清趣',
+    bio: '荷塘、云气与水面，靠色阶拉开远近；同一片叶子，深浅差一点，气就散了。',
+    quote: '先把水留出来，再想叶子怎么长。'
+  }
+];
+
+const HANDSCROLL = [
+  ['assets/works/mudan.jpg', '金牡丹'],
+  ['assets/works/shuanghe.jpg', '双鹤朝阳'],
+  ['assets/works/koi-lotus.jpg', '金鲤莲池'],
+  ['assets/works/banana-lady.jpg', '芭蕉仕女'],
+  ['assets/works/jade-rabbit.jpg', '玉兔呈祥'],
+  ['assets/works/butterfly-peony.jpg', '蝶恋花'],
+  ['assets/works/lotus-pond.jpg', '荷塘清趣'],
+  ['assets/works/national-peony.jpg', '国色天香'],
+  ['assets/works/white-peacock.jpg', '前程似锦'],
+  ['assets/works/mountain-dwelling.jpg', '松荫山居']
+];
+
 const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆画跨境定制平台：一件起订、7 天出样、28 国直发。')
   + header('index.html')
   + hero({
@@ -156,6 +198,42 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
       + '<p style="margin-top:14px">工坊在河南濮阳与广东潮州，40 余位工艺师，其中 12 位为省市级非遗传承人。十年间，我们把这门手艺从旅游纪念品，重新设计成可定制的艺术商品。</p>'
       + '<p style="margin-top:20px"><a class="btn btn-ghost" href="story.html">读完整故事 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>')
   + `<section class="sec-tight">${stats([['2 大', '非遗工坊基地'], ['12 位', '传承人驻场'], ['48h', '报价响应'], ['5 年', '作品质保']])}</section>`
+  + `<section class="sec makers" id="makers"><div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">传承人 / THE MAKERS</div>
+        <h2>手上有功夫的人</h2>
+        <p>十二位驻场传承人，各自守着一门题材。左右滑动看书签，点按任意一张，放大读他们的手艺与话。</p>
+      </div>
+      <div class="maker-strip" id="makerStrip">
+        ${MAKERS.map((m, i) => `<button class="maker-card reveal" type="button" data-maker="${i}"
+          data-name="${m.name}" data-role="${m.role}" data-years="${m.years}" data-img="${m.img}"
+          data-alt="${m.alt}" data-bio="${m.bio}" data-quote="${m.quote}" aria-label="放大 ${m.name}">
+          <span class="maker-no">0${i + 1}</span>
+          <span class="maker-img"><img src="${m.img}" alt="${m.alt}" loading="lazy"></span>
+          <span class="maker-body">
+            <b>${m.name}</b>
+            <i>${m.role}</i>
+            <em>${m.years}</em>
+            <q>${m.quote}</q>
+          </span>
+        </button>`).join('')}
+      </div>
+      <p class="maker-hint">左右滑动 · 点按放大</p>
+    </div></section>`
+  + `<div class="maker-modal" id="makerModal" aria-hidden="true">
+      <div class="maker-dialog" role="dialog" aria-modal="true" aria-labelledby="makerName">
+        <button class="maker-x" type="button" aria-label="关闭">×</button>
+        <div class="maker-media"><img id="makerImg" src="" alt=""></div>
+        <div class="maker-copy">
+          <div class="eyebrow">传承人 / MAKER</div>
+          <h3 id="makerName"></h3>
+          <div class="maker-meta"><span id="makerRole"></span><span id="makerYears"></span></div>
+          <p id="makerBio"></p>
+          <blockquote id="makerQuote"></blockquote>
+          <a class="btn btn-gold" href="custom.html#bespoke">找这位传承人定制</a>
+        </div>
+      </div>
+    </div>`
   + `<section class="sec"><div class="wrap">
       <div class="sec-head reveal"><div class="eyebrow">精选系列 / FEATURED</div>
         <h2>小批量现货，即刻可发</h2>
@@ -223,6 +301,23 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
       ])}<div style="height:26px"></div>
       <div class="wrap reveal" style="text-align:center"><a class="btn btn-gold" href="value.html">看价值怎么算
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></section>`
+  + `<section class="sec handscroll" id="handscroll">
+      <div class="wrap sec-head reveal">
+        <div class="eyebrow">长卷 / HANDSCROLL</div>
+        <h2>把作品墙，连成一条可以走的长卷</h2>
+        <p>十幅麦秆画首尾相接，像展开一卷手卷；自动缓慢滚动，悬停即可停住细看。</p>
+      </div>
+      <div class="handscroll-vp">
+        <div class="handscroll-track" id="hsTrack">
+          ${[...HANDSCROLL, ...HANDSCROLL].map(([img, cap], i) => `<figure class="hs-item"${i >= HANDSCROLL.length ? ' aria-hidden="true"' : ''}>
+            <img src="${img}" alt="${cap} 麦秆画" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('')}
+        </div>
+      </div>
+      <div class="wrap handscroll-ctl">
+        <button class="hs-btn" id="hsToggle" type="button">暂停</button>
+        <span>自动滚动 · 悬停暂停</span>
+      </div>
+    </section>`
   + `<section class="sec"><div class="wrap">
       <div class="grid g2" style="align-items:center;gap:48px">
         <div class="reveal">

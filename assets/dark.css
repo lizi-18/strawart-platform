@@ -379,8 +379,8 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 /* 左侧文字区压暗、右侧留出画面，保证标题可读的同时看得见轮播 */
 .page-hero.has-slides .veil{
   background:
-    linear-gradient(90deg, rgba(14,11,8,.92) 0%, rgba(14,11,8,.8) 26%, rgba(14,11,8,.5) 52%, rgba(14,11,8,.28) 78%, rgba(14,11,8,.34) 100%),
-    linear-gradient(180deg, rgba(14,11,8,.06) 0%, rgba(14,11,8,.24) 56%, rgba(14,11,8,.82) 90%, #14110d 100%);
+    linear-gradient(90deg, rgba(14,11,8,.94) 0%, rgba(14,11,8,.8) 24%, rgba(14,11,8,.48) 48%, rgba(14,11,8,.16) 76%, rgba(14,11,8,.1) 100%),
+    linear-gradient(180deg, rgba(14,11,8,0) 0%, rgba(14,11,8,.16) 58%, rgba(14,11,8,.8) 90%, #14110d 100%);
 }
 @media(prefers-reduced-motion:reduce){
   .page-hero .hero-slide{animation:none;opacity:0;transform:none}

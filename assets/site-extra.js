@@ -604,48 +604,6 @@
     });
   }
 
-  /* ---------------- 传承人书签：点按放大 ---------------- */
-  var makerModal = $('#makerModal');
-  if (makerModal) {
-    var makerImg = $('#makerImg');
-    var makerName = $('#makerName');
-    var makerRole = $('#makerRole');
-    var makerYears = $('#makerYears');
-    var makerBio = $('#makerBio');
-    var makerQuote = $('#makerQuote');
-    var openMaker = function (card) {
-      if (!card) return;
-      makerImg.src = card.dataset.img || '';
-      makerImg.alt = card.dataset.alt || '';
-      makerName.textContent = card.dataset.name || '';
-      makerRole.textContent = card.dataset.role || '';
-      makerYears.textContent = card.dataset.years || '';
-      makerBio.textContent = card.dataset.bio || '';
-      makerQuote.textContent = card.dataset.quote || '';
-      makerModal.classList.add('open');
-      makerModal.setAttribute('aria-hidden', 'false');
-      document.documentElement.style.overflow = 'hidden';
-      var closeBtn = makerModal.querySelector('.maker-x');
-      if (closeBtn) closeBtn.focus();
-    };
-    var closeMaker = function () {
-      makerModal.classList.remove('open');
-      makerModal.setAttribute('aria-hidden', 'true');
-      document.documentElement.style.overflow = '';
-    };
-    $$('.maker-card').forEach(function (card) {
-      card.addEventListener('click', function () { openMaker(card); });
-    });
-    var makerX = makerModal.querySelector('.maker-x');
-    if (makerX) makerX.addEventListener('click', closeMaker);
-    makerModal.addEventListener('click', function (e) {
-      if (e.target === makerModal) closeMaker();
-    });
-    addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && makerModal.classList.contains('open')) closeMaker();
-    });
-  }
-
   /* ---------------- 首页长卷：暂停 / 播放 ---------------- */
   var hs = $('#handscroll');
   var hsBtn = $('#hsToggle');

@@ -149,15 +149,18 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
   + header('index.html')
   + hero({
       img: 'assets/bg/bg-01-puyang-wangshi.jpg',
-      // 背景素材：取自 5 篇麦秆画报道的原图（已下载至 assets/bg/）
-      // 01 搜狐《全省50个！濮阳王氏麦秆画成功入选》 02 知乎《第八代王氏麦秆画传承人王华平作品鉴赏》
-      // 03 B站《在朴素中寻找繁华的民间瑰宝——麦秆画》 04/05 新浪《中国民间手工艺术巅峰之作——麦秆画 美妙绝伦》
+      // 背景素材：真实麦秆画报道配图（已下载至 assets/bg/）
+      // 01 搜狐《全省50个！濮阳王氏麦秆画成功入选》
+      // 02 新浪《中国一绝 麦田里长出的最美民俗画》（用户指定图）
+      // 03 B站《在朴素中寻找繁华的民间瑰宝——麦秆画》
+      // 04 新浪《中国民间手工艺术巅峰之作——麦秆画 美妙绝伦》
+      // 05 用户提供图（多彩非遗·麦秆画）
       slides: [
         'assets/bg/bg-01-puyang-wangshi.jpg',
-        'assets/bg/bg-02-zhihu-wangshi.jpg',
+        'assets/bg/bg-02-meitian.jpg',
         'assets/bg/bg-03-pusu-fanhua.jpg',
         'assets/bg/bg-04-sina-miaojue.jpg',
-        'assets/bg/bg-05-sina-maicao.jpg'
+        'assets/bg/bg-05-custom.jpg'
       ],
       kicker: '中国非遗 · 麦秆画 · 跨境定制',
       title: '把一根麦秆，做成世界收藏的艺术',

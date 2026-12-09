@@ -406,10 +406,10 @@
   if (!document.querySelector('.bg-rot')) {
     var SLIDES = [
       'assets/bg/bg-01-puyang-wangshi.jpg',
-      'assets/bg/bg-02-zhihu-wangshi.jpg',
+      'assets/bg/bg-02-meitian.jpg',
       'assets/bg/bg-03-pusu-fanhua.jpg',
       'assets/bg/bg-04-sina-miaojue.jpg',
-      'assets/bg/bg-05-sina-maicao.jpg'
+      'assets/bg/bg-05-custom.jpg'
     ];
     var rot = document.createElement('div');
     rot.className = 'bg-rot';

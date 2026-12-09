@@ -31,10 +31,10 @@
 | 文件 | 出处（原图页面） |
 | --- | --- |
 | `bg-01-puyang-wangshi.jpg` | 搜狐《全省50个！濮阳王氏麦秆画成功入选》<br>https://www.sohu.com/a/894417150_121106991 |
-| `bg-02-zhihu-wangshi.jpg` | 知乎《第八代王氏麦秆画传承人王华平作品鉴赏》<br>https://zhuanlan.zhihu.com/p/84708935 |
+| `bg-02-meitian.jpg` | 新浪《中国一绝 麦田里长出的最美民俗画》<br>https://k.sina.com.cn/article_2516798477_p96034c0d001004esh.html |
 | `bg-03-pusu-fanhua.jpg` | B 站《在朴素中寻找繁华的民间瑰宝——麦秆画》<br>https://www.bilibili.com/read/cv12093373 |
 | `bg-04-sina-miaojue.jpg` | 新浪《中国民间手工艺术巅峰之作——麦秆画 美妙绝伦》<br>https://k.sina.com.cn/article_6495094228_1832345d400100c2na.html |
-| `bg-05-sina-maicao.jpg` | 同上（第二幅） |
+| `bg-05-custom.jpg` | 用户提供图（多彩非遗 · 麦秆画） |
 
 换图只需替换 `assets/bg/` 里的文件，或改 `build.mjs` 中首页 `hero({ slides: [...] })`
 与 `assets/site-extra.js` 里的 `SLIDES` 数组，然后 `node build.mjs` 重新生成。

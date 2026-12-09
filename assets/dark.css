@@ -1,5 +1,6 @@
-﻿/* ============================================================
-   娣辩偔榛?路 楂樼骇鍟嗗姟鍥介锛堟渶缁堢増锛?   鍝戝厜鐐簳 + 浣庨€忛害绉嗘殫绾?+ 瑙掕惤鏆栭噾鏌斿厜
+/* ============================================================
+   深炭黑 · 高级商务国风（最终版）
+   哑光炭底 + 低透麦秆暗纹 + 角落暖金柔光
    ============================================================ */
 :root{
   --ink:#f1e9d9;
@@ -30,7 +31,7 @@ body{
   color:var(--ink);
   line-height:1.85;
 }
-/* 鏆楃汗 + 瑙掕惤鏌斿厜锛堣寖鍥村皬銆佹俯娑︼級 */
+/* 暗纹 + 角落柔光（范围小、温润） */
 body::before{
   background-image:url("web/g6.jpg");
   background-size:cover;
@@ -46,7 +47,7 @@ body::after{
     repeating-linear-gradient(9deg, rgba(236,220,180,.032) 0 1px, transparent 1px 14px);
 }
 
-/* 瀵艰埅 */
+/* 导航 */
 .hdr{background:rgba(18,15,11,.82);border-bottom:1px solid var(--line);backdrop-filter:blur(16px) saturate(1.2)}
 .brand b{color:var(--ink)}
 .brand span{color:var(--gold)}
@@ -59,7 +60,7 @@ body::after{
 .burger{background:rgba(255,255,255,.05);border-color:var(--line-2)}
 .burger i{background:var(--ink-2)}
 
-/* 棣栧睆锛氬叏灞忚疆鎾箣涓婂彧鍘嬩竴灞傚乏鏆楀彸閫忕殑绾?*/
+/* 首屏：全屏轮播之上只压一层左暗右透的纱 */
 .page-hero .veil{
   background:
     linear-gradient(90deg, rgba(8,6,3,.92) 0%, rgba(8,6,3,.72) 28%, rgba(8,6,3,.38) 56%, rgba(8,6,3,.08) 100%),
@@ -74,7 +75,7 @@ body::after{
 .seal{background:linear-gradient(145deg,#b04a3a,#7e2419);color:#ffe9dc}
 .vtext{color:rgba(241,233,217,.32)}
 
-/* 鍖哄潡 */
+/* 区块 */
 .sec-head h2,.card h3,.step-panel h3,.cta-band h2,.modal h3,.sec-head p{color:var(--ink)}
 .sec-head p{color:var(--mute)}
 .eyebrow{color:var(--gold-2)}
@@ -83,7 +84,7 @@ body::after{
 .divider{background:linear-gradient(90deg,transparent,var(--line-2) 22%,var(--line-2) 78%,transparent)}
 .divider::after{background:var(--gold)}
 
-/* 鍗＄墖 */
+/* 卡片 */
 .card{background:linear-gradient(165deg,rgba(32,26,18,.86),rgba(20,16,11,.9));
   border-color:var(--line);box-shadow:var(--shadow-s)}
 .card:hover{border-color:rgba(201,160,90,.42);box-shadow:var(--shadow-m)}
@@ -91,19 +92,19 @@ body::after{
 .card p{color:var(--mute)}
 .card .tagline{color:var(--gold-2);background:rgba(201,160,90,.12);border-color:rgba(201,160,90,.26)}
 
-/* 鍥剧墖 */
+/* 图片 */
 .pic{background:#1b1710;border-color:rgba(201,160,90,.18);box-shadow:var(--shadow-s)}
 .pic img{filter:saturate(.98) brightness(.98)}
 .pic:hover img{filter:saturate(1.04) blur(0) brightness(1)}
 .pic figcaption{color:#f4ead6}
 
-/* 鏁版嵁鏉?*/
+/* 数据条 */
 .stats{background:var(--line);border-color:var(--line)}
 .stats div{background:rgba(24,20,14,.9)}
 .stats b{color:var(--gold-2)}
 .stats span{color:var(--mute-2)}
 
-/* 姝ラ鍣?*/
+/* 步骤器 */
 .step-btn{color:var(--mute)}
 .step-btn b{color:var(--ink-2)}
 .step-btn small{color:var(--mute-2)}
@@ -116,7 +117,7 @@ body::after{
 .step-panel p,.step-panel li{color:var(--mute)}
 .step-panel .k{color:var(--gold-2)}
 
-/* 琛ㄦ牸 */
+/* 表格 */
 .tbl{background:rgba(22,18,13,.7);border-color:var(--line)}
 .tbl th,.tbl td{border-color:rgba(201,160,90,.12)}
 .tbl thead th{background:rgba(201,160,90,.09);color:var(--mute-2)}
@@ -124,7 +125,7 @@ body::after{
 .tbl td{color:var(--mute)}
 .tbl td:first-of-type{color:var(--gold-2)}
 
-/* 寮曠敤 / 鏃堕棿绾?*/
+/* 引用 / 时间线 */
 .quote{background:linear-gradient(90deg,rgba(201,160,90,.14),transparent);
   border-left-color:var(--gold-2);color:var(--ink-2)}
 .quote small{color:var(--mute-2)}
@@ -134,7 +135,7 @@ body::after{
 .tl-item b{color:var(--ink)}
 .tl-item p{color:var(--mute)}
 
-/* CTA / 椤佃剼 */
+/* CTA / 页脚 */
 .cta-band{
   background:
     radial-gradient(640px 300px at 50% 0%, rgba(201,160,90,.16), transparent 62%),
@@ -148,7 +149,7 @@ body::after{
 .ftr a:hover{color:var(--gold-pale)}
 .ftr-btm{border-color:var(--line);color:var(--mute-2)}
 
-/* 鎸夐挳 */
+/* 按钮 */
 .btn-gold{background:linear-gradient(140deg,#e6c184,#a97b34);color:#1b1308;
   box-shadow:0 14px 30px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-ghost{border-color:var(--line-2);color:var(--ink-2);background:rgba(255,255,255,.04)}
@@ -156,7 +157,7 @@ body::after{
 .btn-ink{background:rgba(255,255,255,.9);color:#1b1308}
 .btn-ink:hover{background:#fff}
 
-/* 瀹㈡湇 / 璇█ */
+/* 客服 / 语言 */
 .chat-btn{background:linear-gradient(145deg,#e2bd7e,#a97b34);color:#1b1308}
 .chat-btn svg{stroke:#1b1308}
 .chat-panel{background:#161209;border-color:var(--line-2)}
@@ -177,19 +178,19 @@ body::after{
 .lang-item:hover{background:rgba(201,160,90,.14)}
 .lang-note{background:#120f09;border-color:var(--line);color:var(--mute-2)}
 
-/* 琛ㄥ崟 */
+/* 表单 */
 .field2 label{color:var(--mute)}
 .field2 input,.field2 textarea{background:rgba(0,0,0,.42);border-color:var(--line-2);color:var(--ink)}
 .field2 input:focus,.field2 textarea:focus{border-color:var(--gold)}
 .ok-banner{background:rgba(120,160,110,.12);border-color:rgba(143,206,126,.35);color:#a8dc98}
 
-/* 鍦板浘 */
+/* 地图 */
 .map-wrap{background:radial-gradient(720px 420px at 50% 0%, rgba(201,160,90,.12), rgba(18,15,10,.9));border-color:var(--line)}
 .map-svg .pin text{fill:var(--mute)}
 .map-svg .pin:hover text{fill:var(--gold-pale)}
 .map-legend{color:var(--mute-2)}
 
-/* 寮圭獥 / 鐏 */
+/* 弹窗 / 灯箱 */
 .modal .box{background:#161209;border-color:var(--line-2)}
 .modal p.hint{color:var(--mute)}
 .draft .canvas{background:#0f0c08;border-color:var(--line)}
@@ -206,7 +207,7 @@ body::after{
 .room-stage{background:#1a1610;border-color:var(--line)}
 .room-tag{background:rgba(12,10,6,.7);color:var(--ink-2)}
 
-/* 浣撻獙宸ュ潑 */
+/* 体验工坊 */
 .stage-card{background:var(--card);border-color:var(--line)}
 .xh-side{background:linear-gradient(170deg,rgba(30,25,18,.8),rgba(18,15,10,.9));border-color:var(--line)}
 .xh-side h3{color:var(--ink)}
@@ -222,12 +223,12 @@ body::after{
 .cert h4,.cert .big{color:#1b1710}
 .cert p{color:#5a5142}
 
-/* 鍒嗗尯甯︼細鏆楄壊涓嬫敼鎴愭瀬寮辩殑閲?缁挎檿 */
+/* 分区带：暗色下改成极弱的金/绿晕 */
 section.sec:nth-of-type(3n+2){background:linear-gradient(180deg,rgba(201,160,90,.05),transparent 60%);
   border-top:1px solid rgba(201,160,90,.08);border-bottom:1px solid rgba(201,160,90,.08)}
 section.sec:nth-of-type(3n+3){background:linear-gradient(180deg,rgba(160,190,180,.035),transparent 60%)}
 
-/* 鍏ュ満锛氳交寰棆杞?+ 娣″叆 */
+/* 入场：轻微旋转 + 淡入 */
 .reveal{opacity:0;transform:translateY(20px) rotate(-.8deg);
   transition:opacity .95s var(--ease),transform .95s var(--ease),filter .95s var(--ease);filter:blur(1.5px)}
 .reveal.in{opacity:1;transform:none;filter:none}
@@ -237,7 +238,7 @@ body[data-page="index"]{--tex:.075}
 body[data-page="experience"]{--tex:.026}
 
 
-/* ================= 缁熶竴榛戦噾 ================= */
+/* ================= 统一黑金 ================= */
 :root{
   --paper:#0c0906;
   --card:rgba(26,20,12,.82);
@@ -247,7 +248,7 @@ body[data-page="experience"]{--tex:.026}
 }
 body{background:#0c0906}
 
-/* 绾圭悊灞傛瀬杞伙紝璁╁叏灞忚疆鎾繚鎸佹竻鏅?*/
+/* 纹理层极轻，让全屏轮播保持清晰 */
 body::before{opacity:calc(var(--tex) * .45);filter:saturate(.35) brightness(.95)}
 body::after{
   background:
@@ -256,7 +257,7 @@ body::after{
     repeating-linear-gradient(99deg, rgba(236,220,180,.018) 0 1px, transparent 1px 10px);
 }
 
-/* 璇佷功涔熸敼榛戦噾锛屽埆鍐嶅嚭鐜扮櫧鍧?*/
+/* 证书也改黑金，别再出现白块 */
 .cert{
   background:linear-gradient(170deg,rgba(34,26,15,.96),rgba(18,13,8,.98));
   border-color:var(--line-2);color:var(--ink);
@@ -264,11 +265,11 @@ body::after{
 .cert h4,.cert .big{color:var(--gold-pale)}
 .cert p{color:var(--mute)}
 .cert .k{color:var(--gold-2)}
-/* 琛ㄥ崟鎴愬姛鏉?*/
+/* 表单成功条 */
 .ok-banner{background:rgba(120,160,110,.14);border-color:rgba(143,206,126,.3);color:#b6e2a4}
-/* 浣撻獙椤佃緭鍏ユ */
+/* 体验页输入框 */
 #nm{background:rgba(0,0,0,.45)!important;color:var(--ink)!important;border-color:var(--line-2)!important}
-/* 鎴块棿/鐢绘閫夋嫨鍣ㄧ瓑娴呰壊娈嬬暀 */
+/* 房间/画框选择器等浅色残留 */
 .room-picker button{background:#171309}
 .art-picker button{background:#171309}
 .frame-opt{background:rgba(255,255,255,.04);border-color:var(--line)}
@@ -304,7 +305,7 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 .story-text p{color:var(--mute)}
 .story-text p b{color:var(--ink-2)}
 
-/* 浣撻獙椤碉細閫変腑姝ラ涓嶈兘鏄櫧搴?*/
+/* 体验页：选中步骤不能是白底 */
 .xh-steps span.on{background:linear-gradient(150deg,#e7c287,#b3863e);border-color:transparent;color:#1b1308;font-weight:600}
 .xh-steps span.done{background:rgba(211,167,97,.18);border-color:rgba(211,167,97,.42);color:var(--gold-2)}
 .xh-top{border-color:var(--line)}
@@ -315,7 +316,7 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 .hold-btn{background:linear-gradient(145deg,#e7c287,#a97b34);color:#1b1308}
 .cert .seal{background:linear-gradient(145deg,#b04a3a,#7e2419)}
 
-/* ================= 鍏ㄧ珯鑳屾櫙锛? 寮犲疄鎷嶅叏灞忚疆鎾?================= */
+/* ================= 全站背景：5 张实拍全屏轮播 ================= */
 .bg-rot{position:fixed;inset:0;z-index:-4;pointer-events:none;overflow:hidden;background:#0c0906}
 .bg-rot .slide{
   position:absolute;inset:-4%;background-size:cover;background-position:center;
@@ -334,7 +335,7 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
   .bg-rot .slide{animation:none;opacity:0;transform:none}
   .bg-rot .slide:first-child{opacity:.86}
 }
-/* 杞挱涓婂彧鍘嬩竴灞傚緢杞荤殑鏆楃罕锛屼繚璇佹枃瀛楀彲璇诲張涓嶇硦鐢婚潰 */
+/* 轮播上只压一层很轻的暗纱，保证文字可读又不糊画面 */
 .bg-rot::after{
   content:"";position:absolute;inset:0;
   background:

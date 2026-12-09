@@ -21,7 +21,7 @@
 - 作品墙按题材筛选；点任意作品 → `custom.html?theme=xxx`，定制页自动选中题材并显示「定制：锦鲤静水」
 - 报价器实时联动；物流查询 8 节点三态；FAQ 手风琴互斥
 - 卡片光标高光、图片悬停放大、顶部滚动进度条、移动端抽屉菜单
-- 语言面板 69 种语言，整页按需机器翻译并缓存
+- 语言面板 69 种语言，整页秒切，见下文「多语言」
 
 ## 背景轮播
 
@@ -38,6 +38,21 @@
 
 换图只需替换 `assets/bg/` 里的文件，或改 `build.mjs` 中首页 `hero({ slides: [...] })`
 与 `assets/site-extra.js` 里的 `SLIDES` 数组，然后 `node build.mjs` 重新生成。
+
+## 多语言
+
+- **预生成语言包**：`assets/i18n/<语言代码>.json`，每种语言约 660 条页面文案
+  （正文、导航、页脚、按钮、表单 placeholder、图片 alt、客服话术等），
+  当前已生成 38 种（`assets/i18n/index.json` 为清单）；运行 `node tools/gen-i18n.mjs`
+  可补齐其余语言，未生成的语言自动走下面的机器翻译。
+- **切换流程**：选中语言 → 立刻铺上本地缓存/预生成包（毫秒级）→ 仅对运行时才出现的
+  新文案（如报价结果、地图标签、聊天气泡）调用 MyMemory 机器翻译补齐。
+- **全量覆盖**：用 TreeWalker 扫整页文本节点 + `placeholder/title/aria-label/alt`，
+  并监听 `MutationObserver`，动态渲染的内容也会自动翻译；切回中文一键还原。
+- **速度**：语言包按需 `fetch` 并缓存在 `localStorage`（`pack.v1.<lang>`），
+  首次切换约 100–300ms，之后 0 请求；机器翻译结果同样按语言缓存。
+- 重新生成语言包：`node tools/gen-i18n.mjs`（需要联网调用 Google 翻译端点，
+  源文案在 `tools/strings-zh.json`）。
 
 ## 重新生成
 

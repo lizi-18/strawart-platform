@@ -60,46 +60,178 @@
     });
   }
 
-  /* ---------- 语言：整页机器翻译 ---------- */
+/* ---------- 语言：整页翻译（全量覆盖 + 动态内容 + 本地缓存） ---------- */
   var LANGS = window.LANGUAGES || [{ c: 'zh', n: '中文', zh: '中文', en: 'Chinese' }];
-  var CURATED = { zh: 1, en: 1, ja: 1, ko: 1, es: 1, fr: 1 };
+  var PACKS = window.LANG_PACKS || {};
+  if (window.EXTRA_EN) PACKS.en = Object.assign({}, PACKS.en || {}, window.EXTRA_EN);
+  var SKIP_SEL = '.lang-panel,script,style,noscript,textarea';
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
   var PAGE_DICT = {};
-  var orig = new WeakMap();
+  var REG = [];
+  var DIRTY = [];
+  var applying = false;
+  var observer = null;
+  var obsTimer = null;
+  var TITLE_ZH = document.title;
 
   function label(){
     var cur = LANGS.filter(function(x){ return x.c === (window.__lang || 'zh'); })[0];
     return cur ? cur.n : (window.__lang || 'zh').toUpperCase();
   }
+  function isZh(v){ return !!v && /[\u4e00-\u9fff]/.test(v); }
+  function keyOf(v){ return String(v).replace(/\s+/g, ' ').trim(); }
 
-  function collect(){
-    var out = [];
-    var order = [];
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, null, false);
-    var el;
-    while ((el = walker.nextNode())) {
-      if (el.closest('.lang-panel,.chat-panel,.drawer,script,style')) continue;
-      if (el.children.length) continue;
-      var t = (el.textContent || '').trim();
-      if (t.length < 2) continue;
-      if (!/[\u4e00-\u9fff]/.test(t)) continue;
-      el.__zh = el.__zh || t;
-      if (out.indexOf(t) === -1) { out.push(t); order.push({ t: t, y: el.getBoundingClientRect().top }); }
+  function dictOf(lang){
+    if (!PAGE_DICT[lang]) {
+      var base = (window.MT && window.MT.peek) ? window.MT.peek(lang) : {};
+      var pack = PACKS[lang] || {};
+      Object.keys(pack).forEach(function(k){ if (!base[k]) base[k] = pack[k]; });
+      PAGE_DICT[lang] = base;
     }
-    // 视口内的先译，滚动到哪译到哪
-    order.sort(function(a, b){ return a.y - b.y; });
-    return order.map(function(o){ return o.t; }).slice(0, 28);
+    return PAGE_DICT[lang];
   }
 
-  function applyDict(lang){
-    var d = PAGE_DICT[lang] || {};
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT, null, false);
-    var el;
-    while ((el = walker.nextNode())) {
-      if (el.closest('.lang-panel,.chat-panel,.drawer,script,style')) continue;
-      if (el.children.length) continue;
-      if (!el.__zh) continue;
-      el.textContent = (lang === 'zh') ? el.__zh : (d[el.__zh] || el.__zh);
+  /* 收集页面上所有中文：文本节点 + placeholder/title/alt/aria-label + 标题 */
+  function collect(root){
+    root = root || document.body;
+    if (!root) return [];
+    var keys = [], seen = {};
+    function push(k){ if (k && !seen[k]) { seen[k] = 1; keys.push(k); } }
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while ((n = walker.nextNode())) {
+      if (n.__reg) continue;
+      var p = n.parentElement;
+      if (!p || p.closest(SKIP_SEL)) continue;
+      var raw = n.nodeValue;
+      if (!raw || !isZh(raw)) continue;
+      n.__reg = true;
+      n.__zh = raw;
+      REG.push({ n: n });
+      push(keyOf(raw));
     }
+
+    var els = [];
+    if (root.nodeType === 1) els.push(root);
+    if (root.querySelectorAll) els = els.concat(Array.prototype.slice.call(root.querySelectorAll('*')));
+    els.forEach(function(el){
+      if (!el.getAttribute || el.closest(SKIP_SEL)) return;
+      ATTRS.forEach(function(a){
+        var v = el.getAttribute(a);
+        if (!v || !isZh(v)) return;
+        if (el.__zhAttr && el.__zhAttr[a] != null) return;
+        el.__zhAttr = el.__zhAttr || {};
+        el.__zhAttr[a] = v;
+        REG.push({ e: el, a: a });
+        push(keyOf(v));
+      });
+    });
+
+    if (isZh(TITLE_ZH)) push(keyOf(TITLE_ZH));
+    return keys;
+  }
+
+  /* 把词典铺到页面上（缓存命中时毫秒级） */
+  function applyLang(lang){
+    applying = true;
+    var d = dictOf(lang), toZh = lang === 'zh';
+    for (var i = 0; i < REG.length; i++) {
+      var it = REG[i];
+      if (it.n) {
+        var raw = it.n.__zh;
+        if (raw == null) continue;
+        var lead = (/^\s*/.exec(raw) || [''])[0];
+        var tail = (/\s*$/.exec(raw) || [''])[0];
+        var k = keyOf(raw);
+        var t = toZh ? k : (d[k] || k);
+        var val = lead + t + tail;
+        if (it.n.nodeValue !== val) it.n.nodeValue = val;
+        it.n.__last = val;
+        it.n.__i18n = lang;
+      } else if (it.e) {
+        var orig = it.e.__zhAttr && it.e.__zhAttr[it.a];
+        if (orig == null) continue;
+        var k2 = keyOf(orig);
+        var t2 = toZh ? orig : (d[k2] || orig);
+        if (it.e.getAttribute(it.a) !== t2) it.e.setAttribute(it.a, t2);
+      }
+    }
+    var tk = keyOf(TITLE_ZH);
+    document.title = toZh ? TITLE_ZH : (d[tk] || TITLE_ZH);
+    applying = false;
+  }
+
+  function note(msg){
+    var n = $('#langNote');
+    if (n) n.textContent = msg || '';
+  }
+
+  /* 语言面板里的状态提示，也跟随当前语言 */
+  var UI_TEXT = {
+    working: '翻译中',
+    cached: '已全部命中缓存 · 秒开',
+    done: '翻译完成 · 下次切换秒开',
+    fail: '翻译服务暂时不可用，已保留原文'
+  };
+  function uiText(lang, key){
+    if (!lang || lang === 'zh') return UI_TEXT[key];
+    var d = dictOf(lang);
+    return d[UI_TEXT[key]] || UI_TEXT[key];
+  }
+
+  /* 已登记但还没翻的词条（collect 只返回新登记的，这里补齐老节点） */
+  function missingKeys(lang){
+    var d = dictOf(lang), out = [], seen = {};
+    REG.forEach(function(it){
+      var raw = it.n ? it.n.__zh : (it.e && it.e.__zhAttr && it.e.__zhAttr[it.a]);
+      if (!raw) return;
+      var k = keyOf(raw);
+      if (k && !d[k] && !seen[k]) { seen[k] = 1; out.push(k); }
+    });
+    var tk = keyOf(TITLE_ZH);
+    if (isZh(TITLE_ZH) && !d[tk] && !seen[tk]) out.push(tk);
+    return out;
+  }
+
+  /* 批量补翻缺失词条，边翻边上屏 */
+  function translatePage(keys, lang, silent){
+    if (!window.MT) return Promise.resolve();
+    var d = dictOf(lang);
+    var missing = [];
+    var seen = {};
+    keys.forEach(function(k){ if (k && !d[k] && !seen[k]) { seen[k] = 1; missing.push(k); } });
+    if (!missing.length) return Promise.resolve();
+    return window.MT.translateBatch(missing, lang, function(done, total){
+      if (window.__lang !== lang) return;
+      applyLang(lang);
+      if (!silent) note(uiText(lang, 'working') + ' ' + done + '/' + total);
+    }).then(function(){
+      if (window.__lang === lang) applyLang(lang);
+    });
+  }
+
+  var PACK_LOADED = {};
+  /* 预生成的语言包（assets/i18n/<lang>.json）：一次抓取，本地缓存，切换零等待 */
+  function loadPack(lang){
+    if (!lang || lang === 'zh' || PACK_LOADED[lang]) return Promise.resolve();
+    var key = 'pack.v1.' + lang;
+    function merge(o){
+      var d = dictOf(lang);
+      Object.keys(o).forEach(function(k){ if (!d[k]) d[k] = o[k]; });
+      PACK_LOADED[lang] = true;
+    }
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw) { merge(JSON.parse(raw)); return Promise.resolve(); }
+    } catch(e) {}
+    return fetch('assets/i18n/' + lang + '.json', { cache: 'force-cache' })
+      .then(function(r){ return r.ok ? r.json() : {}; })
+      .then(function(o){
+        merge(o || {});
+        try { localStorage.setItem(key, JSON.stringify(o || {})); } catch(e) {}
+      })
+      .catch(function(){ PACK_LOADED[lang] = true; });
   }
 
   function setLang(lang){
@@ -108,33 +240,101 @@
     document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : lang);
     var lab = $('#langLabel');
     if (lab) lab.textContent = label();
-    var note = $('#langNote');
-    if (lang === 'zh') { applyDict('zh'); if (note) note.textContent = ''; return; }
+    collect(document.body);
+    if (lang === 'zh') { applyLang('zh'); note(''); return; }
     if (!window.MT) return;
-    // 先把已有缓存立刻铺上去（毫秒级），再后台补缺
-    var cached = window.MT.peek ? window.MT.peek(lang) : {};
-    if (Object.keys(cached).length) {
-      PAGE_DICT[lang] = Object.assign({}, cached, PAGE_DICT[lang] || {});
-      applyDict(lang);
-      if (note) note.textContent = '已应用本地缓存 · 后台补齐中';
-    }
-    var list = collect();
-    var missing = list.filter(function(k){ return !(PAGE_DICT[lang] && PAGE_DICT[lang][k]); });
-    if (!missing.length) { if (note) note.textContent = '已全部命中缓存'; return; }
-    if (note) note.textContent = '翻译中 0/' + missing.length;
-    window.MT.translate(missing, lang, function(done, total){
-      // 边翻边上屏
-      var c2 = window.MT.peek ? window.MT.peek(lang) : {};
-      PAGE_DICT[lang] = Object.assign({}, c2, PAGE_DICT[lang] || {});
-      applyDict(lang);
-      if (note) note.textContent = '翻译中 ' + done + '/' + total + ' …';
-    }).then(function(){
-      var c3 = window.MT.peek ? window.MT.peek(lang) : {};
-      PAGE_DICT[lang] = Object.assign({}, c3, PAGE_DICT[lang] || {});
-      applyDict(lang);
-      if (note) note.textContent = window.MT.failed(lang) ? '翻译服务不可用，已保留中文' : '翻译完成 · 下次切换秒开';
+    applyLang(lang);
+    note(uiText(lang, 'working') + ' 0/' + Math.max(1, missingKeys(lang).length));
+    loadPack(lang).then(function(){
+      if (window.__lang !== lang) return;
+      applyLang(lang);
+      var missing = missingKeys(lang);
+      Object.keys(UI_TEXT).forEach(function(k){
+        var s = UI_TEXT[k];
+        if (!dictOf(lang)[s] && missing.indexOf(s) === -1) missing.push(s);
+      });
+      if (!missing.length) { note(uiText(lang, 'cached')); setTimeout(ensureCurrent, 400); return; }
+      note(uiText(lang, 'working') + ' 0/' + missing.length);
+      translatePage(missing, lang).then(function(){
+        if (window.__lang !== lang) return;
+        applyLang(lang);
+        note(uiText(lang, window.MT.failed(lang) ? 'fail' : 'done'));
+        setTimeout(ensureCurrent, 500);
+      });
     });
   }
+
+  /* 兜底：页面稍后才渲染出来的内容（报价结果、地图标签、聊天气泡）也补齐 */
+  function ensureCurrent(){
+    if (!window.__lang || window.__lang === 'zh' || !window.MT) return;
+    var lang = window.__lang;
+    collect(document.body);
+    var missing = missingKeys(lang);
+    if (!missing.length) return;
+    translatePage(missing, lang).then(function(){
+      if (window.__lang !== lang) return;
+      applyLang(lang);
+      if (missingKeys(lang).length) return;
+      note(uiText(lang, 'done'));
+    });
+  }
+
+  /* 动态渲染的内容也要翻 */
+  function flushDynamic(){
+    if (window.__lang === 'zh' || !window.__lang) return;
+    var keys = collect(document.body);
+    DIRTY.forEach(function(t){
+      if (!t || !isZh(t.nodeValue)) return;
+      t.__zh = t.nodeValue;
+      if (!t.__reg) { t.__reg = true; REG.push({ n: t }); }
+      var k = keyOf(t.nodeValue);
+      if (keys.indexOf(k) === -1) keys.push(k);
+    });
+    DIRTY = [];
+    if (!keys.length) return;
+    translatePage(keys, window.__lang).then(function(){
+      if (window.__lang !== 'zh') applyLang(window.__lang);
+    });
+  }
+  function startObserver(){
+    if (observer || !window.MutationObserver) return;
+    observer = new MutationObserver(function(muts){
+      if (applying || window.__lang === 'zh') return;
+      var dirty = false;
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type === 'characterData') {
+          var t = m.target;
+          if (!t) continue;
+          if (t.__last != null && t.nodeValue === t.__last) continue;
+          if (isZh(t.nodeValue)) { DIRTY.push(t); dirty = true; }
+        } else if (m.addedNodes && m.addedNodes.length) {
+          dirty = true;
+        }
+      }
+      if (!dirty) return;
+      clearTimeout(obsTimer);
+      obsTimer = setTimeout(flushDynamic, 150);
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  window.SA_LANG = {
+    set: setLang,
+    missing: function(){ return missingKeys(window.__lang || 'zh'); },
+    stats: function(){
+      var lang = window.__lang || 'zh';
+      var total = 0, left = 0;
+      REG.forEach(function(it){
+        if (!it.n) return;
+        var k = keyOf(it.n.__zh || '');
+        if (!k) return;
+        total++;
+        if (lang !== 'zh' && !dictOf(lang)[k]) left++;
+      });
+      return { lang: lang, total: total, untranslated: left };
+    }
+  };
 
   function buildPicker(){
     var host = $('.lang-pick');
@@ -155,7 +355,7 @@
         b.type = 'button';
         b.className = 'lang-item';
         b.setAttribute('aria-selected', window.__lang === l.c ? 'true' : 'false');
-        b.innerHTML = '<span>' + l.n + '</span><small>' + l.zh + (CURATED[l.c] ? '' : ' · MT') + '</small>';
+        b.innerHTML = '<span>' + l.n + '</span><small>' + l.zh + '</small>';
         b.addEventListener('click', function(){ setLang(l.c); panel.classList.remove('open'); });
         list.appendChild(b);
       });
@@ -176,14 +376,17 @@
     var targets = ['en'];
     try { var last = localStorage.getItem('sa-lang'); if (last && last !== 'zh' && targets.indexOf(last) === -1) targets.push(last); } catch(e) {}
     var run = function(){
-      targets.forEach(function(l){ if (l === window.__lang) return; var list = collect(); if (list.length) window.MT.translate(list, l); });
+      targets.forEach(function(l){ if (l !== window.__lang) loadPack(l); });
+      setTimeout(ensureCurrent, 600);
     };
     if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 3500 });
     else setTimeout(run, 2200);
   })();
+  startObserver();
   try {
     var saved = localStorage.getItem('sa-lang');
-    if (saved && saved !== 'zh') setLang(saved); else window.__lang = 'zh';
+    if (saved && saved !== 'zh') { setLang(saved); setTimeout(ensureCurrent, 2200); }
+    else window.__lang = 'zh';
   } catch(e) { window.__lang = 'zh'; }
 
   /* ---------- 客服 ---------- */

@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    语言包：日本語 / 한국어 / Español / Français
    键 = 中文原文（与 EN 词典同键）；值 = 对应语言
    ============================================================ */
@@ -475,3 +475,85 @@ window.EXTRA_EN = {
   '书法 · 实拍':'Calligraphy · photo', '人物 · 实拍':'Portrait · photo',
   '走兽 · 实拍':'Animals · photo', '建筑 · 实拍':'Architecture · photo', '山水 · 实拍':'Landscape · photo'
 };
+
+/* 英文界面文案精修：覆盖机器翻译的直译（导航、按钮、栏目标题等） */
+Object.assign(window.EXTRA_EN, {
+  '首页': 'Home', '品牌': 'Brand', '工艺': 'Craft', '作品': 'Works', '价值': 'Value',
+  '体验': 'Experience', '定制': 'Custom', '服务': 'Service', '客服': 'Support',
+  '在线定制': 'Start a custom order', '查物流': 'Track order', '开始定制': 'Start a project',
+  '读完整故事': 'Read the full story', '查看全部作品': 'View all works',
+  '加入询价车': 'Add to quote', '结算货币': 'Currency', '主导航': 'Main navigation',
+  '在线客服': 'Chat', '输入消息': 'Type a message', '发送': 'Send', '订单号': 'Order no.',
+  '品牌背景 / OUR STORY': 'Our story', '精选系列 / FEATURED': 'Featured',
+  '工艺短片 / THE MAKING OF': 'The making of', '全球交付 / GLOBAL MAP': 'Global delivery',
+  '小批量现货，即刻可发': 'In-stock designs, ready to ship',
+  '为什么麦秆画值得被卖到海外': 'Why straw art sells around the world',
+  '三分钟，拿到一份可执行的报价': 'A workable quote in three minutes',
+  '你的麦秆画，走到哪一步了': 'Where is your piece now?',
+  '中英双语，真人跟单': 'Bilingual support, real people',
+  '常见问题': 'FAQ', '制作流程': 'The process', '全部作品': 'All works',
+  '浏览': 'Browse', '交付': 'Delivery',
+  '中国非遗 · 麦秆画 · 跨境定制': 'Intangible heritage · Straw art · Cross-border custom',
+  '把一根麦秆，做成世界收藏的艺术': 'From a single stalk of wheat to art collected worldwide',
+  '一束麦秆，十二道工': 'One bundle of straw, twelve steps',
+  '非遗手工 · 一物一版': 'Handmade, one of a kind', '稀缺性': 'Scarcity',
+  '跨境友好': 'Cross-border friendly', '省心交付': 'Hassle-free delivery',
+  '定制报价单': 'Quote', '实时估算': 'Live estimate', '小计': 'Subtotal',
+  '合计（到门）': 'Total (delivered)', '合计（离岸）': 'Total (FOB)',
+  '非遗麦秆画跨境定制：一件起订、全程可追踪、多语言跟单。连接中国工坊与全球买家。':
+    'Intangible-heritage straw art, custom-made across borders: one piece minimum, fully trackable, multilingual support. Connecting Chinese workshops with buyers worldwide.'
+});
+
+/* 主要语种的导航 / 按钮精修（覆盖机器直译） */
+(function(){
+  var FIX = {
+    de: {
+      '首页':'Startseite','品牌':'Marke','工艺':'Handwerk','作品':'Werke','价值':'Wert',
+      '体验':'Erlebnis','定制':'Anfertigung','服务':'Service','客服':'Support',
+      '在线定制':'Individuelle Anfertigung','开始定制':'Jetzt anfragen','查物流':'Sendung verfolgen',
+      '品牌背景 / OUR STORY':'Unsere Geschichte','精选系列 / FEATURED':'Ausgewählt',
+      '工艺短片 / THE MAKING OF':'Die Entstehung','全球交付 / GLOBAL MAP':'Weltweite Lieferung',
+      '非遗麦秆画跨境定制：一件起订、全程可追踪、多语言跟单。连接中国工坊与全球买家。':
+        'Immaterielles Kulturerbe Strohkunst, grenzüberschreitend gefertigt: ab 1 Stück, durchgängig verfolgbar, mehrsprachige Betreuung. Wir verbinden chinesische Werkstätten mit Käufern weltweit.'
+    },
+    es: {
+      '首页':'Inicio','品牌':'Marca','工艺':'Artesanía','作品':'Obras','价值':'Valor',
+      '体验':'Experiencia','定制':'Personalización','服务':'Servicio','客服':'Soporte',
+      '在线定制':'Pedido personalizado','开始定制':'Empezar','查物流':'Seguir pedido',
+      '品牌背景 / OUR STORY':'Nuestra historia','精选系列 / FEATURED':'Destacados',
+      '工艺短片 / THE MAKING OF':'Cómo se hace','全球交付 / GLOBAL MAP':'Entrega global',
+      '非遗麦秆画跨境定制：一件起订、全程可追踪、多语言跟单。连接中国工坊与全球买家。':
+        'Arte de paja del patrimonio inmaterial, personalizado transfronterizo: desde una pieza, seguimiento completo y atención multilingüe. Conectamos talleres chinos con compradores de todo el mundo.'
+    },
+    fr: {
+      '首页':'Accueil','品牌':'Marque','工艺':'Savoir-faire','作品':'Œuvres','价值':'Valeur',
+      '体验':'Expérience','定制':'Sur mesure','服务':'Service','客服':'Support',
+      '在线定制':'Commande sur mesure','开始定制':'Commencer','查物流':'Suivre ma commande',
+      '品牌背景 / OUR STORY':'Notre histoire','精选系列 / FEATURED':'Sélection',
+      '工艺短片 / THE MAKING OF':'La fabrication','全球交付 / GLOBAL MAP':'Livraison mondiale',
+      '非遗麦秆画跨境定制：一件起订、全程可追踪、多语言跟单。连接中国工坊与全球买家。':
+        'Art de la paille du patrimoine immatériel, sur mesure transfrontalier : à partir d’une pièce, suivi complet et accompagnement multilingue. Nous relions les ateliers chinois aux acheteurs du monde entier.'
+    },
+    ja: {
+      '首页':'ホーム','品牌':'ブランド','工艺':'工芸','作品':'作品','价值':'価値',
+      '体验':'体験','定制':'オーダーメイド','服务':'サポート','客服':'お問い合わせ',
+      '在线定制':'オーダーメイド','开始定制':'制作を依頼','查物流':'配送を追跡',
+      '品牌背景 / OUR STORY':'私たちの物語','精选系列 / FEATURED':'特選',
+      '工艺短片 / THE MAKING OF':'制作の記録','全球交付 / GLOBAL MAP':'海外発送',
+      '非遗麦秆画跨境定制：一件起订、全程可追踪、多语言跟单。连接中国工坊与全球买家。':
+        '無形文化遺産の麦わら画を海外向けにオーダーメイド：1点から、全行程追跡、多言語対応。中国の工房と世界のバイヤーをつなぎます。'
+    },
+    ko: {
+      '首页':'홈','品牌':'브랜드','工艺':'공예','作品':'작품','价值':'가치',
+      '体验':'체험','定制':'맞춤 제작','服务':'고객센터','客服':'고객 지원',
+      '在线定制':'맞춤 주문','开始定制':'제작 시작','查物流':'배송 조회',
+      '品牌背景 / OUR STORY':'브랜드 이야기','精选系列 / FEATURED':'추천',
+      '工艺短片 / THE MAKING OF':'제작 과정','全球交付 / GLOBAL MAP':'해외 배송',
+      '非遗麦秆画跨境定制：一件起订、全程可追踪、多语言跟单。连接中国工坊与全球买家。':
+        '무형문화재 밀짚 그림 해외 맞춤 제작: 1점부터 주문, 전 과정 추적, 다국어 응대. 중국 공방과 전 세계 바이어를 연결합니다.'
+    }
+  };
+  Object.keys(FIX).forEach(function(l){
+    window.LANG_PACKS[l] = Object.assign(window.LANG_PACKS[l] || {}, FIX[l]);
+  });
+})();

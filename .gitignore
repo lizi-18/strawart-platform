@@ -5,3 +5,13 @@ node_modules/
 *.log
 .DS_Store
 Thumbs.db
+.chrome-*/
+.test-*.mjs
+.crawl-*.mjs
+.collect-*.mjs
+.gen-*.mjs
+.extract-*.mjs
+.strings-*.json
+.en-dict.json
+.lang-block.tmp.js
+.tmp-bg/

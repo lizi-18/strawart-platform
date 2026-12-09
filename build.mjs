@@ -287,7 +287,7 @@ const craft = head('制作工艺 · 麦秆画 | STRAW ART ATELIER', '六道大�
       </div>
     </div></section>`
   + `<section class="sec-tight"><div class="wrap"><div class="masonry" style="columns:3">
-      ${[['assets/craft/straw-hands.jpg', '裁片与拼贴'], ['assets/web/n4.jpg', '成品细节'], ['assets/web2/zoushou-1.jpg', '装裱前检查']]
+      ${[['assets/craft/straw-iron.jpg', '烫色与拼贴'], ['assets/web/n4.jpg', '成品细节'], ['assets/web2/zoushou-1.jpg', '装裱前检查']]
         .map(([img, cap]) => `<figure class="pic reveal" style="aspect-ratio:4/5">
           <img src="${img}" alt="${cap}" loading="lazy"><div class="shade"></div>
           <figcaption><b>${cap}</b><span>WORKSHOP</span></figcaption></figure>`).join('')}

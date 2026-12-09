@@ -790,3 +790,44 @@ Object.assign(window.EXTRA_EN, {
   '非遗工坊': 'Heritage workshop', '灵台非遗工坊': 'Lingtai heritage workshop',
   '彭阳匠人': 'Pengyang artisan', '庄浪': 'Zhuanglang'
 });
+
+/* 原作替换后：按真实画面校正的标题与说明 */
+Object.assign(window.EXTRA_EN, {
+  '芭蕉仕女': 'Lady under Banana Leaves',
+  '玉兔呈祥': 'Jade Rabbits Bring Auspiciousness',
+
+  '两条锦鲤游于荷花、荷叶间，黑底衬金鳞；鱼鳞用烫色分深浅，水波以细线勾出。':
+    'Two golden carp swim among lotus leaves on a black ground; singeing grades the scales and fine lines trace the water.',
+  '仕女立于芭蕉叶下，衣纹与叶脉以细条分层叠贴；右上题「芭蕉仕女」并落款。':
+    'A lady stands beneath banana leaves; robe folds and leaf veins are layered from fine strips, with the inscription "Lady under Banana Leaves" at upper right.',
+  '两只玉兔栖于花树下，蕉叶与蝴蝶相映；毛流靠烫色深浅做出方向。':
+    'Two jade rabbits rest beneath a flowering tree, with banana leaves and butterflies; singeing gives the fur its direction.',
+  '紫白牡丹与蝴蝶，左侧题「花开富贵」；花瓣用卷曲秆片做出立体起伏。':
+    'Purple and white peonies with a butterfly; the inscription reads "Blossoms Bring Prosperity", petals shaped from curled straw.',
+  '荷叶、白莲与粉荷，蜻蜓停在荷梗，水面有游鱼；右侧题「夏荷」。':
+    'Lotus leaves, white and pink blooms, a dragonfly on a stem and fish below the water; the inscription reads "Summer Lotus".',
+  '盛开的牡丹与飞蝶，右上题「国色天香」；花瓣以深浅秆片压叠。':
+    'Peonies in full bloom with a butterfly; the inscription reads "National Beauty", petals pressed in tonal layers.',
+  '两只白孔雀立于木桩，尾羽层叠；羽眼用深浅秆片拼出，背景留黑。':
+    'Two white peacocks perch on a stump, tail feathers layered; the eye-spots are built from graded straw on black.',
+
+  '仕女画在唐代成熟，周昉、张萱笔下的人物丰腴雍容；宋代以后更重神情与衣纹。芭蕉在庭院中常与仕女同框，雨打芭蕉也是诗词里的经典意象。麦秆画把发丝、衣褶剖成细条，层层叠贴。':
+    'Court-lady painting matured in the Tang dynasty; Zhou Fang and Zhang Xuan portrayed women with full, dignified figures, while later painters emphasised expression and drapery. Banana leaves often frame a lady in a courtyard, and rain on banana leaves is a classic image in Chinese poetry. Straw is split into fine strips for hair and robe folds.',
+  '兔在十二生肖中排第四，民间视为温和、机敏的瑞兽；玉兔捣药的传说把它和月亮、中秋与长寿连在一起。麦秆画以短条拼出皮毛，局部细条做胡须。':
+    'The rabbit is the fourth animal of the zodiac and a gentle, quick-witted auspicious creature; the legend of the jade rabbit pounding elixir links it to the moon, the Mid-Autumn Festival and long life. Short straw strips build the coat, finer ones the whiskers.',
+  '荷塘与蜻蜓是花鸟画的经典小景。荷花「出淤泥而不染」，在文人画里象征高洁；蜻蜓点水，让静景有了动静。麦秆画用深浅秆片叠出荷叶的翻卷与水光。':
+    'Lotus pond and dragonfly are a classic flower-and-bird vignette. The lotus "rises from mud unstained" and stands for integrity in literati painting; the dragonfly touches the water and brings motion to stillness. Graded straw builds the curling leaves and the sheen of water.',
+
+  '吉庆有余、连年丰足。取「连年有余」之意，适合挂在餐厅、客厅，也适合作为开业或乔迁礼。':
+    'Auspicious surplus, abundance year after year. It carries the wish of "surplus every year" and suits a dining room or living room, or an opening or house-warming gift.',
+  '东方女性之美、清雅与家宅安宁。芭蕉取其「舒展、长青」，适合书房、茶室与卧室。':
+    'The beauty of the East, refinement and a peaceful home. The banana leaf stands for openness and evergreen growth; suits a study, tea room or bedroom.',
+  '玉兔呈祥、家庭和睦、中秋团圆。适合生肖礼、中秋礼与乔迁。':
+    'Jade rabbits bring auspiciousness, family harmony and Mid-Autumn reunion. Suits zodiac gifts, Mid-Autumn gifts and house-warmings.',
+  '花开富贵、蝶恋花；「蝶」与「耋」同音，也祝长寿。适合婚庆、长辈寿礼与客厅。':
+    'Blossoms bring prosperity, butterflies love flowers; "butterfly" (dié) sounds like "octogenarian" (dié), so it also wishes long life. Suits weddings, elders’ birthdays and living rooms.',
+  '国色天香、富贵圆满。适合婚庆、乔迁、开业与长辈寿礼。':
+    'National beauty, wealth and completeness. Suits weddings, house-warmings, openings and elders’ birthdays.',
+
+  '芭蕉': 'Banana leaf', '中秋': 'Mid-Autumn'
+});

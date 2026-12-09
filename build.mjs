@@ -181,7 +181,7 @@ const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆
       <div class="grid g3">
         ${[['assets/works/mudan.jpg', '金牡丹', 'Golden Peony', '60 × 90 cm', '289', 'peony'],
            ['assets/works/shuanghe.jpg', '双鹤朝阳', 'Cranes at Sunrise', '40 × 60 cm', '189', 'crane'],
-           ['assets/works/jinli-lotus.jpg', '金鲤莲池', 'Golden Carp in a Lotus Pond', '60 × 42 cm', '189', 'koi']]
+           ['assets/works/koi-lotus.jpg', '金鲤莲池', 'Golden Carp in a Lotus Pond', '60 × 42 cm', '189', 'koi']]
           .map(([img, zh, en, size, price, theme]) => `<a class="card reveal" href="custom.html?theme=${theme}" style="display:block">
             <figure class="pic" style="aspect-ratio:4/5;border:0;border-radius:0">
               <img src="${img}" alt="${zh} 麦秆画" loading="lazy">
@@ -375,11 +375,11 @@ const WORKS = [
     tags: ['仙禽', '长寿', '和鸣']
   },
   {
-    img: 'assets/works/jinli-lotus.jpg', zh: '金鲤莲池', en: 'Golden Carp in a Lotus Pond', size: '60 × 42 cm', price: '189',
+    img: 'assets/works/koi-lotus.jpg', zh: '金鲤莲池', en: 'Golden Carp in a Lotus Pond', size: '60 × 42 cm', price: '189',
     theme: 'koi', cat: 'water', artist: '非遗工坊',
-    desc: '黑底金鳞，三尾金鲤游于莲叶间；鱼鳞用烫色分深浅，水波以细线勾出。',
+    desc: '两条锦鲤游于荷花、荷叶间，黑底衬金鳞；鱼鳞用烫色分深浅，水波以细线勾出。',
     origin: '金鱼与莲花是最常见的吉祥组合：鱼谐音「余」，莲谐音「连」，合起来就是「连年有余」。宋代瓷器上已有鱼藻纹，民间年画把它画成「吉庆有余」。这幅作品以黑底衬金鳞，莲花用浅色麦秆层层叠瓣。',
-    meaning: '吉庆有余、连年丰足。画面题「吉庆有余」，适合挂在餐厅、客厅，也适合作为开业或乔迁礼。',
+    meaning: '吉庆有余、连年丰足。取「连年有余」之意，适合挂在餐厅、客厅，也适合作为开业或乔迁礼。',
     tags: ['吉庆', '有余', '莲池']
   },
   {
@@ -391,12 +391,12 @@ const WORKS = [
     tags: ['法度', '飞白', '文心']
   },
   {
-    img: 'assets/works/lady-fan.jpg', zh: '仕女团扇', en: 'Lady with a Round Fan', size: '60 × 80 cm', price: '299',
+    img: 'assets/works/banana-lady.jpg', zh: '芭蕉仕女', en: 'Lady under Banana Leaves', size: '60 × 110 cm', price: '299',
     theme: 'portrait', cat: 'figure', artist: '非遗工坊',
-    desc: '仕女高髻簪花，手持团扇回眸；发丝与衣纹用 0.2mm 细条分层叠贴。',
-    origin: '仕女画在唐代成熟，周昉、张萱笔下的人物丰腴雍容；宋代以后更重神情与衣纹。团扇自汉代起就是女性随身之物，圆形也象征团圆。麦秆画把发丝、衣褶剖成细条，层层叠贴。',
-    meaning: '东方女性之美、团圆与家风。仕女与瑞兽同框，也有「家宅安宁、福气相伴」的祝愿。',
-    tags: ['仕女', '团圆', '家风']
+    desc: '仕女立于芭蕉叶下，衣纹与叶脉以细条分层叠贴；右上题「芭蕉仕女」并落款。',
+    origin: '仕女画在唐代成熟，周昉、张萱笔下的人物丰腴雍容；宋代以后更重神情与衣纹。芭蕉在庭院中常与仕女同框，雨打芭蕉也是诗词里的经典意象。麦秆画把发丝、衣褶剖成细条，层层叠贴。',
+    meaning: '东方女性之美、清雅与家宅安宁。芭蕉取其「舒展、长青」，适合书房、茶室与卧室。',
+    tags: ['仕女', '芭蕉', '清雅']
   },
   {
     img: 'assets/web2/renwu-2.jpg', zh: '人物题材二', en: 'Portrait II', size: '60 × 90 cm', price: '299',
@@ -415,12 +415,12 @@ const WORKS = [
     tags: ['镇宅', '勇毅', '生肖']
   },
   {
-    img: 'assets/works/lingtai-rabbit.jpg', zh: '灵台瑞兔', en: 'Rabbit of Lingtai', size: '40 × 42 cm', price: '219',
-    theme: 'moon', cat: 'beast', artist: '灵台非遗工坊',
-    desc: '卧兔与攀藤小鼠、葫芦同框；毛流靠烫色深浅做出方向，葫芦用浅金秆片压叠。',
-    origin: '兔在十二生肖中排第四，民间视为温和、机敏的瑞兽；玉兔捣药的传说把它和月亮、长寿连在一起。甘肃灵台的麦秆画是当地非遗项目，这幅以兔、鼠与葫芦藤构成「福禄多子」的小景。',
-    meaning: '玉兔呈祥、福禄多子、五谷丰登。适合生肖礼、中秋礼与乔迁。',
-    tags: ['玉兔', '福禄', '丰年']
+    img: 'assets/works/jade-rabbit.jpg', zh: '玉兔呈祥', en: 'Jade Rabbits Bring Auspiciousness', size: '40 × 60 cm', price: '219',
+    theme: 'moon', cat: 'beast', artist: '非遗工坊',
+    desc: '两只玉兔栖于花树下，蕉叶与蝴蝶相映；毛流靠烫色深浅做出方向。',
+    origin: '兔在十二生肖中排第四，民间视为温和、机敏的瑞兽；玉兔捣药的传说把它和月亮、中秋与长寿连在一起。麦秆画以短条拼出皮毛，局部细条做胡须。',
+    meaning: '玉兔呈祥、家庭和睦、中秋团圆。适合生肖礼、中秋礼与乔迁。',
+    tags: ['玉兔', '团圆', '中秋']
   },
   {
     img: 'assets/web2/changcheng-1.jpg', zh: '建筑题材', en: 'Architecture', size: '60 × 90 cm', price: '289',
@@ -447,33 +447,33 @@ const WORKS = [
     tags: ['长卷', '留白', '行旅']
   },
   {
-    img: 'assets/works/peony-butterfly.jpg', zh: '蝶恋花', en: 'Butterflies and Peonies', size: '40 × 56 cm', price: '199',
+    img: 'assets/works/butterfly-peony.jpg', zh: '蝶恋花', en: 'Butterflies and Peonies', size: '40 × 56 cm', price: '199',
     theme: 'peony', cat: 'flower', artist: '非遗工坊',
-    desc: '白瓣红蕊的牡丹居中，明黄芍药在侧，两只黄蝶停在左上；花瓣用卷曲秆片做出立体起伏。',
+    desc: '紫白牡丹与蝴蝶，左侧题「花开富贵」；花瓣用卷曲秆片做出立体起伏。',
     origin: '牡丹与芍药并称「花中二绝」，唐代宫廷与民间都爱簪花、赏花；蝴蝶在花间，是「蝶恋花」的经典构图。麦秆画以染色秆片卷出花瓣的起伏，蝶翅用极细的条拼出纹理。',
-    meaning: '国色天香、富贵长春；「蝶」与「耋」同音，也祝长寿。适合婚庆、长辈寿礼与客厅。',
+    meaning: '花开富贵、蝶恋花；「蝶」与「耋」同音，也祝长寿。适合婚庆、长辈寿礼与客厅。',
     tags: ['牡丹', '蝴蝶', '长寿']
   },
   {
-    img: 'assets/works/lotus-kingfisher.jpg', zh: '荷塘清趣', en: 'Lotus Pond in Summer', size: '60 × 55 cm', price: '219',
-    theme: 'crane', cat: 'flower', artist: '彭阳匠人',
-    desc: '荷叶翻卷，白莲与粉荷相间，翠鸟停在荷梗上；水波以细线勾出，背景留黑。',
-    origin: '荷塘与翠鸟是花鸟画的经典小景。荷花「出淤泥而不染」，在文人画里象征高洁；翠鸟点破水面，让静景有了动静。麦秆画用深浅秆片叠出荷叶的翻卷与水光。',
+    img: 'assets/works/lotus-pond.jpg', zh: '荷塘清趣', en: 'Lotus Pond in Summer', size: '60 × 55 cm', price: '219',
+    theme: 'crane', cat: 'flower', artist: '非遗工坊',
+    desc: '荷叶、白莲与粉荷，蜻蜓停在荷梗，水面有游鱼；右侧题「夏荷」。',
+    origin: '荷塘与蜻蜓是花鸟画的经典小景。荷花「出淤泥而不染」，在文人画里象征高洁；蜻蜓点水，让静景有了动静。麦秆画用深浅秆片叠出荷叶的翻卷与水光。',
     meaning: '清雅、高洁、和合。适合茶室、书房，也适合送给喜欢安静的人。',
     tags: ['清雅', '高洁', '和合']
   },
   {
-    img: 'assets/works/peony-pheasant.jpg', zh: '国色天香', en: 'National Beauty', size: '45 × 50 cm', price: '239',
-    theme: 'peony', cat: 'flower', artist: '庄浪',
-    desc: '黄、红双色牡丹层叠绽放，彩羽锦鸡立于枝干；右上题「国色天香」，花瓣以深浅秆片压叠。',
-    origin: '锦鸡在传统文化中是「五德之禽」之一，羽毛华美；牡丹与锦鸡同框，取「锦上添花」之意。麦秆画用不同深浅的秆片表现羽毛的层叠与光泽。',
-    meaning: '好上加好、富贵吉庆。适合开业、升迁、婚庆等喜事。',
-    tags: ['国色', '锦鸡', '富贵']
+    img: 'assets/works/national-peony.jpg', zh: '国色天香', en: 'National Beauty', size: '45 × 50 cm', price: '239',
+    theme: 'peony', cat: 'flower', artist: '非遗工坊',
+    desc: '盛开的牡丹与飞蝶，右上题「国色天香」；花瓣以深浅秆片压叠。',
+    origin: '牡丹自唐代起被称为「花王」，刘禹锡写「唯有牡丹真国色」；宋代欧阳修《洛阳牡丹记》记录了洛阳赏牡丹的风气。麦秆画以剖开的麦秆分色拼瓣，用秸秆本来的金黄代替颜料。',
+    meaning: '国色天香、富贵圆满。适合婚庆、乔迁、开业与长辈寿礼。',
+    tags: ['国色', '牡丹', '富贵']
   },
   {
-    img: 'assets/works/peacock.jpg', zh: '前程似锦', en: 'A Bright Future', size: '50 × 50 cm', price: '259',
-    theme: 'crane', cat: 'beast', artist: '庄浪',
-    desc: '蓝孔雀昂首立于山石，尾羽层叠；眼斑用深浅秆片拼出，蓝色在黑色背景上更亮。',
+    img: 'assets/works/white-peacock.jpg', zh: '前程似锦', en: 'A Bright Future', size: '50 × 50 cm', price: '259',
+    theme: 'crane', cat: 'beast', artist: '非遗工坊',
+    desc: '两只白孔雀立于木桩，尾羽层叠；羽眼用深浅秆片拼出，背景留黑。',
     origin: '孔雀在民间被视为「文禽」，羽尾华美，象征文明与吉祥；「前程似锦」是常见的祝词。麦秆画把孔雀尾羽的「眼斑」用不同色阶的秆片一片片拼出。',
     meaning: '前程似锦、吉祥如意。适合送给考生、创业者，或作为企业礼。',
     tags: ['孔雀', '前程', '吉祥']
@@ -581,7 +581,7 @@ const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '15 
               <img src="assets/room/${f}.jpg" alt="${n}"><span>${n}</span></button>`; }).join('')}
         </div>
         <div class="art-picker" id="artPicker">
-          ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/jinli-lotus.jpg', '金鲤莲池'], ['assets/web2/shufa-1.jpg', '书法']]
+          ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/koi-lotus.jpg', '金鲤莲池'], ['assets/web2/shufa-1.jpg', '书法']]
             .map(([src, n], i) => `<button type="button" data-art="${src}" aria-pressed="${i === 0}" title="${n}"><img src="${src}" alt="${n}"></button>`).join('')}
         </div>
       </div>
@@ -705,8 +705,8 @@ const custom = head('随心定制 · 麦秆画 | STRAW ART ATELIER', '不限于�
         <p>任何一张都能换题材、换尺寸、换配色、换装裱；也可以完全不用它们，直接说你要什么。</p>
       </div>
       <div class="bz-strip">
-        ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/jinli-lotus.jpg', '金鲤莲池'],
-           ['assets/works/lady-fan.jpg', '仕女团扇'], ['assets/web2/shufa-1.jpg', '书法题字'], ['assets/web2/changcheng-2.jpg', '山水长卷']]
+        ${[['assets/works/mudan.jpg', '金牡丹'], ['assets/works/shuanghe.jpg', '双鹤朝阳'], ['assets/works/koi-lotus.jpg', '金鲤莲池'],
+           ['assets/works/banana-lady.jpg', '芭蕉仕女'], ['assets/web2/shufa-1.jpg', '书法题字'], ['assets/web2/changcheng-2.jpg', '山水长卷']]
           .map(([img, cap]) => `<figure class="bz-strip-item">
             <img src="${img}" alt="${cap}" loading="lazy">
             <figcaption><b>${cap}</b><span>可改题材 / 尺寸 / 配色</span></figcaption></figure>`).join('')}

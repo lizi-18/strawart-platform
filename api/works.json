@@ -35,7 +35,7 @@
       "theme": "koi",
       "category": "water",
       "artisan": "非遗工坊",
-      "image": "assets/works/jinli-lotus.jpg"
+      "image": "assets/works/koi-lotus.jpg"
     },
     {
       "id": "shufa-1",
@@ -50,14 +50,14 @@
     },
     {
       "id": "lady-fan",
-      "title": "仕女团扇",
-      "en": "Lady with a Round Fan",
-      "size": "60x80",
+      "title": "芭蕉仕女",
+      "en": "Lady under Banana Leaves",
+      "size": "60x110",
       "price": 299,
       "theme": "portrait",
       "category": "figure",
       "artisan": "非遗工坊",
-      "image": "assets/works/lady-fan.jpg"
+      "image": "assets/works/banana-lady.jpg"
     },
     {
       "id": "zoushou-1",
@@ -72,14 +72,14 @@
     },
     {
       "id": "lingtai-rabbit",
-      "title": "灵台瑞兔",
-      "en": "Rabbit of Lingtai",
-      "size": "40x42",
+      "title": "玉兔呈祥",
+      "en": "Jade Rabbits Bring Auspiciousness",
+      "size": "40x60",
       "price": 219,
       "theme": "moon",
       "category": "beast",
       "artisan": "灵台非遗工坊",
-      "image": "assets/works/lingtai-rabbit.jpg"
+      "image": "assets/works/jade-rabbit.jpg"
     },
     {
       "id": "changcheng-2",
@@ -101,7 +101,7 @@
       "theme": "peony",
       "category": "flower",
       "artisan": "非遗工坊",
-      "image": "assets/works/peony-butterfly.jpg"
+      "image": "assets/works/butterfly-peony.jpg"
     },
     {
       "id": "peacock",
@@ -112,7 +112,7 @@
       "theme": "crane",
       "category": "beast",
       "artisan": "庄浪",
-      "image": "assets/works/peacock.jpg"
+      "image": "assets/works/white-peacock.jpg"
     }
   ]
 }

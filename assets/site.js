@@ -436,7 +436,10 @@
     function ask(text){
       bubble(text, 'user');
       var hit = KB.filter(function(r){ return r.k.some(function(k){ return text.toLowerCase().indexOf(String(k).toLowerCase()) > -1; }); })[0];
-      var ans = hit ? hit.zh : '收到～把「用途 + 数量 + 目的国」发我，我能直接给一版方案；也可以留邮箱，跟单顾问 2 小时内（工作日）回复。';
+      var bespoke = /随心定制需求单|想画什么[：:]|定制需求单/.test(text);
+      var ans = bespoke
+        ? '收到你的定制需求单 🌾 题材、尺寸、预算我都记下了。客服会在 24 小时内回 1–2 版构图方案与正式报价；方便的话把参考图直接发在这里，或留个邮箱。'
+        : (hit ? hit.zh : '收到～把「用途 + 数量 + 目的国」发我，我能直接给一版方案；也可以留邮箱，跟单顾问 2 小时内（工作日）回复。');
       var lg = detectLang(text);
       if (lg === 'zh' || lg === 'en' || !window.MT) { reply(ans); return; }
       window.MT.one(ans, lg).then(function(t){ reply(t || ans); });

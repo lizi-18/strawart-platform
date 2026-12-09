@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>在线定制 · 麦秆画 | STRAW ART ATELIER</title>
-<meta name="description" content="选题材、尺寸、装裱与数量，实时生成报价与交期。">
+<title>随心定制 · 麦秆画 | STRAW ART ATELIER</title>
+<meta name="description" content="不限于网页款式：任意题材、任意尺寸，上传参考图，客服一对一帮你把想法做成麦秆画。">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/dark.css">
@@ -24,209 +24,273 @@
     <button class="pill-btn" type="button" onclick="document.querySelector('.chat-btn').click()">
       <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.9-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
       客服</button>
-    <a class="pill-btn dark" href="custom.html">在线定制</a>
+    <a class="pill-btn dark" href="custom.html">随心定制</a>
     <button class="burger" type="button" aria-label="菜单"><i></i><i></i><i></i></button>
   </div>
 </div></header><section class="page-hero">
-  <div class="bg" style="background-image:url('assets/works/mudan.jpg')"></div>
+  <div class="bg" style="background-image:url('assets/bg/bg-05-custom.jpg')"></div>
   <div class="veil"></div>
   <div class="wrap">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
       <span class="seal">麦</span><span class="vtext" style="font-size:11px">非 遗 手 作</span>
     </div>
-    <div class="kicker">在线定制 / CUSTOM</div>
-    <h1>三分钟，拿到一份可执行的报价</h1>
+    <div class="kicker">随心定制 / BESPOKE</div>
+    <h1>想画什么，就画什么</h1>
     <div class="rui" style="max-width:220px;margin:6px 0 16px"></div>
-    <p>选规格与数量，右侧实时生成 FOB 参考价与交期；正式报价以确认打样稿后为准。</p>
-    
+    <p>网页上的款式只是起点。宠物、婚纱照、全家福、公司 LOGO、城市天际线……写一句话或传一张图，客服陪你把想法落成一件手工麦秆画。</p>
+    <div class="hero-meta"><div><b>不限</b>题材与尺寸</div><div><b>48h</b>出构图方案</div><div><b>2 天</b>出实物样</div><div><b>1 件</b>起订</div></div>
   </div>
-</section><section class="sec-tight"><div class="wrap grid g4">
-      <figure class="pic reveal" style="aspect-ratio:3/4">
-          <img src="assets/works/mudan.jpg" alt="金牡丹" loading="lazy"><div class="shade"></div>
-          <figcaption><b>金牡丹</b><span>在制版式</span></figcaption></figure><figure class="pic reveal" style="aspect-ratio:3/4">
-          <img src="assets/works/shuanghe.jpg" alt="双鹤朝阳" loading="lazy"><div class="shade"></div>
-          <figcaption><b>双鹤朝阳</b><span>在制版式</span></figcaption></figure><figure class="pic reveal" style="aspect-ratio:3/4">
-          <img src="assets/works/jinli.jpg" alt="锦鲤静水" loading="lazy"><div class="shade"></div>
-          <figcaption><b>锦鲤静水</b><span>在制版式</span></figcaption></figure><figure class="pic reveal" style="aspect-ratio:3/4">
-          <img src="assets/web2/shufa-1.jpg" alt="书法题材" loading="lazy"><div class="shade"></div>
-          <figcaption><b>书法题材</b><span>在制版式</span></figcaption></figure>
-    </div></section><section class="sec-tight" id="studio"><div class="wrap">
-      <div class="sec-head reveal"><div class="eyebrow">创作台 / STUDIO</div>
-        <h2>先看效果，再谈价格</h2>
-        <p>上传一张参考图，或者用一句话描述你要的画面，立刻生成构图效果图；不满意继续改，也可以直接找传承人。</p></div>
-      <div class="grid g2" style="margin-top:26px;align-items:start;gap:26px">
-        <div class="card reveal" style="padding:24px">
-          <div class="field2">
-            <label>参考图（可选，支持 jpg / png）</label>
-            <label class="upload" id="dropZone" for="refFile">
-              <span id="uploadText">点击上传照片，或拖进这里</span>
-              <input id="refFile" type="file" accept="image/*" hidden>
-            </label>
-          </div>
-          <div class="field2">
-            <label>描述你想要的画面</label>
-            <textarea id="brief" rows="3" placeholder="例如：两只白鹤立在芦苇边，浅金背景，横向构图，适合客厅沙发墙"></textarea>
-          </div>
-          <div class="chips2" id="briefChips">
-            <button type="button" data-brief="双鹤朝阳 · 浅金底">双鹤朝阳 · 浅金底</button><button type="button" data-brief="金牡丹 · 深色底 · 竖幅">金牡丹 · 深色底 · 竖幅</button><button type="button" data-brief="锦鲤静水 · 横向">锦鲤静水 · 横向</button><button type="button" data-brief="书法条幅 · 黑金">书法条幅 · 黑金</button>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-            <button class="btn btn-gold" id="genDraft" type="button">生成效果图</button>
-            <button class="btn btn-ghost" id="genDraft2" type="button">生成构图草案</button>
-            <button class="btn btn-ghost" id="askMaster" type="button">不满意？直接找传承人</button>
-          </div>
-          <p style="margin-top:10px;font-size:11px;color:var(--mute-2)">效果图是本地生成的构图草案，用来对齐方向；成品由传承人手工制作，颜色与纹理以实物为准。</p>
+</section><section class="sec-tight"><div class="wrap">
+      <div class="bz-strip-head reveal">
+        <div>
+          <div class="eyebrow">在制版式 / STARTING POINTS</div>
+          <h2>这些只是起点，不是选项</h2>
         </div>
-        <div class="card reveal" style="padding:18px">
-          <div class="preview-frame" id="previewFrame">
-            <div class="ph" id="previewPh">效果图会出现在这里<br><span style="font-size:10.5px">上传参考图或生成草案</span></div>
-          </div>
-          <div class="preview-meta"><span id="previewMeta">未生成</span><span id="previewHint">上传原图或写描述</span></div>
-          <div class="cmp" id="cmp"></div>
-        </div>
+        <p>任何一张都能换题材、换尺寸、换配色、换装裱；也可以完全不用它们，直接说你要什么。</p>
       </div>
-    </div></section>
-    <script>
-    (function(){
-      var frame=document.getElementById('previewFrame');
-      var meta=document.getElementById('previewMeta'), hint=document.getElementById('previewHint');
-      var brief=document.getElementById('brief'), file=document.getElementById('refFile');
-      var uploadText=document.getElementById('uploadText'), cmp=document.getElementById('cmp');
-      function setNode(html){ frame.innerHTML=html; }
-      var WORKS = [
-        { tag:/鹤|crane/i,          src:'assets/works/shuanghe.jpg', name:'双鹤朝阳', size:'40×60cm' },
-        { tag:/鱼|锦鲤|koi|fish/i,  src:'assets/works/jinli.jpg',    name:'锦鲤静水', size:'40×60cm' },
-        { tag:/书法|字|callig/i,     src:'assets/web2/shufa-1.jpg',   name:'书法条幅', size:'40×60cm' },
-        { tag:/人物|肖像|portrait/i, src:'assets/web2/renwu-1.jpg',   name:'人物肖像', size:'60×90cm' },
-        { tag:/虎|兽|animal|beast/i, src:'assets/web2/zoushou-1.jpg', name:'走兽题材', size:'40×60cm' },
-        { tag:/山|水|长|scape/i,     src:'assets/web2/changcheng-2.jpg', name:'山水长卷', size:'60×90cm' },
-        { tag:/建筑|城|arch/i,       src:'assets/web2/changcheng-1.jpg', name:'建筑题材', size:'60×90cm' },
-        { tag:/./,                   src:'assets/works/mudan.jpg',   name:'金牡丹',   size:'60×90cm' }
-      ];
-      function matchWork(t){
-        for (var i=0;i<WORKS.length;i++){ if(WORKS[i].tag.test(t)) return WORKS[i]; }
-        return WORKS[WORKS.length-1];
-      }
-      function gen(){
-        var t=(brief.value||'').trim();
-        if(!t){ brief.focus(); hint.textContent='先写一句描述'; return; }
-        var w=matchWork(t);
-        setNode('<img src="'+w.src+'" alt="'+w.name+'">');
-        meta.innerHTML='<b>最接近的实拍：'+w.name+'</b> · '+w.size;
-        hint.textContent='不是你要的？点右边找传承人按原图重做';
-        cmp.innerHTML='<div class="cmp-item"><span>你的描述</span><p>'+t+'</p></div>'
-          + '<div class="cmp-item"><span>工坊实拍</span><p>'+w.name+' · 由传承人手工制作</p></div>';
-      }
-      document.getElementById('genDraft').addEventListener('click', gen);
-      var g2 = document.getElementById('genDraft2');
-      if (g2) g2.addEventListener('click', function(){
-        var t = (brief.value || '').trim();
-        if (!t) { brief.focus(); hint.textContent = '先写一句描述'; return; }
-        if (!window.StrawGen) { hint.textContent = '生成器未加载'; return; }
-        setNode(window.StrawGen.render(t));
-        meta.innerHTML = '<b>构图草案已生成</b> · 按你的描述';
-        hint.textContent = '改描述再点一次，会出不同的一张';
-        cmp.innerHTML = '<div class="cmp-item"><span>你的描述</span><p>' + t + '</p></div>'
-          + '<div class="cmp-item"><span>说明</span><p>按描述生成的构图草案，成品由传承人手工拼贴</p></div>';
-      });
-      document.querySelectorAll('#briefChips button').forEach(function(b){
-        b.addEventListener('click', function(){ brief.value=b.dataset.brief; gen(); });
-      });
-      document.getElementById('askMaster').addEventListener('click', function(){
-        var cb=document.querySelector('.chat-btn'); if(cb) cb.click();
-        setTimeout(function(){
-          var inp=document.querySelector('.chat-in input');
-          if(inp){ inp.value='想按我的原图定制一幅麦秆画：'+(brief.value||'（还没想好题材）')+'；请传承人看下能不能做'; inp.focus(); }
-        }, 500);
-      });
-      file.addEventListener('change', function(){
-        var f=file.files && file.files[0]; if(!f) return;
-        var r=new FileReader();
-        r.onload=function(e){
-          setNode('<img src="'+e.target.result+'" alt="参考图预览">');
-          uploadText.textContent='已选择：'+f.name;
-          meta.innerHTML='<b>原图已收到</b> · '+Math.round(f.size/1024)+'KB';
-          hint.textContent='传承人会按这张图重做构图';
-          cmp.innerHTML='<div class="cmp-item"><span>你的原图</span><p>已上传，将按此构图重做</p></div>'
-            + '<div class="cmp-item"><span>说明</span><p>手工麦秆画无法 100% 复制像素图，会还原构图、层次与金黑气质</p></div>';
-        };
-        r.readAsDataURL(f);
-      });
-      var dz=document.getElementById('dropZone');
-      ['dragenter','dragover'].forEach(function(ev){ dz.addEventListener(ev,function(e){e.preventDefault();this.classList.add('drag');}); });
-      ['dragleave','drop'].forEach(function(ev){ dz.addEventListener(ev,function(e){e.preventDefault();this.classList.remove('drag');}); });
-      dz.addEventListener('drop', function(e){
-        var f=e.dataTransfer.files && e.dataTransfer.files[0]; if(!f) return;
-        file.files=e.dataTransfer.files; file.dispatchEvent(new Event('change'));
-      });
-    })();
-    </script><section class="sec" id="cfg"><div class="wrap grid g2" style="align-items:start;gap:26px">
-      <div class="card reveal" style="padding:26px">
-        <h3 style="font-family:var(--serif);font-size:18px;color:#fbeac9;margin-bottom:6px" id="pageTitle">定制报价</h3>
-        <p style="font-size:12px;color:rgba(240,226,199,.55);margin-bottom:18px">所有规格支持横竖构图互换；更大尺寸可单独核价。</p>
-
-        <div style="font-size:12px;font-weight:600;color:rgba(240,226,199,.75);margin:16px 0 9px">题材</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="opt on" type="button" data-theme="peony" data-name="金牡丹" aria-pressed="true">金牡丹</button><button class="opt" type="button" data-theme="crane" data-name="双鹤朝阳" aria-pressed="false">双鹤朝阳</button><button class="opt" type="button" data-theme="koi" data-name="锦鲤静水" aria-pressed="false">锦鲤静水</button><button class="opt" type="button" data-theme="moon" data-name="山月" aria-pressed="false">山月</button>
-        </div>
-        <div style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-          
-
-        <div style="font-size:12px;font-weight:600;color:rgba(240,226,199,.75);margin:18px 0 9px">尺寸</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="opt" type="button" data-size="s" aria-pressed="false">30 × 40 cm</button><button class="opt on" type="button" data-size="m" aria-pressed="true">40 × 60 cm</button><button class="opt" type="button" data-size="l" aria-pressed="false">60 × 90 cm</button><button class="opt" type="button" data-size="xl" aria-pressed="false">90 × 120 cm</button>
-        </div>
-
-        <div style="font-size:12px;font-weight:600;color:rgba(240,226,199,.75);margin:18px 0 9px">装裱</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="opt on" type="button" data-frame="none" aria-pressed="true">简装</button><button class="opt" type="button" data-frame="wood" aria-pressed="false">实木框 +$35</button><button class="opt" type="button" data-frame="float" aria-pressed="false">亚克力 +$55</button>
-        </div>
-
-        <div style="font-size:12px;font-weight:600;color:rgba(240,226,199,.75);margin:18px 0 9px">数量 <span id="cfgQty" style="color:#f2ce8b">12 件</span></div>
-        <input type="range" id="cfgRange" min="1" max="200" value="12" style="width:100%">
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed rgba(228,181,95,.24)">
-          <span style="font-size:12.5px;color:rgba(240,226,199,.7)">加品牌礼盒与说明卡（+$12/件）</span>
-          <button class="opt" type="button" id="cfgGift" aria-pressed="false">关闭</button>
-        </div>
+      <div class="bz-strip">
+        <figure class="bz-strip-item">
+            <img src="assets/works/mudan.jpg" alt="金牡丹" loading="lazy">
+            <figcaption><b>金牡丹</b><span>可改题材 / 尺寸 / 配色</span></figcaption></figure><figure class="bz-strip-item">
+            <img src="assets/works/shuanghe.jpg" alt="双鹤朝阳" loading="lazy">
+            <figcaption><b>双鹤朝阳</b><span>可改题材 / 尺寸 / 配色</span></figcaption></figure><figure class="bz-strip-item">
+            <img src="assets/works/jinli.jpg" alt="锦鲤静水" loading="lazy">
+            <figcaption><b>锦鲤静水</b><span>可改题材 / 尺寸 / 配色</span></figcaption></figure><figure class="bz-strip-item">
+            <img src="assets/web2/renwu-1.jpg" alt="人物肖像" loading="lazy">
+            <figcaption><b>人物肖像</b><span>可改题材 / 尺寸 / 配色</span></figcaption></figure><figure class="bz-strip-item">
+            <img src="assets/web2/shufa-1.jpg" alt="书法题字" loading="lazy">
+            <figcaption><b>书法题字</b><span>可改题材 / 尺寸 / 配色</span></figcaption></figure><figure class="bz-strip-item">
+            <img src="assets/web2/changcheng-2.jpg" alt="山水长卷" loading="lazy">
+            <figcaption><b>山水长卷</b><span>可改题材 / 尺寸 / 配色</span></figcaption></figure>
       </div>
+    </div></section><section class="sec" id="bespoke"><div class="wrap">
+      <div class="sec-head reveal"><div class="eyebrow">定制工作台 / STUDIO</div>
+        <h2>三步，把你的想法交给客服</h2>
+        <p>不选套餐、不勾模板。写清楚想画什么，剩下的由客服和传承人一起给你方案。</p></div>
 
-      <div class="card reveal" style="padding:24px;position:sticky;top:86px">
-        <div style="font-size:13px;color:rgba(240,226,199,.6)">参考总价（含 DDP 估算）</div>
-        <div id="cfgTotal" style="font-family:var(--serif);font-size:40px;color:#fbeac9;line-height:1.2;margin:6px 0">$1,966</div>
-        <div id="cfgAlt" style="font-size:11.5px;color:rgba(240,226,199,.55);margin-bottom:16px">≈ ¥14,155</div>
-        <div id="cfgLines" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px"></div>
-        <div style="margin-top:20px"><a class="btn btn-gold" href="support.html" style="width:100%;justify-content:center">提交询价 · 24h 内出正式报价</a></div>
-        <p style="margin-top:12px;font-size:10.5px;color:rgba(240,226,199,.45);text-align:center">报价基于 FOB 上海/宁波港；DDP 与空运按目的国另计。</p>
+      <div class="bz-wrap">
+        <div class="bz-form" id="bzForm">
+          <div class="bz-step reveal">
+            <div class="bz-step-h"><b>01</b><div><h3>想画什么</h3><p>不用在例子里挑，任何题材都能做。</p></div></div>
+            <div class="field2">
+              <label for="bzBrief">描述你要的画面 <em class="bz-req">*</em></label>
+              <textarea id="bzBrief" rows="4" placeholder="例如：把我家金毛画成金色麦秆肖像，浅色留白背景，右上角题「阿福」，60×80cm，挂在客厅沙发墙。"></textarea>
+              <div class="bz-help">写题材、用途、挂在哪里、想要的气氛都行；越具体，构图越准。</div>
+              <div class="bz-note" id="bzThemeNote" hidden></div>
+            </div>
+            <div class="bz-label">没想好？点一个方向开始，再改成你自己的</div>
+            <div class="chips2 bz-chips" id="bzInspire">
+              <button type="button" data-brief="把我家宠物画成麦秆肖像，浅色留白背景，突出毛发层次">宠物肖像</button><button type="button" data-brief="按我们的婚纱照做一幅麦秆画，横向，金色调，作为婚礼纪念">婚纱照</button><button type="button" data-brief="把全家福做成麦秆拼贴，人物写实，背景简化成暖金色">全家福</button><button type="button" data-brief="把品牌 LOGO 做成麦秆画，黑金配色，用于前台形象墙">公司 LOGO</button><button type="button" data-brief="画我所在城市的天际线，横向长卷，夜景金色灯光">城市天际线</button><button type="button" data-brief="按家族图腾与姓氏做一幅麦秆画，适合挂在厅堂">家族图腾</button><button type="button" data-brief="山水长卷，横向，留白多一些，偏宋画气质">山水长卷</button><button type="button" data-brief="书法条幅，黑金，题「宁静致远」四字，竖幅">书法题字</button><button type="button" data-brief="一枝牡丹与两只雀鸟，浅金底，竖幅">花鸟</button><button type="button" data-brief="按寺院提供的佛像线稿做麦秆画，庄严金色，竖幅">宗教题材</button><button type="button" data-brief="把球衣与球场做成麦秆画，送球迷朋友，横向">体育主题</button><button type="button" data-brief="现代抽象几何构图，金与黑，适合极简客厅">抽象几何</button>
+            </div>
+            <div class="field2" style="margin-top:22px">
+              <label>参考图（可选，最多 5 张）</label>
+              <label class="upload bz-drop" id="bzDrop" for="bzFiles">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.2-1.8h4.6L15.5 6h2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+                <span id="bzUploadText">点击上传照片，或把图片拖进来</span>
+                <input id="bzFiles" type="file" accept="image/*" multiple hidden>
+              </label>
+              <div class="bz-thumbs" id="bzThumbs"></div>
+              <div class="bz-help">没有图也能做；有图请一起发客服。手工麦秆画会还原构图与气质，不复制像素。</div>
+            </div>
+          </div>
+
+          <div class="bz-step reveal">
+            <div class="bz-step-h"><b>02</b><div><h3>做成什么样</h3><p>先给个大概，客服会按你的墙、预算和用途调整。</p></div></div>
+            <div class="bz-grid2">
+              <div class="field2">
+                <label>尺寸（cm，可任意填）</label>
+                <div class="bz-size">
+                  <input id="bzW" type="number" min="10" max="300" step="1" value="40" inputmode="numeric" aria-label="宽（厘米）">
+                  <span>×</span>
+                  <input id="bzH" type="number" min="10" max="300" step="1" value="60" inputmode="numeric" aria-label="高（厘米）">
+                  <span>cm</span>
+                </div>
+                <div class="bz-mini" id="bzSizePresets">
+                  <button class="opt" type="button" data-size="30,40">30×40</button>
+                  <button class="opt" type="button" data-size="40,60">40×60</button>
+                  <button class="opt" type="button" data-size="60,90">60×90</button>
+                  <button class="opt" type="button" data-size="90,120">90×120</button>
+                  <button class="opt" type="button" data-size="120,180">120×180</button>
+                </div>
+                <div class="bz-help" id="bzOrient">竖幅 · 0.24 m²</div>
+              </div>
+              <div class="field2">
+                <label for="bzQty">数量</label>
+                <div class="bz-qty">
+                  <button type="button" data-q="-1" aria-label="减少">−</button>
+                  <input id="bzQty" type="number" min="1" max="9999" value="1" inputmode="numeric">
+                  <button type="button" data-q="1" aria-label="增加">＋</button>
+                </div>
+                <div class="bz-mini">
+                  <button class="opt" type="button" data-qty="1">1 件</button>
+                  <button class="opt" type="button" data-qty="3">3 件</button>
+                  <button class="opt" type="button" data-qty="10">10 件</button>
+                  <button class="opt" type="button" data-qty="50">50 件</button>
+                </div>
+                <div class="bz-help">1 件起订；10 件 8% 折扣，50 件 15% 折扣。</div>
+              </div>
+              <div class="field2">
+                <label>装裱</label>
+                <div class="bz-chips" data-group="frame">
+                  <button class="opt on" type="button" data-frame="none" aria-pressed="true">简装</button>
+                  <button class="opt" type="button" data-frame="wood" aria-pressed="false">实木框 +$35</button>
+                  <button class="opt" type="button" data-frame="float" aria-pressed="false">亚克力 +$55</button>
+                  <button class="opt" type="button" data-frame="scroll" aria-pressed="false">卷轴 +$20</button>
+                  <button class="opt" type="button" data-frame="advice" aria-pressed="false">听建议</button>
+                </div>
+                <div class="bz-help">异形框、双层卡纸、LED 灯箱等可另填在「其他要求」。</div>
+              </div>
+              <div class="field2">
+                <label>风格 / 配色</label>
+                <div class="bz-chips" data-group="style">
+                  <button class="opt on" type="button" data-style="auto" aria-pressed="true">听建议</button>
+                  <button class="opt" type="button" data-style="gold" aria-pressed="false">金底写意</button>
+                  <button class="opt" type="button" data-style="black" aria-pressed="false">黑金</button>
+                  <button class="opt" type="button" data-style="light" aria-pressed="false">浅色留白</button>
+                  <button class="opt" type="button" data-style="real" aria-pressed="false">写实</button>
+                  <button class="opt" type="button" data-style="ink" aria-pressed="false">水墨感</button>
+                </div>
+                <div class="bz-help">也可以直接写：想要更红、更暗、更接近照片。</div>
+              </div>
+              <div class="field2">
+                <label for="bzPersonal">题字 / 落款 / 品牌 LOGO</label>
+                <input id="bzPersonal" placeholder="例如：题「福」字，右下角落款；或附品牌名与字体">
+              </div>
+              <div class="field2">
+                <label for="bzBudget">预算（USD）</label>
+                <select id="bzBudget">
+                  <option value="">不设限，先看方案</option>
+                  <option value="200">$200 以内</option>
+                  <option value="500">$200 – 500</option>
+                  <option value="1500">$500 – 1,500</option>
+                  <option value="3000">$1,500 – 3,000</option>
+                  <option value="3001">$3,000 以上</option>
+                </select>
+              </div>
+              <div class="field2">
+                <label for="bzDue">期望到手时间</label>
+                <input id="bzDue" type="date">
+              </div>
+              <div class="field2">
+                <label for="bzUse">用途</label>
+                <input id="bzUse" placeholder="自藏 / 送礼 / 酒店 / 企业礼品 / 画廊">
+              </div>
+              <div class="field2">
+                <label for="bzDest">目的地（国家 / 城市）</label>
+                <input id="bzDest" placeholder="例如：美国 纽约；影响运费与清关">
+              </div>
+              <div class="field2 bz-span2">
+                <label for="bzNote">其他要求</label>
+                <input id="bzNote" placeholder="异形、拼版、特殊包装、指定字体、需要挂墙配件…">
+              </div>
+            </div>
+            <label class="bz-check"><input id="bzCert" type="checkbox" checked> 附编号收藏证书（免费）</label>
+          </div>
+
+          <div class="bz-step reveal">
+            <div class="bz-step-h"><b>03</b><div><h3>留下联系方式，交给客服</h3><p>生成需求单后，客服会在 24 小时内回构图方案与正式报价。</p></div></div>
+            <div class="bz-grid2">
+              <div class="field2"><label for="bzName">怎么称呼</label><input id="bzName" placeholder="Amy / 王先生"></div>
+              <div class="field2"><label for="bzContact">邮箱或微信 / WhatsApp</label><input id="bzContact" placeholder="you@company.com / 微信 ID"></div>
+            </div>
+            <div class="bz-submit-row">
+              <button class="btn btn-gold" id="bzSubmit" type="button">生成需求单 · 发给客服</button>
+              <button class="btn btn-ghost" id="bzReset" type="button">清空重填</button>
+            </div>
+            <p class="bz-help" style="margin-top:12px">演示站点：需求单只保存在本机浏览器，不会上传服务器；点「发送到在线客服」可直接把需求发进对话。</p>
+          </div>
+        </div>
+
+        <aside class="bz-summary reveal" id="bzSummary">
+          <div class="bz-sum-h">
+            <div><div class="eyebrow">需求单 / BRIEF</div><h3>你的定制预览</h3></div>
+            <span class="bz-save" id="bzSaveState">草稿自动保存</span>
+          </div>
+          <div class="bz-preview" id="bzPreview">
+            <div class="ph">生成一张构图草案<br><span>会按你的描述改变构图与配色</span></div>
+          </div>
+          <div class="bz-preview-acts">
+            <button class="btn btn-ghost" id="bzDraft" type="button">生成构图草案</button>
+            <button class="btn btn-ghost" id="bzRedraw" type="button">换一版</button>
+          </div>
+          <div class="bz-quote">
+            <div class="bz-quote-k">参考价（含 DDP 估算）</div>
+            <div class="bz-quote-v" id="bzTotal">$0</div>
+            <div class="bz-quote-s" id="bzQuoteSub">按 1 件计</div>
+            <div class="bz-lines" id="bzLines"></div>
+          </div>
+          <div class="bz-acts">
+            <button class="btn btn-gold bz-full" id="bzSubmit2" type="button">生成需求单 · 发给客服</button>
+            <button class="btn btn-ghost" id="bzCopy" type="button">复制</button>
+            <button class="btn btn-ghost" id="bzDownload" type="button">下载 .txt</button>
+            <button class="btn btn-ghost" id="bzWhats" type="button">WhatsApp</button>
+            <button class="btn btn-ghost" id="bzMail" type="button">邮件</button>
+          </div>
+          <div class="bz-rows" id="bzRows"></div>
+          <div class="bz-mine">
+            <div class="bz-mine-h"><b>我的定制单</b><span id="bzMineCount">0</span></div>
+            <div class="bz-mine-list" id="bzMineList"><p class="bz-empty">提交后会存在这里，方便下次继续改。</p></div>
+          </div>
+          <p class="bz-fine">参考价按面积与装裱估算，异形、超大、特殊工艺以客服核价为准。报价基于 FOB 上海/宁波；DDP 按目的国另计。</p>
+        </aside>
       </div>
-    </div></section><section class="sec-tight"><div class="wrap"><div class="grid g3">
-  <article class="card reveal">
-    <div class="pad">
-      <div class="num">01</div>
-      <h3>打样 2 天</h3>
-      <p>确认构图后 2 天出实物样，批量下单全额抵扣。</p>
-      <span class="tagline">7 天出样</span>
-    </div>
-  </article><article class="card reveal">
-    <div class="pad">
-      <div class="num">02</div>
-      <h3>1 件起订</h3>
-      <p>样品 1–3 件可下单；批量建议 20 件以上摊薄运费。</p>
-      <span class="tagline">低门槛</span>
-    </div>
-  </article><article class="card reveal">
-    <div class="pad">
-      <div class="num">03</div>
-      <h3>可联名</h3>
-      <p>定制礼盒、品牌卡片、吊牌、独立条码，最小量 50 件。</p>
-      <span class="tagline">OEM / ODM</span>
-    </div>
-  </article>
-</div></div></section><section class="cta-band"><div class="wrap">
-  <h2>不确定选哪个尺寸？</h2><p>把墙面照片发给我们，会给到挂墙比例与边框建议。</p>
-  <a class="btn btn-gold" href="support.html">联系顾问
+    </div></section><section class="sec" id="concierge"><div class="wrap">
+      <div class="sec-head reveal"><div class="eyebrow">客服定制 / CONCIERGE</div>
+        <h2>不方便写？直接找客服说</h2>
+        <p>把照片、参考链接、语音或手绘草图发过来，客服会替你整理成需求单，再交给传承人出方案。</p></div>
+      <div class="bz-chan">
+        <a class="bz-chan-card reveal" href="#" data-open-chat="1">
+          <div class="bz-chan-ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.9-4.6A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+          <b>在线客服</b><p>中文 / English，工作日 9:00–21:00，平均 42 秒回复。</p><span>点右下角气泡，或从这里打开 →</span>
+        </a>
+        <a class="bz-chan-card reveal" href="mailto:hello@strawart.studio?subject=%E9%BA%A6%E7%A7%86%E7%94%BB%E9%9A%8F%E5%BF%83%E5%AE%9A%E5%88%B6">
+          <div class="bz-chan-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div>
+          <b>商务邮箱</b><p>hello@strawart.studio · 24 小时内回复，可发大图与品牌资料。</p><span>写信给我们 →</span>
+        </a>
+        <a class="bz-chan-card reveal" href="#" data-whatsapp="1">
+          <div class="bz-chan-ico"><svg viewBox="0 0 24 24"><path d="M20 11.7a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.7z"/><path d="M8.6 9.2c.4 2.2 2 3.8 4.2 4.2l1.1-1.1 1.9.8-.5 1.4c-2.9.6-5.9-2.4-6.5-5.3l1.4-.5.8 1.9z"/></svg></div>
+          <b>WhatsApp</b><p>把需求单粘贴发给我们，适合海外客户与语音沟通。</p><span>打开 WhatsApp →</span>
+        </a>
+      </div>
+      <div class="bz-promise reveal">
+        <b>任何题材都可以先问一句「能不能做」。</b>
+        <span>人物、宠物、建筑、宗教、品牌、抽象……不能做的我们会直接说，并给替代方案。首次沟通免费，不收设计费。</span>
+      </div>
+    </div></section><section class="sec-tight"><div class="wrap">
+      <div class="sec-head reveal"><div class="eyebrow">定制流程 / PROCESS</div><h2>从一句话，到一件挂上墙的画</h2></div>
+      <div class="bz-flow">
+        <div class="bz-flow-item reveal"><b>01</b><h3>沟通</h3><p>把想法、照片、用途和预算发给客服，确认能不能做。</p><span>当天</span></div><div class="bz-flow-item reveal"><b>02</b><h3>构图方案</h3><p>传承人出 1–2 版构图与配色，附正式报价。</p><span>48 小时</span></div><div class="bz-flow-item reveal"><b>03</b><h3>打样</h3><p>实物样寄出，可改一版；批量订单打样费全额抵扣。</p><span>2 天</span></div><div class="bz-flow-item reveal"><b>04</b><h3>制作交付</h3><p>手工拼贴、装裱质检、DDP 到门，全程可追踪。</p><span>7–15 天</span></div>
+      </div>
+    </div></section><section class="sec-tight"><div class="wrap grid g2" style="align-items:start;gap:34px">
+      <div class="reveal">
+        <div class="eyebrow">常见问题 / BESPOKE FAQ</div>
+        <h2 style="font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);line-height:1.35;margin:14px 0 16px;color:#fdf3dd">定制前，大家最常问</h2>
+        <p style="color:var(--mute);font-size:14px;line-height:1.9">没有找到你的问题？直接把需求发客服，我们会一条条回。</p>
+        <button class="btn btn-ghost" type="button" data-open-chat="1" style="margin-top:18px">问客服</button>
+      </div>
+      <div class="acc reveal">
+        <details><summary>网页上没有的题材，真的能做吗？</summary><div class="ans">能。麦秆画本质是「拼贴画」，人物、宠物、建筑、品牌 LOGO、抽象几何都可以先出线稿再拼贴；不能做的题材我们会直接说明，并给替代方案。</div></details><details><summary>照片能画到多像？</summary><div class="ans">会还原构图、比例、明暗与主要特征，但麦秆是天然材料，无法 100% 复制照片像素。人物与宠物建议提供正面、光线均匀的高清图。</div></details><details><summary>尺寸可以随便定吗？</summary><div class="ans">10–300cm 范围内可按厘米定制，异形、拼版、超大尺寸单独核价。挂墙比例不确定的话，把墙面照片发客服。</div></details><details><summary>需要提供什么？</summary><div class="ans">一句描述 + 参考图（可选）+ 用途/尺寸/预算/期望时间。没有图也能开始，客服会先和你确认方向。</div></details><details><summary>可以先看方案再决定吗？</summary><div class="ans">可以。首次沟通与构图方向免费；确认后 2 天出实物样，打样费在批量订单中全额抵扣。</div></details><details><summary>多人像、LOGO、文字会不会失真？</summary><div class="ans">文字与 LOGO 会先用矢量线稿校准，再按笔画拼贴；多人像建议放大尺寸，面部细节会更稳。</div></details>
+      </div>
+    </div></section><section class="cta-band"><div class="wrap">
+  <h2>你的画，不该只有网页上这几种</h2><p>把想法、照片或参考链接发给我们，48 小时内给你构图方案与报价。</p>
+  <a class="btn btn-gold" href="#bespoke">开始随心定制
     <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-</div></section><footer class="ftr"><div class="wrap">
+</div></section><div class="modal bz-modal" id="bzModal" aria-hidden="true">
+      <div class="box" role="dialog" aria-modal="true" aria-labelledby="bzModalT">
+        <div class="bz-modal-h">
+          <div><div class="eyebrow">需求单 / BRIEF</div><h3 id="bzModalT">需求单已生成</h3><p class="hint">复制或下载后发给客服；也可以直接发进右下角的在线对话。</p></div>
+          <button class="bz-x" type="button" aria-label="关闭">×</button>
+        </div>
+        <textarea id="bzBriefText" readonly rows="14" aria-label="定制需求单"></textarea>
+        <div class="bz-modal-acts">
+          <button class="btn btn-gold" id="bzToChat" type="button">发送到在线客服</button>
+          <button class="btn btn-ghost" id="bzModalCopy" type="button">复制</button>
+          <button class="btn btn-ghost" id="bzModalDl" type="button">下载</button>
+          <a class="btn btn-ghost" id="bzModalWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" id="bzModalMail" href="#">邮件</a>
+        </div>
+      </div>
+    </div><footer class="ftr"><div class="wrap">
   <div class="ftr-grid">
     <div>
       <a class="brand" href="index.html"><svg viewBox="0 0 44 44" aria-hidden="true">
@@ -240,7 +304,7 @@
       <p>非遗麦秆画跨境定制：一件起订、全程可追踪、多语言跟单。连接中国工坊与全球买家。</p>
     </div>
     <div><h4>浏览</h4><a href="index.html">首页</a><a href="story.html">品牌故事</a><a href="craft.html">制作工艺</a><a href="gallery.html">作品墙</a></div>
-    <div><h4>服务</h4><a href="custom.html">在线定制</a><a href="value.html">价值拆解</a><a href="support.html">物流与售后</a><a href="support.html#faq">常见问题</a></div>
+    <div><h4>服务</h4><a href="custom.html">随心定制</a><a href="value.html">价值拆解</a><a href="support.html">物流与售后</a><a href="support.html#faq">常见问题</a></div>
     <div><h4>交付</h4><span>DHL / UPS 国际快递</span><span>DDP 双清包税</span><span>FOB 上海 / 宁波</span><span>30% 定金 + 70% 见提单</span></div>
   </div>
   <div class="ftr-btm"><span>© 2025 STRAW ART ATELIER · 非遗麦秆画跨境定制（演示站点）</span><span><a href="api.html" style="color:inherit">开放接口 / API</a> · 素材仅作演示 · 商用请替换实拍</span></div>
@@ -251,6 +315,7 @@
   <div class="chat-hd"><div><b>麦秆画 · 工艺顾问 阿禾</b><small>在线 · 平均 42 秒回复</small></div>
     <button class="chat-x" type="button" aria-label="关闭" style="margin-left:auto;background:none;border:0;color:#c9b48c;font-size:20px;cursor:pointer">×</button></div>
   <div class="chat-bd"></div>
+  <div class="chat-quick"><a href="custom.html#bespoke">我要定制一幅画</a><a href="custom.html#bespoke">网页没有的题材能做吗</a></div>
   <form class="chat-in"><input placeholder="输入问题，如：起订量 / 交期 / 运费" aria-label="输入消息">
     <button type="submit" aria-label="发送"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1b1308;fill:none;stroke-width:2"><path d="M4 12l16-8-6 16-2.4-6.2z"/></svg></button></form>
 </div>
@@ -260,4 +325,5 @@
 <script src="assets/genart.js"></script>
 <script src="assets/site.js"></script>
 <script src="assets/site-extra.js"></script>
+<script src="assets/custom.js"></script>
 </body></html>

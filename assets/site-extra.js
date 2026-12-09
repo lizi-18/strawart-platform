@@ -478,10 +478,14 @@
     var stageReset = document.getElementById('stageReset');
     function stageMsg(zh, en){
       if (!stageNote) return;
-      stageNote.textContent = (window.__lang && window.__lang !== 'zh') ? en : zh;
+      stageNote.textContent = (window.__lang === 'en') ? en : zh;
     }
     function stageLoad(f){
       if (!f) return;
+      if (window.SA_AUTH && !window.SA_AUTH.user()) {
+        window.SA_AUTH.require('登录后可以上传自己的图做挂墙预览');
+        return;
+      }
       if (!/^image\//.test(f.type)) { stageMsg('请选择图片文件（JPG / PNG）', 'Please choose an image file (JPG / PNG)'); return; }
       if (f.size > 8 * 1024 * 1024) { stageMsg('图片请小于 8MB', 'Please keep the image under 8 MB'); return; }
       var fr = new FileReader();

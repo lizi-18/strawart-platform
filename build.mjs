@@ -134,7 +134,8 @@ function scripts(extra) {
 <script src="assets/mt.js"></script>
 <script src="assets/genart.js"></script>
 <script src="assets/site.js"></script>
-<script src="assets/site-extra.js"></script>${(extra || []).map(s => `\n<script src="${s}"></script>`).join('')}
+<script src="assets/site-extra.js"></script>
+<script src="assets/auth.js"></script>${(extra || []).map(s => `\n<script src="${s}"></script>`).join('')}
 </body></html>`;
 }
 
@@ -485,6 +486,33 @@ const READ_KEYS = [
   }
 ];
 
+const REVIEWS = [
+  {
+    q: '挂在书房，客人总问画里是谁。客服把「芭蕉长青、家宅安宁」讲清楚，送礼时特别有话说。',
+    name: '林女士', place: '上海', work: '芭蕉仕女', mean: '清雅 · 长青 · 家宅安宁', initial: 'L'
+  },
+  {
+    q: '餐厅挂《金鲤莲池》，客服解释「鱼=余」的谐音后，客人都爱听这个故事。',
+    name: 'Daniel R.', place: '纽约', work: '金鲤莲池', mean: '连年有余 · 吉庆', initial: 'D'
+  },
+  {
+    q: '奶奶八十大寿，选了《玉兔呈祥》和《寿菊》，团圆长寿的寓意比保健品有心。',
+    name: '王先生', place: '杭州', work: '玉兔呈祥', mean: '团圆 · 长寿', initial: 'W'
+  },
+  {
+    q: '公司前台挂《永宁门》，「永宁」两个字客户一看就懂；麦秆的质感比印刷画高级。',
+    name: '陈总', place: '深圳', work: '永宁门', mean: '家国安宁 · 守望', initial: 'C'
+  },
+  {
+    q: '婚礼上用了《蝶恋花》，司仪讲「蝶」与「耋」同音、祝长寿，宾客都鼓掌。',
+    name: 'Amy & Leo', place: '新加坡', work: '蝶恋花', mean: '花开富贵 · 长寿', initial: 'A'
+  },
+  {
+    q: '女儿毕业，送《清雅纳锦》，「前程似锦」的题字正合适。',
+    name: '周女士', place: '北京', work: '清雅纳锦', mean: '前程似锦 · 清雅', initial: 'Z'
+  }
+];
+
 const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '16 幅麦秆画实拍，逐幅讲解渊源与寓意：牡丹、双鹤、金鲤、仕女、瑞兔、荷花、孔雀、山居与山水。')
   + header('gallery.html')
   + hero({
@@ -557,6 +585,30 @@ const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '16 
           </div>
         </details>`).join('')}
       </div>
+    </div></section>`
+  + `<section class="sec" id="reviews"><div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">买家评价 / BUYER STORIES</div>
+        <h2>他们把画挂上墙之后</h2>
+        <p>来自不同国家与城市的买家，讲述为什么选这一幅，以及画里的寓意如何被读懂。</p>
+      </div>
+      <div class="review-top reveal">
+        <div class="review-score"><b>4.9</b><span>★★★★★</span><small>来自 216 条演示评价</small></div>
+        <p>尺寸、装裱、跨境物流与「画里的意思」，是买家问得最多的四件事；这些评价按作品归类，方便你对照着读。</p>
+      </div>
+      <div class="review-grid">
+        ${REVIEWS.map((r) => `<article class="review-card reveal">
+          <div class="review-stars" aria-label="5 星">★★★★★</div>
+          <p class="review-quote">${r.q}</p>
+          <div class="review-foot">
+            <span class="review-avatar" aria-hidden="true">${r.initial}</span>
+            <div><b>${r.name}</b><span>${r.place} · 购《${r.work}》</span></div>
+            <em>已购</em>
+          </div>
+          <div class="review-meaning"><b>${r.work}</b><em>${r.mean}</em></div>
+        </article>`).join('')}
+      </div>
+      <p class="review-note">演示评价，仅用于展示版式；正式上线请替换为真实买家评价。</p>
     </div></section>`
   + `<section class="sec" id="scene"><div class="wrap">
       <div class="sec-head reveal" style="max-width:780px;margin-bottom:20px">
@@ -1009,7 +1061,7 @@ const support = head('服务与物流 · 麦秆画 | STRAW ART ATELIER', '常见
         <div class="eyebrow">询价 / ENQUIRY</div>
         <h2 style="font-family:var(--serif);font-size:24px;margin:12px 0 6px;color:#fdf3dd">留个需求，24h 内报价</h2>
         <p style="font-size:12px;color:rgba(240,226,199,.55);margin-bottom:18px">带 * 为必填；邮箱会用来回传正式报价单。</p>
-        <form data-validate novalidate>
+        <form id="inquiryForm" data-validate novalidate>
           <div class="field2"><label>称呼 *</label><input name="name" required placeholder="怎么称呼你"><div class="err">请填写称呼</div></div>
           <div class="field2"><label>邮箱 *</label><input name="email" required data-rule="email" placeholder="you@company.com"><div class="err">邮箱格式看起来不对</div></div>
           <div class="field2"><label>数量 *</label><input name="qty" required data-rule="num" placeholder="例如 50"><div class="err">请填数字（1–999999）</div></div>

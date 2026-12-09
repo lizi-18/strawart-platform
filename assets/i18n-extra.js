@@ -912,4 +912,80 @@ Object.assign(window.EXTRA_EN, {
   '家国安宁、守望与归途。适合书房、企业空间，也适合送给远行的人。':
     'Peace for home and nation, watchfulness, and the road home. Suits a study or corporate space, and makes a gift for someone far away.',
   '城门': 'City gate', '守望': 'Watchfulness', '安宁': 'Peace'
+});/* 买家账户 */
+Object.assign(window.EXTRA_EN, {
+  '买家账户 / MEMBER': 'Buyer account',
+  '登录后开始定制': 'Sign in to start your commission',
+  '登录后可保存需求单、上传参考图，并把定制交给客服。':
+    'Sign in to save your brief, upload references and send your commission to our team.',
+  '登录': 'Sign in',
+  '注册': 'Create account',
+  '称呼': 'Name',
+  '邮箱': 'Email',
+  '密码': 'Password',
+  '确认密码': 'Confirm password',
+  '至少 6 位': 'At least 6 characters',
+  '再输入一次': 'Enter it again',
+  '注册买家账户': 'Create a buyer account',
+  '注册并登录': 'Create account & sign in',
+  '演示站点：账号仅保存在本机浏览器，不会上传服务器；正式上线请接入会员系统。':
+    'Demo site: accounts are stored only in this browser. Connect a real membership system before launch.',
+  '登录 / 注册': 'Sign in / Register',
+  '我的定制单': 'My commissions',
+  '退出登录': 'Sign out',
+  '账户：': 'Account: ',
+  '定制需要先登录': 'Sign in to start your commission',
+  '登录后可保存需求单、上传参考图，并提交给客服。':
+    'Sign in to save your brief, upload references and send it to support.',
+  '登录后可以上传自己的图做挂墙预览': 'Sign in to preview your own image on a wall',
+  '登录后可以把需求单发给客服': 'Sign in to send your brief to support',
+  '登录后可以继续定制与提交需求': 'Sign in to continue your commission and submit it',
+  '登录后可以提交询价': 'Sign in to send an enquiry',
+  '请先登录': 'Please sign in first'
+});
+
+/* 买家评价 */
+Object.assign(window.EXTRA_EN, {
+  '买家评价 / BUYER STORIES': 'Buyer stories',
+  '他们把画挂上墙之后': 'After the painting went up',
+  '来自不同国家与城市的买家，讲述为什么选这一幅，以及画里的寓意如何被读懂。':
+    'Buyers from different cities and countries on why they chose a piece, and how its meaning was read.',
+  '来自 216 条演示评价': 'from 216 demo reviews',
+  '尺寸、装裱、跨境物流与「画里的意思」，是买家问得最多的四件事；这些评价按作品归类，方便你对照着读。':
+    'Size, framing, cross-border delivery and "what the painting means" are the four questions buyers ask most; these stories are grouped by work so you can read them alongside the pieces.',
+  '已购': 'Verified',
+  '演示评价，仅用于展示版式；正式上线请替换为真实买家评价。':
+    'Demo reviews for layout only. Replace with real buyer stories before launch.',
+
+  '挂在书房，客人总问画里是谁。客服把「芭蕉长青、家宅安宁」讲清楚，送礼时特别有话说。':
+    'It hangs in my study and every guest asks who she is. Support explained the evergreen banana leaf and the wish for a peaceful home — it gives me something to say when I give it as a gift.',
+  '餐厅挂《金鲤莲池》，客服解释「鱼=余」的谐音后，客人都爱听这个故事。':
+    'We hung Golden Carp in our restaurant. Once support explained that fish (yú) sounds like "surplus", our guests loved the story.',
+  '奶奶八十大寿，选了《玉兔呈祥》和《寿菊》，团圆长寿的寓意比保健品有心。':
+    'For my grandmother’s 80th birthday we chose Jade Rabbits and Chrysanthemum of Longevity — the wish for reunion and long life feels more thoughtful than health supplements.',
+  '公司前台挂《永宁门》，「永宁」两个字客户一看就懂；麦秆的质感比印刷画高级。':
+    'Yongning Gate hangs at our reception; clients understand "forever peaceful" at once. The straw texture feels far more refined than a print.',
+  '婚礼上用了《蝶恋花》，司仪讲「蝶」与「耋」同音、祝长寿，宾客都鼓掌。':
+    'We used Butterflies and Peonies at our wedding. When the host explained that "butterfly" (dié) sounds like "octogenarian" and wishes long life, the guests applauded.',
+  '女儿毕业，送《清雅纳锦》，「前程似锦」的题字正合适。':
+    'For my daughter’s graduation I gave Elegant Brocade — the inscription "a bright future" was exactly right.',
+
+  '上海 · 购《芭蕉仕女》': 'Shanghai · bought Lady under Banana Leaves',
+  '纽约 · 购《金鲤莲池》': 'New York · bought Golden Carp in a Lotus Pond',
+  '杭州 · 购《玉兔呈祥》': 'Hangzhou · bought Jade Rabbits Bring Auspiciousness',
+  '深圳 · 购《永宁门》': 'Shenzhen · bought Yongning Gate',
+  '新加坡 · 购《蝶恋花》': 'Singapore · bought Butterflies and Peonies',
+  '北京 · 购《清雅纳锦》': 'Beijing · bought Elegant Brocade',
+
+  '清雅 · 长青 · 家宅安宁': 'Refinement · evergreen · a peaceful home',
+  '连年有余 · 吉庆': 'Abundance year after year · auspicious',
+  '团圆 · 长寿': 'Reunion · longevity',
+  '家国安宁 · 守望': 'Peace for home and nation · watchfulness',
+  '花开富贵 · 长寿': 'Blossoms bring prosperity · longevity',
+  '前程似锦 · 清雅': 'A bright future · refinement'
+});
+/* 评价里的专名与星级 */
+Object.assign(window.EXTRA_EN, {
+  '林女士': 'Ms. Lin', '王先生': 'Mr. Wang', '陈总': 'Mr. Chen', '周女士': 'Ms. Zhou',
+  '5 星': '5 stars'
 });

@@ -107,12 +107,8 @@ img{max-width:100%;display:block}
 
 /* ---------- 首屏 ---------- */
 .page-hero{
-  position:relative;min-height:clamp(440px,64vh,640px);display:flex;align-items:flex-end;
-  padding:118px 0 70px;overflow:hidden;isolation:isolate;
-}
-.page-hero .bg{
-  position:absolute;inset:-6%;z-index:-3;background-size:cover;background-position:center;
-  opacity:.3;filter:saturate(.95) blur(1px);transform:scale(1.04);
+  position:relative;min-height:clamp(520px,70vh,760px);display:flex;align-items:flex-end;
+  padding:150px 0 90px;overflow:hidden;isolation:isolate;
 }
 .page-hero .veil{
   position:absolute;inset:0;z-index:-2;
@@ -622,19 +618,6 @@ section.sec:nth-of-type(3n+3){
     linear-gradient(180deg,rgba(252,248,240,.9),rgba(242,234,220,.95));
 }
 .ftr{background:linear-gradient(180deg,rgba(240,232,216,.7),rgba(230,220,200,.9))}
-
-/* ================= 动图背景（柔和流动光） ================= */
-.bg-anim{
-  position:fixed;inset:-10%;z-index:-3;pointer-events:none;
-  background:url("anim/gold-bg.gif") center/cover no-repeat;
-  opacity:.14;filter:blur(22px) saturate(1.15) brightness(1.08);
-  transform:scale(1.05);
-}
-.bg-anim::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(252,248,239,.55), rgba(246,240,228,.75));
-}
-@media(prefers-reduced-motion:reduce){ .bg-anim{filter:blur(22px)} }
 
 /* 体验工坊：顶部步骤可点 */
 .xh-steps span{cursor:pointer;transition:.2s}

@@ -431,7 +431,12 @@
     });
   }
 
-  /* 全站背景：轮播（5 张实拍交叉淡入 + 缓慢推近） */
+  /* 全站背景：5 张实拍全屏轮播（交叉淡入 + 缓慢推近）
+     bg-01 搜狐《全省50个！濮阳王氏麦秆画成功入选》
+     bg-02 新浪《中国一绝 麦田里长出的最美民俗画》
+     bg-03 B站《在朴素中寻找繁华的民间瑰宝——麦秆画》
+     bg-04 新浪《中国民间手工艺术巅峰之作——麦秆画 美妙绝伦》
+     bg-05 用户提供图（多彩非遗·麦秆画） */
   if (!document.querySelector('.bg-rot')) {
     var SLIDES = [
       'assets/bg/bg-01-puyang-wangshi.jpg',
@@ -451,13 +456,6 @@
       rot.appendChild(d);
     });
     document.body.insertBefore(rot, document.body.firstChild);
-  }
-  /* 柔和流动光层 */
-  if (!document.querySelector('.bg-anim')) {
-    var anim = document.createElement('div');
-    anim.className = 'bg-anim';
-    anim.setAttribute('aria-hidden', 'true');
-    document.body.insertBefore(anim, document.body.firstChild.nextSibling);
   }
 
   /* ---------------- 客户实景：挂墙预览 ---------------- */

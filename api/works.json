@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 10,
+  "count": 13,
   "currency": "USD",
   "updated": "2025-12-09",
   "data": [
@@ -111,8 +111,41 @@
       "price": 259,
       "theme": "crane",
       "category": "beast",
-      "artisan": "庄浪",
+      "artisan": "非遗工坊",
       "image": "assets/works/white-peacock.jpg"
+    },
+    {
+      "id": "peacock-blue",
+      "title": "清雅纳锦",
+      "en": "Elegant Brocade",
+      "size": "40x40",
+      "price": 239,
+      "theme": "crane",
+      "category": "beast",
+      "artisan": "非遗工坊",
+      "image": "assets/works/peacock-blue.jpg"
+    },
+    {
+      "id": "peacock-gold",
+      "title": "金羽呈祥",
+      "en": "Golden Peacock",
+      "size": "40x48",
+      "price": 239,
+      "theme": "crane",
+      "category": "beast",
+      "artisan": "非遗工坊",
+      "image": "assets/works/peacock-gold.jpg"
+    },
+    {
+      "id": "mountain-dwelling",
+      "title": "松荫山居",
+      "en": "Mountain Dwelling under Pines",
+      "size": "40x56",
+      "price": 259,
+      "theme": "moon",
+      "category": "landscape",
+      "artisan": "非遗工坊",
+      "image": "assets/works/mountain-dwelling.jpg"
     }
   ]
 }

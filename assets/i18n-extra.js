@@ -831,3 +831,34 @@ Object.assign(window.EXTRA_EN, {
 
   '芭蕉': 'Banana leaf', '中秋': 'Mid-Autumn'
 });
+
+/* 新增三幅：清雅纳锦 / 金羽呈祥 / 松荫山居 */
+Object.assign(window.EXTRA_EN, {
+  '十六个题材，十六种中国祝愿': 'Sixteen subjects, sixteen Chinese blessings',
+  '清雅纳锦': 'Elegant Brocade',
+  '金羽呈祥': 'Golden Peacock',
+  '松荫山居': 'Mountain Dwelling under Pines',
+
+  '蓝绿羽孔雀立于山石，旁有蓝牡丹与金褐枝叶；左侧题「前程似锦」。':
+    'A blue-green peacock stands on rock beside blue peonies and golden branches; the inscription at left reads "A Bright Future".',
+  '金黄孔雀立于梅枝竹影间，右侧题「锦绣前程」；羽片以烫色分出深浅。':
+    'A golden peacock stands among plum branches and bamboo, the inscription "A Bright Future" at right; singeing grades the feathers.',
+  '松枝掩映下，茅屋内一人伏案，屋外山石嶙峋；屋顶与松针用不同色阶的秆片拼出。':
+    'A thatched cottage hides beneath pine branches, a figure at the desk inside, rocks beyond; roof and pine needles are built from graded strips.',
+
+  '孔雀在民间被视为「文禽」，羽尾华美，象征文明与吉祥。蓝绿色羽毛在麦秆染色里最难稳定，要先分色、再逐片拼贴，才能让尾屏有层次。':
+    'The peacock is a "bird of culture" in folk belief, its tail splendid and auspicious. Blue-green feathers are the hardest to stabilise in straw dyeing: the strands must be graded first and then pieced one by one so the tail keeps its depth.',
+  '清雅纳锦、前程似锦。适合书房、客厅，也适合作为升迁与毕业礼。':
+    'Elegant brocade, a bright future. Suits a study or living room, and makes a good promotion or graduation gift.',
+  '孔雀在民间被视为「文禽」，羽尾华美，象征文明与吉祥；金色麦秆经烫色后会出现深浅不一的金属光泽，正好表现羽毛的层叠。':
+    'The peacock is a "bird of culture" in folk belief, its tail splendid and auspicious; singed golden straw takes on a metallic sheen that is ideal for layered plumage.',
+  '金羽呈祥、锦绣前程。适合升迁、开业与毕业礼。':
+    'Golden plumage brings auspiciousness and a bright future. Suits promotions, openings and graduations.',
+  '茅屋、松荫与山居是文人画常见的题材，陶渊明「采菊东篱下」、王维的辋川别业都把归隐写成一种理想。麦秆画以短条拼出屋顶与松针，用留白做云气。':
+    'Thatched cottage, pine shade and mountain dwelling are classic literati themes; Tao Yuanming’s "picking chrysanthemums by the eastern fence" and Wang Wei’s Wangchuan estate turned retreat into an ideal. Short strips build the roof and needles, while bare board suggests cloud.',
+  '归隐、安宁、松鹤延年。适合书房、茶室与客厅，让一面墙安静下来。':
+    'Retreat, tranquillity, longevity. Suits a study, tea room or living room, letting a wall fall quiet.',
+
+  '金羽': 'Golden plumage', '山居': 'Mountain dwelling',
+  '松荫': 'Pine shade', '归隐': 'Retreat'
+});

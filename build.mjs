@@ -47,12 +47,7 @@ function header(active) {
 }
 
 function hero(p) {
-  const slides = (p.slides && p.slides.length)
-    ? `\n  <div class="hero-slides" aria-hidden="true">${p.slides.map((s, i) =>
-        `<div class="hero-slide" style="background-image:url('${s}');animation-delay:${i * 8}s"></div>`).join('')}</div>`
-    : '';
-  return `<section class="page-hero${slides ? ' has-slides' : ''}">
-  <div class="bg" style="background-image:url('${p.img}')"></div>${slides}
+  return `<section class="page-hero">
   <div class="veil"></div>
   <div class="wrap">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
@@ -149,20 +144,7 @@ function scripts(extra) {
 const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆画跨境定制平台：一件起订、7 天出样、28 国直发。')
   + header('index.html')
   + hero({
-      img: 'assets/bg/bg-01-puyang-wangshi.jpg',
-      // 背景素材：真实麦秆画报道配图（已下载至 assets/bg/）
-      // 01 搜狐《全省50个！濮阳王氏麦秆画成功入选》
-      // 02 新浪《中国一绝 麦田里长出的最美民俗画》（用户指定图）
-      // 03 B站《在朴素中寻找繁华的民间瑰宝——麦秆画》
-      // 04 新浪《中国民间手工艺术巅峰之作——麦秆画 美妙绝伦》
-      // 05 用户提供图（多彩非遗·麦秆画）
-      slides: [
-        'assets/bg/bg-01-puyang-wangshi.jpg',
-        'assets/bg/bg-02-meitian.jpg',
-        'assets/bg/bg-03-pusu-fanhua.jpg',
-        'assets/bg/bg-04-sina-miaojue.jpg',
-        'assets/bg/bg-05-custom.jpg'
-      ],
+      // 全站背景轮播统一由 assets/site-extra.js 的 SLIDES 注入（5 张实拍）
       kicker: '中国非遗 · 麦秆画 · 跨境定制',
       title: '把一根麦秆，做成世界收藏的艺术',
       sub: '从华北麦田到纽约客厅。选稿打样 → 手工制作 → 装裱质检 → 跨境直发，全链路可追踪；1 件起订，支持品牌联名与 OEM/ODM。',
@@ -399,14 +381,6 @@ const WORKS = [
     tags: ['仕女', '芭蕉', '清雅']
   },
   {
-    img: 'assets/web2/renwu-2.jpg', zh: '人物题材二', en: 'Portrait II', size: '60 × 90 cm', price: '299',
-    theme: 'peony', cat: 'figure', artist: '王砚秋',
-    desc: '服饰部分用深色秆压形，皮肤用浅色秆提亮，一幅约 96 工时。',
-    origin: '服饰用深色秆压形、皮肤用浅色秆提亮，思路接近工笔重彩的「三矾九染」：一层层罩染，直到颜色有了厚度。',
-    meaning: '让日常有了仪式感。把一个人画成麦秆画，是比照片更慢、也更郑重的纪念。',
-    tags: ['工笔', '层次', '仪式']
-  },
-  {
     img: 'assets/web2/zoushou-1.jpg', zh: '走兽题材', en: 'Animal', size: '40 × 60 cm', price: '219',
     theme: 'koi', cat: 'beast', artist: '李守拙',
     desc: '虎纹靠烫色深浅做出毛流方向，局部用细条拼出胡须。',
@@ -421,14 +395,6 @@ const WORKS = [
     origin: '兔在十二生肖中排第四，民间视为温和、机敏的瑞兽；玉兔捣药的传说把它和月亮、中秋与长寿连在一起。麦秆画以短条拼出皮毛，局部细条做胡须。',
     meaning: '玉兔呈祥、家庭和睦、中秋团圆。适合生肖礼、中秋礼与乔迁。',
     tags: ['玉兔', '团圆', '中秋']
-  },
-  {
-    img: 'assets/web2/changcheng-1.jpg', zh: '建筑题材', en: 'Architecture', size: '60 × 90 cm', price: '289',
-    theme: 'moon', cat: 'land', artist: '陈玉兰',
-    desc: '城墙砖缝用短条拼出透视，远近靠色阶拉开空气感。',
-    origin: '长城始建于春秋战国，秦代连缀成万里防线。麦秆画用短条拼出砖缝与透视，远近靠色阶拉开空气感，是中国「家国」意象的载体。',
-    meaning: '坚固、守望、家国天下。适合企业空间、书房，也适合作为送给远方朋友的礼物。',
-    tags: ['家国', '坚固', '守望']
   },
   {
     img: 'assets/web2/changcheng-2.jpg', zh: '山水题材', en: 'Landscape', size: '60 × 90 cm', price: '289',
@@ -477,6 +443,30 @@ const WORKS = [
     origin: '孔雀在民间被视为「文禽」，羽尾华美，象征文明与吉祥；「前程似锦」是常见的祝词。麦秆画把孔雀尾羽的「眼斑」用不同色阶的秆片一片片拼出。',
     meaning: '前程似锦、吉祥如意。适合送给考生、创业者，或作为企业礼。',
     tags: ['孔雀', '前程', '吉祥']
+  },
+  {
+    img: 'assets/works/peacock-blue.jpg', zh: '清雅纳锦', en: 'Elegant Brocade', size: '40 × 40 cm', price: '239',
+    theme: 'crane', cat: 'beast', artist: '非遗工坊',
+    desc: '蓝绿羽孔雀立于山石，旁有蓝牡丹与金褐枝叶；左侧题「前程似锦」。',
+    origin: '孔雀在民间被视为「文禽」，羽尾华美，象征文明与吉祥。蓝绿色羽毛在麦秆染色里最难稳定，要先分色、再逐片拼贴，才能让尾屏有层次。',
+    meaning: '清雅纳锦、前程似锦。适合书房、客厅，也适合作为升迁与毕业礼。',
+    tags: ['孔雀', '清雅', '前程']
+  },
+  {
+    img: 'assets/works/peacock-gold.jpg', zh: '金羽呈祥', en: 'Golden Peacock', size: '40 × 48 cm', price: '239',
+    theme: 'crane', cat: 'beast', artist: '非遗工坊',
+    desc: '金黄孔雀立于梅枝竹影间，右侧题「锦绣前程」；羽片以烫色分出深浅。',
+    origin: '孔雀在民间被视为「文禽」，羽尾华美，象征文明与吉祥；金色麦秆经烫色后会出现深浅不一的金属光泽，正好表现羽毛的层叠。',
+    meaning: '金羽呈祥、锦绣前程。适合升迁、开业与毕业礼。',
+    tags: ['孔雀', '金羽', '吉祥']
+  },
+  {
+    img: 'assets/works/mountain-dwelling.jpg', zh: '松荫山居', en: 'Mountain Dwelling under Pines', size: '40 × 56 cm', price: '259',
+    theme: 'moon', cat: 'land', artist: '非遗工坊',
+    desc: '松枝掩映下，茅屋内一人伏案，屋外山石嶙峋；屋顶与松针用不同色阶的秆片拼出。',
+    origin: '茅屋、松荫与山居是文人画常见的题材，陶渊明「采菊东篱下」、王维的辋川别业都把归隐写成一种理想。麦秆画以短条拼出屋顶与松针，用留白做云气。',
+    meaning: '归隐、安宁、松鹤延年。适合书房、茶室与客厅，让一面墙安静下来。',
+    tags: ['山居', '松荫', '归隐']
   }
 ];
 
@@ -495,13 +485,13 @@ const READ_KEYS = [
   }
 ];
 
-const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '15 幅麦秆画实拍，逐幅讲解渊源与寓意：牡丹、双鹤、金鲤、仕女、瑞兔、荷花、孔雀、长城与山水。')
+const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '16 幅麦秆画实拍，逐幅讲解渊源与寓意：牡丹、双鹤、金鲤、仕女、瑞兔、荷花、孔雀、山居与山水。')
   + header('gallery.html')
   + hero({
       img: 'assets/web2/shufa-1.jpg', kicker: '作品墙 / GALLERY',
-      title: '十五个题材，十五种中国祝愿',
+      title: '十六个题材，十六种中国祝愿',
       sub: '花鸟、山水、书法、人物、走兽、建筑——每一幅都附渊源与寓意。读懂它们，也就读懂了中国人表达祝福的方式。',
-      meta: [['15', '幅在制实拍'], ['3', '把读画钥匙'], ['0.2mm', '最细麦秆'], ['96h', '单幅工时起']]
+      meta: [['16', '幅在制实拍'], ['3', '把读画钥匙'], ['0.2mm', '最细麦秆'], ['96h', '单幅工时起']]
     })
   + `<section class="sec"><div class="wrap">
       <div class="works-top">

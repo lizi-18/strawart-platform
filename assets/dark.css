@@ -60,12 +60,11 @@ body::after{
 .burger{background:rgba(255,255,255,.05);border-color:var(--line-2)}
 .burger i{background:var(--ink-2)}
 
-/* 首屏：暗底 + 弱图 + 小范围暖光 */
-.page-hero .bg{opacity:.14;filter:saturate(.5) blur(1px)}
+/* 首屏：全屏轮播之上只压一层左暗右透的纱 */
 .page-hero .veil{
   background:
-    radial-gradient(720px 560px at 86% 8%, rgba(200,158,96,.16), transparent 66%),
-    linear-gradient(180deg, rgba(18,15,11,.55), rgba(16,13,10,.86) 70%, #14110d);
+    linear-gradient(90deg, rgba(8,6,3,.92) 0%, rgba(8,6,3,.72) 28%, rgba(8,6,3,.38) 56%, rgba(8,6,3,.08) 100%),
+    linear-gradient(180deg, rgba(8,6,3,.04) 0%, rgba(8,6,3,.16) 50%, rgba(10,7,4,.86) 92%, #0c0906 100%);
 }
 .page-hero h1{color:var(--ink);text-shadow:0 2px 30px rgba(0,0,0,.5)}
 .page-hero p{color:var(--mute)}
@@ -235,14 +234,11 @@ section.sec:nth-of-type(3n+3){background:linear-gradient(180deg,rgba(160,190,180
 .reveal.in{opacity:1;transform:none;filter:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;filter:none}}
 
-/* 动图背景层调暗 */
-.bg-anim{opacity:.1;filter:blur(26px) saturate(.9) brightness(.85)}
-.bg-anim::after{background:linear-gradient(180deg,rgba(20,17,13,.72),rgba(16,13,10,.86))}
 body[data-page="index"]{--tex:.075}
 body[data-page="experience"]{--tex:.026}
 
 
-/* ================= 统一黑金 · 动图背景回归 ================= */
+/* ================= 统一黑金 ================= */
 :root{
   --paper:#0c0906;
   --card:rgba(26,20,12,.82);
@@ -252,24 +248,13 @@ body[data-page="experience"]{--tex:.026}
 }
 body{background:#0c0906}
 
-/* 动图铺满整屏：不再重度模糊，让金黑流动看得见 */
-.bg-anim{
-  opacity:.92;
-  filter:saturate(1.05) contrast(1.02);
-  background-size:cover;background-position:center;
-}
-.bg-anim::after{
-  background:
-    radial-gradient(120% 90% at 50% 0%, rgba(10,7,3,.55), rgba(10,7,3,.74) 60%, rgba(10,7,3,.86)),
-    linear-gradient(180deg, rgba(10,7,3,.5), rgba(10,7,3,.72));
-}
-/* 纹理层降到很轻，避免盖住动图 */
-body::before{opacity:calc(var(--tex) * .7);filter:saturate(.4) brightness(.9)}
+/* 纹理层极轻，让全屏轮播保持清晰 */
+body::before{opacity:calc(var(--tex) * .45);filter:saturate(.35) brightness(.95)}
 body::after{
   background:
-    radial-gradient(620px 460px at 94% -6%, rgba(216,170,98,.16), transparent 66%),
-    radial-gradient(520px 400px at -8% 12%, rgba(190,150,92,.1), transparent 70%),
-    repeating-linear-gradient(99deg, rgba(236,220,180,.03) 0 1px, transparent 1px 9px);
+    radial-gradient(620px 460px at 94% -6%, rgba(216,170,98,.1), transparent 66%),
+    radial-gradient(520px 400px at -8% 12%, rgba(190,150,92,.07), transparent 70%),
+    repeating-linear-gradient(99deg, rgba(236,220,180,.018) 0 1px, transparent 1px 10px);
 }
 
 /* 证书也改黑金，别再出现白块 */
@@ -331,65 +316,39 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 .hold-btn{background:linear-gradient(145deg,#e7c287,#a97b34);color:#1b1308}
 .cert .seal{background:linear-gradient(145deg,#b04a3a,#7e2419)}
 
-/* ================= 背景轮播 ================= */
-.bg-rot{position:fixed;inset:-6%;z-index:-4;pointer-events:none;overflow:hidden}
+/* ================= 全站背景：5 张实拍全屏轮播 ================= */
+.bg-rot{position:fixed;inset:0;z-index:-4;pointer-events:none;overflow:hidden;background:#0c0906}
 .bg-rot .slide{
-  position:absolute;inset:0;background-size:cover;background-position:center;
-  opacity:0;filter:saturate(.75) brightness(.72) contrast(1.04) blur(1px);
-  animation:slideCycle 40s linear infinite;transform:scale(1.08);
+  position:absolute;inset:-4%;background-size:cover;background-position:center;
+  opacity:0;filter:saturate(1.05) brightness(.96) contrast(1.02);
+  animation:slideCycle 40s linear infinite;transform:scale(1.03);
+  will-change:opacity,transform;
 }
 @keyframes slideCycle{
-  0%   {opacity:0;   transform:scale(1.08)}
-  3%   {opacity:.34}
-  16%  {opacity:.34; transform:scale(1.14)}
-  20%  {opacity:0;   transform:scale(1.16)}
-  100% {opacity:0;   transform:scale(1.08)}
+  0%   {opacity:0;    transform:scale(1.03)}
+  4%   {opacity:.78}
+  18%  {opacity:.86;  transform:scale(1.1)}
+  24%  {opacity:0;    transform:scale(1.12)}
+  100% {opacity:0;    transform:scale(1.03)}
 }
 @media(prefers-reduced-motion:reduce){
-  .bg-rot .slide{animation:none;opacity:.2;transform:none}
-  .bg-rot .slide:not(:first-child){display:none}
+  .bg-rot .slide{animation:none;opacity:0;transform:none}
+  .bg-rot .slide:first-child{opacity:.86}
 }
-/* 轮播之上再压一层暗纱，保证文字可读 */
+/* 轮播上只压一层很轻的暗纱，保证文字可读又不糊画面 */
 .bg-rot::after{
   content:"";position:absolute;inset:0;
   background:
-    radial-gradient(120% 90% at 50% 0%, rgba(8,6,3,.55), rgba(8,6,3,.78) 55%, rgba(8,6,3,.9)),
-    linear-gradient(180deg, rgba(8,6,3,.5), rgba(10,7,4,.82));
-}
-
-/* ================= 首屏背景轮播（5 张实拍 · 交叉淡入 + 缓慢推近） ================= */
-.page-hero.has-slides{isolation:isolate}
-.page-hero .hero-slides{
-  position:absolute;inset:-8%;z-index:-3;overflow:hidden;pointer-events:none;
-}
-.page-hero .hero-slide{
-  position:absolute;inset:0;background-size:cover;background-position:center;
-  opacity:0;transform:scale(1.05);
-  animation:heroSlide 40s linear infinite;
-  filter:saturate(.95) brightness(.9) contrast(1.05) blur(.5px);
-  will-change:opacity,transform;
-}
-@keyframes heroSlide{
-  0%   {opacity:0;    transform:scale(1.05)}
-  4%   {opacity:.85}
-  18%  {opacity:.85;  transform:scale(1.12)}
-  24%  {opacity:0;    transform:scale(1.15)}
-  100% {opacity:0;    transform:scale(1.05)}
-}
-/* 左侧文字区压暗、右侧留出画面，保证标题可读的同时看得见轮播 */
-.page-hero.has-slides .veil{
-  background:
-    linear-gradient(90deg, rgba(14,11,8,.94) 0%, rgba(14,11,8,.8) 24%, rgba(14,11,8,.48) 48%, rgba(14,11,8,.16) 76%, rgba(14,11,8,.1) 100%),
-    linear-gradient(180deg, rgba(14,11,8,0) 0%, rgba(14,11,8,.16) 58%, rgba(14,11,8,.8) 90%, #14110d 100%);
-}
-@media(prefers-reduced-motion:reduce){
-  .page-hero .hero-slide{animation:none;opacity:0;transform:none}
-  .page-hero .hero-slide:first-child{opacity:.72}
+    radial-gradient(130% 100% at 50% 0%, rgba(8,6,3,.12), rgba(8,6,3,.3) 55%, rgba(8,6,3,.58)),
+    linear-gradient(180deg, rgba(8,6,3,.2), rgba(8,6,3,.42));
 }
 @media(max-width:720px){
-  /* 窄屏文字铺满，改用纵向暗纱保证对比 */
-  .page-hero.has-slides .veil{
-    background:
-      linear-gradient(180deg, rgba(14,11,8,.5) 0%, rgba(14,11,8,.66) 45%, rgba(14,11,8,.9) 82%, #14110d 100%);
+  .bg-rot .slide{background-position:center}
+  .bg-rot::after{background:linear-gradient(180deg, rgba(8,6,3,.3), rgba(8,6,3,.55))}
+}
+@media(max-width:720px){
+  .page-hero{padding:110px 0 64px}
+  .page-hero .veil{
+    background:linear-gradient(180deg, rgba(8,6,3,.52) 0%, rgba(8,6,3,.68) 45%, rgba(10,7,4,.9) 84%, #0c0906 100%);
   }
 }

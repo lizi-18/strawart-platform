@@ -386,3 +386,10 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
   .page-hero .hero-slide{animation:none;opacity:0;transform:none}
   .page-hero .hero-slide:first-child{opacity:.72}
 }
+@media(max-width:720px){
+  /* 窄屏文字铺满，改用纵向暗纱保证对比 */
+  .page-hero.has-slides .veil{
+    background:
+      linear-gradient(180deg, rgba(14,11,8,.5) 0%, rgba(14,11,8,.66) 45%, rgba(14,11,8,.9) 82%, #14110d 100%);
+  }
+}

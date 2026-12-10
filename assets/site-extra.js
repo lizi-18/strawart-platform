@@ -448,18 +448,16 @@
     });
   }
 
-  /* 首页首屏轮播：3 张麦秆画原图，只铺在首页 .page-hero 里
-     —— 不是全屏背景：高度跟着首屏走，往下滚就离开视口
-     其他页面不注入任何轮播，保持站点原本的黑金静态背景
-     图源 assets/bg/hero-*.jpg */
+  /* 所有页面都用同一套首屏轮播（3 张麦秆画，每 7 秒切换）
+     - 有 .page-hero 的页面：轮播放在首屏里
+     - 没有首屏的页面（API / 体验）：导航下面补一条同款轮播横幅
+     只铺首屏，不做全屏固定背景 */
   var HERO_SLIDES = [
     'assets/bg/hero-1-qingming.jpg',
     'assets/bg/hero-2-shouye1.jpg',
     'assets/bg/hero-5-dengshi.jpg'
   ];
-  var heroEl = document.querySelector('.page-hero');
-  var pageId = document.body.getAttribute('data-page') || '';
-  if (pageId === 'index' && heroEl && !heroEl.querySelector('.hero-rot')) {
+  function buildHeroRot(target) {
     var rot = document.createElement('div');
     rot.className = 'hero-rot';
     rot.setAttribute('aria-hidden', 'true');
@@ -470,15 +468,27 @@
       rot.appendChild(im);
       return im;
     });
-    heroEl.insertBefore(rot, heroEl.firstChild);
-    if (imgs.length) {
-      var idx = 0;
-      imgs[0].classList.add('on');
-      setInterval(function(){
-        imgs[idx].classList.remove('on');
-        idx = (idx + 1) % imgs.length;
-        imgs[idx].classList.add('on');
-      }, 7000);
+    target.insertBefore(rot, target.firstChild);
+    if (!imgs.length) return;
+    var idx = 0;
+    imgs[0].classList.add('on');
+    setInterval(function(){
+      imgs[idx].classList.remove('on');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('on');
+    }, 7000);
+  }
+  var heroEl = document.querySelector('.page-hero');
+  if (heroEl && !heroEl.querySelector('.hero-rot')) {
+    buildHeroRot(heroEl);
+  } else if (!heroEl && !document.querySelector('.hero-banner')) {
+    var hdr = document.querySelector('header.hdr');
+    if (hdr && hdr.parentNode) {
+      var banner = document.createElement('section');
+      banner.className = 'hero-banner';
+      banner.setAttribute('aria-label', '麦秆画作品背景');
+      hdr.parentNode.insertBefore(banner, hdr.nextSibling);
+      buildHeroRot(banner);
     }
   }
 

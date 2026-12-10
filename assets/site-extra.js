@@ -448,16 +448,14 @@
     });
   }
 
-  /* 首屏背景轮播：3 张麦秆画原图
-     - 有 .page-hero 的页面：铺在首屏里（不占满整屏、跟随页面滚动）
-     - 没有首屏的页面（API / 体验）：在导航下面补一条同款轮播横幅
+  /* 全站背景轮播：3 张麦秆画原图铺满整个视口（fixed），滚动时不动、每 7 秒交叉淡入
      图源 assets/bg/hero-*.jpg（来自本地 LeTianArt 站的背景原图，已转成网页尺寸） */
   var HERO_SLIDES = [
     'assets/bg/hero-1-qingming.jpg',
     'assets/bg/hero-2-shouye1.jpg',
     'assets/bg/hero-5-dengshi.jpg'
   ];
-  function buildHeroRot(target) {
+  if (!document.querySelector('.hero-rot')) {
     var rot = document.createElement('div');
     rot.className = 'hero-rot';
     rot.setAttribute('aria-hidden', 'true');
@@ -468,27 +466,15 @@
       rot.appendChild(im);
       return im;
     });
-    target.insertBefore(rot, target.firstChild);
-    if (!imgs.length) return;
-    var idx = 0;
-    imgs[0].classList.add('on');
-    setInterval(function(){
-      imgs[idx].classList.remove('on');
-      idx = (idx + 1) % imgs.length;
-      imgs[idx].classList.add('on');
-    }, 7000);
-  }
-  var heroEl = document.querySelector('.page-hero');
-  if (heroEl && !heroEl.querySelector('.hero-rot')) {
-    buildHeroRot(heroEl);
-  } else if (!heroEl && !document.querySelector('.hero-banner')) {
-    var hdr = document.querySelector('header.hdr');
-    if (hdr && hdr.parentNode) {
-      var banner = document.createElement('section');
-      banner.className = 'hero-banner';
-      banner.setAttribute('aria-label', '麦秆画作品背景');
-      hdr.parentNode.insertBefore(banner, hdr.nextSibling);
-      buildHeroRot(banner);
+    document.body.insertBefore(rot, document.body.firstChild);
+    if (imgs.length) {
+      var idx = 0;
+      imgs[0].classList.add('on');
+      setInterval(function(){
+        imgs[idx].classList.remove('on');
+        idx = (idx + 1) % imgs.length;
+        imgs[idx].classList.add('on');
+      }, 7000);
     }
   }
 

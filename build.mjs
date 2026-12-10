@@ -159,7 +159,7 @@ const HANDSCROLL = [
 const home = head('麦秆画 · 跨境定制 | STRAW ART ATELIER', '非遗麦秆画跨境定制平台：一件起订、7 天出样、28 国直发。')
   + header('index.html')
   + hero({
-      // 全站背景轮播统一由 assets/site-extra.js 的 SLIDES 注入（5 张实拍）
+      // 全站背景统一由 assets/site-extra.js 的 BG_ART 注入（5 张建筑麦秆画，静态不轮播）
       kicker: '中国非遗 · 麦秆画 · 跨境定制',
       title: '把一根麦秆，做成世界收藏的艺术',
       sub: '从华北麦田到纽约客厅。选稿打样 → 手工制作 → 装裱质检 → 跨境直发，全链路可追踪；1 件起订，支持品牌联名与 OEM/ODM。',
@@ -423,6 +423,14 @@ const WORKS = [
     tags: ['吉庆', '有余', '莲池']
   },
   {
+    img: 'assets/works/qianli-jiangshan.jpg', zh: '千里江山', en: 'A Thousand Li of Rivers and Mountains', size: '80 × 220 cm', price: '1280',
+    theme: 'moon', cat: 'land', artist: '非遗工坊',
+    desc: '青绿山水用麦秆分色拼成：石青靠染色的深秆，石绿取烫色的中段，赭石以秆心拼出，山脚留出背板的暖黄当绢底；一座山头常要拼上百条。',
+    origin: '北宋政和三年（1113 年），十八岁的王希孟在宋徽宗指点下画出《千里江山图》，绢本青绿设色，长约 11.9 米，现藏故宫博物院，被称为「青绿山水第一长卷」。麦秆画复刻它只能用秆色代替颜料：同一座山要按深浅选出十几档秆色，再一条条叠出层峦与水面。',
+    meaning: '江山永固、家国长安。青绿山水取「绿水青山」之意，长卷又添「一路通达、绵延不绝」的彩头；适合企业大堂、会所与长辈寿礼。',
+    tags: ['青绿', '江山', '长卷']
+  },
+  {
     img: 'assets/web2/shufa-1.jpg', zh: '书法题材', en: 'Calligraphy', size: '40 × 60 cm', price: '199',
     theme: 'crane', cat: 'calli', artist: '赵德海',
     desc: '以麦秆拼出字口与飞白，笔画边缘要求 0.5mm 内；一幅字约 300 片。',
@@ -570,13 +578,13 @@ const REVIEWS = [
   }
 ];
 
-const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '16 幅麦秆画实拍，逐幅讲解渊源与寓意：牡丹、双鹤、金鲤、仕女、瑞兔、荷花、孔雀、山居与山水。')
+const gallery = head('作品墙与寓意 · 麦秆画 | STRAW ART ATELIER', '17 幅麦秆画实拍，逐幅讲解渊源与寓意：牡丹、双鹤、金鲤、仕女、瑞兔、荷花、孔雀、山居与山水。')
   + header('gallery.html')
   + hero({
       img: 'assets/web2/shufa-1.jpg', kicker: '作品墙 / GALLERY',
-      title: '十六个题材，十六种中国祝愿',
+      title: '十七个题材，十七种中国祝愿',
       sub: '花鸟、山水、书法、人物、走兽、建筑——每一幅都附渊源与寓意。读懂它们，也就读懂了中国人表达祝福的方式。',
-      meta: [['16', '幅在制实拍'], ['3', '把读画钥匙'], ['0.2mm', '最细麦秆'], ['96h', '单幅工时起']]
+      meta: [['17', '幅在制实拍'], ['3', '把读画钥匙'], ['0.2mm', '最细麦秆'], ['96h', '单幅工时起']]
     })
   + `<section class="sec"><div class="wrap">
       <div class="works-top">

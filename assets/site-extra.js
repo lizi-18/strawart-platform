@@ -448,31 +448,48 @@
     });
   }
 
-  /* 全站背景：5 张实拍全屏轮播（交叉淡入 + 缓慢推近）
-     bg-01 搜狐《全省50个！濮阳王氏麦秆画成功入选》
-     bg-02 新浪《中国一绝 麦田里长出的最美民俗画》
-     bg-03 B站《在朴素中寻找繁华的民间瑰宝——麦秆画》
-     bg-04 新浪《中国民间手工艺术巅峰之作——麦秆画 美妙绝伦》
-     bg-05 用户提供图（多彩非遗·麦秆画） */
-  if (!document.querySelector('.bg-rot')) {
-    var SLIDES = [
-      'assets/bg/bg-01-puyang-wangshi.jpg',
-      'assets/bg/bg-02-meitian.jpg',
-      'assets/bg/bg-03-pusu-fanhua.jpg',
-      'assets/bg/bg-04-sina-miaojue.jpg',
-      'assets/bg/bg-05-custom.jpg'
-    ];
+  /* 首屏背景轮播：3 张麦秆画原图
+     - 有 .page-hero 的页面：铺在首屏里（不占满整屏、跟随页面滚动）
+     - 没有首屏的页面（API / 体验）：在导航下面补一条同款轮播横幅
+     图源 assets/bg/hero-*.jpg（来自本地 LeTianArt 站的背景原图，已转成网页尺寸） */
+  var HERO_SLIDES = [
+    'assets/bg/hero-1-qingming.jpg',
+    'assets/bg/hero-2-shouye1.jpg',
+    'assets/bg/hero-5-dengshi.jpg'
+  ];
+  function buildHeroRot(target) {
     var rot = document.createElement('div');
-    rot.className = 'bg-rot';
+    rot.className = 'hero-rot';
     rot.setAttribute('aria-hidden', 'true');
-    SLIDES.forEach(function(src, i){
-      var d = document.createElement('div');
-      d.className = 'slide';
-      d.style.backgroundImage = 'url("' + src + '")';
-      d.style.animationDelay = (i * 8) + 's';
-      rot.appendChild(d);
+    var imgs = HERO_SLIDES.map(function(src){
+      var im = document.createElement('img');
+      im.src = src;
+      im.alt = '';
+      rot.appendChild(im);
+      return im;
     });
-    document.body.insertBefore(rot, document.body.firstChild);
+    target.insertBefore(rot, target.firstChild);
+    if (!imgs.length) return;
+    var idx = 0;
+    imgs[0].classList.add('on');
+    setInterval(function(){
+      imgs[idx].classList.remove('on');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('on');
+    }, 7000);
+  }
+  var heroEl = document.querySelector('.page-hero');
+  if (heroEl && !heroEl.querySelector('.hero-rot')) {
+    buildHeroRot(heroEl);
+  } else if (!heroEl && !document.querySelector('.hero-banner')) {
+    var hdr = document.querySelector('header.hdr');
+    if (hdr && hdr.parentNode) {
+      var banner = document.createElement('section');
+      banner.className = 'hero-banner';
+      banner.setAttribute('aria-label', '麦秆画作品背景');
+      hdr.parentNode.insertBefore(banner, hdr.nextSibling);
+      buildHeroRot(banner);
+    }
   }
 
   /* ---------------- 客户实景：挂墙预览 ---------------- */

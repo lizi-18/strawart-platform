@@ -60,7 +60,7 @@ body::after{
 .burger{background:rgba(255,255,255,.05);border-color:var(--line-2)}
 .burger i{background:var(--ink-2)}
 
-/* 首屏：全屏轮播之上只压一层左暗右透的纱 */
+/* 首屏：静态建筑麦秆画之上只压一层左暗右透的纱 */
 .page-hero .veil{
   background:
     linear-gradient(180deg, rgba(8,6,3,0) 0%, rgba(8,6,3,0) 52%, rgba(10,7,4,.58) 92%, #0c0906 100%);
@@ -247,7 +247,7 @@ body[data-page="experience"]{--tex:.026}
 }
 body{background:#0c0906}
 
-/* 纹理层极轻，让全屏轮播保持清晰 */
+/* 纹理层极轻，让建筑麦秆画背景保持清晰 */
 body::before{opacity:calc(var(--tex) * .45);filter:saturate(.35) brightness(.95)}
 body::after{
   background:
@@ -315,33 +315,31 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 .hold-btn{background:linear-gradient(145deg,#e7c287,#a97b34);color:#1b1308}
 .cert .seal{background:linear-gradient(145deg,#b04a3a,#7e2419)}
 
-/* ================= 全站背景：5 张实拍全屏轮播 ================= */
-.bg-rot{position:fixed;inset:0;z-index:-4;pointer-events:none;overflow:hidden;background:#0c0906}
-.bg-rot .slide{
-  position:absolute;inset:-4%;background-size:cover;background-position:center;
-  opacity:0;filter:saturate(1.05) brightness(.96) contrast(1.02);
-  animation:slideCycle 40s linear infinite;transform:scale(1.03);
+/* ================= 首屏背景：多层麦秆画原图轮播（只铺首屏，不占满整屏） =================
+   site-extra.js 往 .page-hero 里注入 .hero-rot，每 7 秒切一张，交叉淡入 + 缓慢推近。
+   .veil 压在图片之上做暗纱，.wrap 的文字再压一层，保证可读。 */
+.hero-rot{position:absolute;inset:0;z-index:-3;overflow:hidden;background:#120e09}
+.hero-rot img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transform:scale(1.02);
+  transition:opacity 1.3s ease, transform 8s ease-out;
   will-change:opacity,transform;
 }
-@keyframes slideCycle{
-  0%   {opacity:0;    transform:scale(1.03)}
-  4%   {opacity:.78}
-  18%  {opacity:.86;  transform:scale(1.1)}
-  24%  {opacity:0;    transform:scale(1.12)}
-  100% {opacity:0;    transform:scale(1.03)}
-}
+.hero-rot img.on{opacity:.97;transform:scale(1.09)}
 @media(prefers-reduced-motion:reduce){
-  .bg-rot .slide{animation:none;opacity:0;transform:none}
-  .bg-rot .slide:first-child{opacity:.86}
+  .hero-rot img{transition:none;transform:none}
+  .hero-rot img.on{opacity:1;transform:none}
 }
-/* 轮播上只压一层很轻的暗纱，保证文字可读又不糊画面 */
-.bg-rot::after{
-  content:"";position:absolute;inset:0;
-  background:transparent;
-}
+/* 首屏暗纱：图片之上、文字之下 */
+.page-hero .veil{z-index:-1}
+.page-hero .wrap{z-index:1}
+/* 没有首屏的页面（API / 体验）：导航下面补一条同款轮播横幅 */
+.hero-banner{position:relative;height:clamp(200px,30vw,340px);overflow:hidden;isolation:isolate}
+.hero-banner::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(10,7,4,.10),rgba(10,7,4,.55) 78%,var(--paper) 100%)}
 @media(max-width:720px){
-  .bg-rot .slide{background-position:center}
-  .bg-rot::after{background:transparent}
+  .hero-banner{height:clamp(160px,42vw,240px)}
+  .hero-rot img{object-position:center}
 }
 @media(max-width:720px){
   .page-hero{padding:110px 0 64px}
@@ -429,7 +427,7 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
   --line:rgba(211,167,97,.12); --line-2:rgba(211,167,97,.24);
 }
 body{background:linear-gradient(180deg,#3a3025,#2f271d);color:var(--ink)}
-.bg-rot{background:#3a3025}
+.hero-rot{background-color:#120e09}
 .page-hero .veil{background:linear-gradient(180deg,rgba(8,6,3,0) 0%,rgba(8,6,3,0) 55%,rgba(10,7,4,.3) 93%,#2f271d 100%)}
 .card{background:linear-gradient(165deg,rgba(70,59,43,.92),rgba(50,42,30,.94))}
 .ftr{background:linear-gradient(180deg,rgba(58,48,37,.85),rgba(43,36,27,.97))}

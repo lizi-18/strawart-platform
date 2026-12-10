@@ -23,8 +23,8 @@ function head(title, desc) {
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="assets/site.css?v=20261210c">
-<link rel="stylesheet" href="assets/dark.css?v=20261210c">
+<link rel="stylesheet" href="assets/site.css?v=20261210a">
+<link rel="stylesheet" href="assets/dark.css?v=20261210a">
 </head>
 <body>`;
 }
@@ -129,13 +129,13 @@ function scripts(extra) {
   <form class="chat-in"><input placeholder="输入问题，如：起订量 / 交期 / 运费" aria-label="输入消息">
     <button type="submit" aria-label="发送"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#1b1308;fill:none;stroke-width:2"><path d="M4 12l16-8-6 16-2.4-6.2z"/></svg></button></form>
 </div>
-<script src="assets/languages.js?v=20261210c"></script>
-<script src="assets/i18n-extra.js?v=20261210c"></script>
-<script src="assets/mt.js?v=20261210c"></script>
-<script src="assets/genart.js?v=20261210c"></script>
-<script src="assets/site.js?v=20261210c"></script>
-<script src="assets/site-extra.js?v=20261210c"></script>
-<script src="assets/auth.js?v=20261210c"></script>${(extra || []).map(s => `\n<script src="${s}"></script>`).join('')}
+<script src="assets/languages.js?v=20261210a"></script>
+<script src="assets/i18n-extra.js?v=20261210a"></script>
+<script src="assets/mt.js?v=20261210a"></script>
+<script src="assets/genart.js?v=20261210a"></script>
+<script src="assets/site.js?v=20261210a"></script>
+<script src="assets/site-extra.js?v=20261210a"></script>
+<script src="assets/auth.js?v=20261210a"></script>${(extra || []).map(s => `\n<script src="${s}"></script>`).join('')}
 </body></html>`;
 }
 

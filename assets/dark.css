@@ -315,30 +315,47 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 .hold-btn{background:linear-gradient(145deg,#e7c287,#a97b34);color:#1b1308}
 .cert .seal{background:linear-gradient(145deg,#b04a3a,#7e2419)}
 
-/* ================= 首屏背景：多层麦秆画原图轮播（只铺首屏，不占满整屏） =================
-   site-extra.js 往 .page-hero 里注入 .hero-rot，每 7 秒切一张，交叉淡入 + 缓慢推近。
-   .veil 压在图片之上做暗纱，.wrap 的文字再压一层，保证可读。 */
-.hero-rot{position:absolute;inset:0;z-index:-3;overflow:hidden;background:#120e09}
+/* ================= 背景：首页满屏轮播 / 其他页静态黑金 =================
+   首页 .hero-rot 固定铺满视口，3 张麦秆画每 7 秒交叉淡入；
+   其他页面 .page-bg 用一张静态图压成黑金（暗底 + 暖金浮雕）。
+   两层都在 z-index:-4，正文压在上面的暗纱之下。 */
+.hero-rot{position:fixed;inset:0;z-index:-4;overflow:hidden;background:#0d0a06;pointer-events:none}
 .hero-rot img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:0;transform:scale(1.02);
   transition:opacity 1.3s ease, transform 8s ease-out;
   will-change:opacity,transform;
 }
-.hero-rot img.on{opacity:.97;transform:scale(1.09)}
+.hero-rot img.on{opacity:.55;transform:scale(1.06)}
 @media(prefers-reduced-motion:reduce){
   .hero-rot img{transition:none;transform:none}
-  .hero-rot img.on{opacity:1;transform:none}
+  .hero-rot img.on{opacity:.55;transform:none}
 }
-/* 首屏暗纱：图片之上、文字之下 */
-.page-hero .veil{z-index:-1}
-.page-hero .wrap{z-index:1}
-/* 没有首屏的页面（API / 体验）：导航下面补一条同款轮播横幅 */
-.hero-banner{position:relative;height:clamp(200px,30vw,340px);overflow:hidden;isolation:isolate}
-.hero-banner::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(10,7,4,.10),rgba(10,7,4,.55) 78%,var(--paper) 100%)}
+
+.page-bg{
+  position:fixed;inset:0;z-index:-4;pointer-events:none;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  background-color:#0d0a06;
+  filter:brightness(.30) saturate(.62) sepia(.28) contrast(1.06);
+  opacity:.95;
+}
+.page-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 620px at 82% -8%, rgba(201,160,90,.20), transparent 64%),
+    radial-gradient(700px 480px at 4% 18%, rgba(180,130,70,.10), transparent 70%),
+    linear-gradient(180deg, rgba(10,7,4,.52) 0%, rgba(10,7,4,.40) 45%, rgba(8,6,3,.72) 100%);
+}
+
+/* 首页满屏背景上的暗纱（压住亮度，保证浅色文字可读） */
+body[data-page="index"]::after{
+  background:
+    radial-gradient(900px 620px at 84% -6%, rgba(216,170,98,.16), transparent 66%),
+    radial-gradient(760px 520px at 6% 14%, rgba(190,150,92,.09), transparent 70%),
+    linear-gradient(180deg, rgba(10,7,4,.55) 0%, rgba(10,7,4,.46) 42%, rgba(8,6,3,.74) 100%)!important;
+}
+
 @media(max-width:720px){
-  .hero-banner{height:clamp(160px,42vw,240px)}
   .hero-rot img{object-position:center}
 }
 @media(max-width:720px){

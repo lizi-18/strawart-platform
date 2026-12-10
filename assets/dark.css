@@ -334,11 +334,7 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 .page-hero .veil{z-index:-1}
 .page-hero .wrap{z-index:1}
 /* 没有首屏的页面（API / 体验）：导航下面补一条同款轮播横幅 */
-.hero-banner{position:relative;height:clamp(200px,30vw,340px);overflow:hidden;isolation:isolate}
-.hero-banner::after{content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(10,7,4,.10),rgba(10,7,4,.55) 78%,var(--paper) 100%)}
 @media(max-width:720px){
-  .hero-banner{height:clamp(160px,42vw,240px)}
   .hero-rot img{object-position:center}
 }
 @media(max-width:720px){

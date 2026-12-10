@@ -315,27 +315,31 @@ input[type=range]{background:linear-gradient(90deg,#b3863e,rgba(211,167,97,.2))}
 .hold-btn{background:linear-gradient(145deg,#e7c287,#a97b34);color:#1b1308}
 .cert .seal{background:linear-gradient(145deg,#b04a3a,#7e2419)}
 
-/* ================= 全站背景：3 张麦秆画原图满屏轮播（fixed，滚动不动） =================
-   site-extra.js 往 <body> 里注入 .hero-rot；每 7 秒交叉淡入 + 缓慢推近。
-   图片压到 .55 透明度，再靠 body::after 的暗纱保证正文可读。 */
-.hero-rot{position:fixed;inset:0;z-index:-4;overflow:hidden;background:#0d0a06;pointer-events:none}
+/* ================= 首屏背景：多层麦秆画原图轮播（只铺首屏，不占满整屏） =================
+   site-extra.js 往 .page-hero 里注入 .hero-rot，每 7 秒切一张，交叉淡入 + 缓慢推近。
+   .veil 压在图片之上做暗纱，.wrap 的文字再压一层，保证可读。 */
+.hero-rot{position:absolute;inset:0;z-index:-3;overflow:hidden;background:#120e09}
 .hero-rot img{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   opacity:0;transform:scale(1.02);
   transition:opacity 1.3s ease, transform 8s ease-out;
   will-change:opacity,transform;
 }
-.hero-rot img.on{opacity:.55;transform:scale(1.06)}
+.hero-rot img.on{opacity:.97;transform:scale(1.09)}
 @media(prefers-reduced-motion:reduce){
   .hero-rot img{transition:none;transform:none}
-  .hero-rot img.on{opacity:.55;transform:none}
+  .hero-rot img.on{opacity:1;transform:none}
 }
-/* 满屏背景上的暗纱：压住画面亮度，正文放在这层之上 */
-body::after{
-  background:
-    radial-gradient(900px 620px at 84% -6%, rgba(216,170,98,.16), transparent 66%),
-    radial-gradient(760px 520px at 6% 14%, rgba(190,150,92,.09), transparent 70%),
-    linear-gradient(180deg, rgba(10,7,4,.55) 0%, rgba(10,7,4,.46) 42%, rgba(8,6,3,.74) 100%)!important;
+/* 首屏暗纱：图片之上、文字之下 */
+.page-hero .veil{z-index:-1}
+.page-hero .wrap{z-index:1}
+/* 没有首屏的页面（API / 体验）：导航下面补一条同款轮播横幅 */
+.hero-banner{position:relative;height:clamp(200px,30vw,340px);overflow:hidden;isolation:isolate}
+.hero-banner::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(10,7,4,.10),rgba(10,7,4,.55) 78%,var(--paper) 100%)}
+@media(max-width:720px){
+  .hero-banner{height:clamp(160px,42vw,240px)}
+  .hero-rot img{object-position:center}
 }
 @media(max-width:720px){
   .page-hero{padding:110px 0 64px}
